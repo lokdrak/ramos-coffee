@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#082f2d" />
+  <meta name="description" content="Carta digital de Ramos Coffee en Bellavista, Callao. Pide por WhatsApp o en mesa, acumula tus 8 sellos y reserva tu lugar en el Club de Lectura." />
+  <title>Ramos Coffee | Carta Digital &amp; Club Ramos</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/jpeg" href="./assets/icon-ramos.jpeg" />
+  <link rel="apple-touch-icon" href="./assets/icon-ramos.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/layout.css" />
+  <link rel="stylesheet" href="./styles/menu.css" />
+  <link rel="stylesheet" href="./styles/club-and-admin.css" />
+  <link rel="stylesheet" href="./styles/modals.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header fijo -->
+    <header class="app-header">
+      <div class="header-inner">
+        <button class="brand-lockup" id="brand-home-btn" type="button" aria-label="Ir a la carta">
+          <img src="./assets/icon-ramos.jpeg" alt="Logo Ramos Coffee" class="brand-avatar" />
+          <div class="brand-text">
+            <span class="brand-name">Ramos Coffee</span>
+            <span class="brand-sub">Café de Especialidad · Bellavista</span>
+          </div>
+        </button>
+
+        <nav class="desktop-nav" aria-label="Navegación principal">
+          <button class="nav-pill is-active" data-view-target="menu" type="button">Carta</button>
+          <button class="nav-pill" data-view-target="club" type="button">Club Ramos</button>
+          <button class="nav-pill" data-view-target="about" type="button">Conócenos</button>
+        </nav>
+
+        <div class="header-status-wrap">
+          <span class="status-pill" id="live-status-pill" title="Horario de atención">
+            <span class="status-dot"></span>
+            <span id="live-status-text">8am – 10pm</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Banner contextual (Modo Mesa / Acceso Barista) -->
+    <div id="context-banner-root"></div>
+
+    <!-- Contenido principal -->
+    <main class="app-main" id="app-main">
+      <section class="view-section is-active" id="view-menu" aria-label="Carta Digital"></section>
+      <section class="view-section" id="view-club" aria-label="Club Ramos y Lectura" hidden></section>
+      <section class="view-section" id="view-about" aria-label="Conócenos" hidden></section>
+      <section class="view-section" id="view-admin" aria-label="Panel Barista" hidden></section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="app-footer">
+      <div class="footer-brand">
+        <img src="./assets/icon-ramos.jpeg" alt="Ramos Coffee" class="footer-logo" />
+        <div>
+          <strong>Ramos Coffee | Tu Rincón Cafetero</strong>
+          <p>Av. Óscar R. Benavides 3170, Bellavista, Callao · Lun a Dom 8:00 a.m. – 10:00 p.m.</p>
+        </div>
+      </div>
+      <div class="footer-links" id="footer-links-root"></div>
+      <div class="footer-bottom-row">
+        <p class="footer-meta" id="sync-mode-badge">Modo Demo Local · Listo para conectar a Firebase Firestore</p>
+        <button class="footer-admin-link" id="footer-admin-btn" type="button">🔐 Acceso Barista · Demo PIN 2026</button>
+      </div>
+    </footer>
+
+    <!-- Botón flotante de carrito -->
+    <div id="floating-cart-root"></div>
+
+    <!-- Navegación inferior móvil (100% público) -->
+    <nav class="mobile-bottom-nav" aria-label="Menú inferior">
+      <button class="bottom-nav-btn is-active" data-view-target="menu" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        <span>Carta</span>
+      </button>
+      <button class="bottom-nav-btn" data-view-target="club" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.5 6 .9-4.3 4.2 1 6L12 16.8 6.6 19.6l1-6L3.3 9.4l6-.9L12 3z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" fill="none"/></svg>
+        <span>Club Ramos</span>
+      </button>
+      <button class="bottom-nav-btn" data-view-target="about" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h11v4a5 5 0 01-10 0v-4zm11 1h2a2 2 0 110 4h-2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4 19h14M8 6.5c0-1 .8-1.5.8-2.5M12 6.5c0-1 .8-1.5.8-2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+        <span>Conócenos</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Capas de modales y notificaciones -->
+  <div id="modal-root"></div>
+  <div id="drawer-root"></div>
+  <div id="dialog-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./scripts/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+/* Módulo 2: Club Ramos (Sellos + Club de Lectura) & Panel Barista */
+.module-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.module-header-card {
+  padding: 18px;
+  background: linear-gradient(135deg, var(--forest-900) 0%, var(--forest-700) 100%);
+  color: var(--cream-50);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.module-header-card h2 {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  margin-bottom: 4px;
+}
+
+.module-header-card p {
+  font-size: 0.86rem;
+  color: rgba(251, 248, 242, 0.88);
+}
+
+/* Tarjeta de 8 sellos */
+.loyalty-card {
+  background: linear-gradient(155deg, #0b3936 0%, #06211f 100%);
+  color: var(--cream-50);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(245, 235, 214, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+
+.loyalty-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.loyalty-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--cream-100);
+}
+
+.loyalty-code {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--caramel-100);
+  background: rgba(196, 139, 71, 0.25);
+  border: 1px solid rgba(196, 139, 71, 0.45);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.stamps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.stamp-slot {
+  aspect-ratio: 1;
+  border-radius: 14px;
+  border: 1.5px dashed rgba(245, 235, 214, 0.35);
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: rgba(245, 235, 214, 0.65);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.stamp-slot.is-filled {
+  background: var(--cream-100);
+  border: 1.5px solid var(--caramel-500);
+  color: var(--forest-900);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+.stamp-slot svg {
+  width: 24px;
+  height: 24px;
+}
+
+.stamp-progress-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  margin: 10px 0 8px;
+}
+
+.stamp-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--caramel-500), #e8bd7a);
+  transition: width 0.3s ease;
+}
+
+.loyalty-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(245, 235, 214, 0.15);
+  flex-wrap: wrap;
+}
+
+.qr-badge-box {
+  background: #ffffff;
+  padding: 6px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-badge-box svg {
+  width: 64px;
+  height: 64px;
+}
+
+.reward-banner {
+  background: rgba(74, 222, 128, 0.16);
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  color: #dcfce7;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+/* Club de Lectura */
+.reading-card {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reading-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.meta-tile {
+  background: var(--cream-50);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.meta-tile span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.meta-tile strong {
+  font-size: 0.92rem;
+  color: var(--forest-900);
+}
+
+.member-pass {
+  background: linear-gradient(125deg, var(--caramel-100), #fffaf0);
+  border: 1.5px solid var(--caramel-500);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.member-pass-discount {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--forest-900);
+}
+
+/* Panel Barista (Admin) */
+.pin-gate-card {
+  max-width: 420px;
+  margin: 12px auto;
+  padding: 24px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-subtabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: var(--cream-100);
+  padding: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.admin-subtab {
+  padding: 9px 8px;
+  border-radius: var(--radius-xs);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.admin-subtab.is-active {
+  background: var(--forest-900);
+  color: var(--cream-50);
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stat-box {
+  padding: 12px;
+  text-align: center;
+}
+
+.stat-box strong {
+  display: block;
+  font-size: 1.35rem;
+  color: var(--forest-900);
+}
+
+.stat-box span {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-row {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.admin-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.price-inline-input {
+  width: 82px;
+  padding: 6px 8px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Switch toggle táctil */
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch-track {
+  width: 42px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  background: #cbd5d3;
+  position: relative;
+  transition: background-color 0.2s ease;
+}
+
+.switch-track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.switch input:checked + .switch-track {
+  background: var(--danger);
+}
+
+.switch input:checked + .switch-track::after {
+  transform: translateX(18px);
+}
+
+.qr-links-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 720px) {
+  .club-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .qr-links-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}

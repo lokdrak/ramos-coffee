@@ -1,0 +1,278 @@
+/* Design Tokens — Ramos Coffee (Verde Bosque + Crema) */
+:root {
+  --forest-950: #052220;
+  --forest-900: #082f2d;
+  --forest-800: #0f403d;
+  --forest-700: #16544f;
+  --forest-100: #e5efed;
+
+  --cream-50: #fbf8f2;
+  --cream-100: #f5ebd6;
+  --cream-200: #ead9b7;
+  --surface: #ffffff;
+
+  --caramel-500: #c48b47;
+  --caramel-600: #a56e2d;
+  --caramel-100: #f7ecdd;
+
+  --ink: #16211f;
+  --ink-soft: #435350;
+  --ink-muted: #687975;
+  --line: #e4dfd2;
+  --line-strong: #d4ccb9;
+
+  --success: #1b7a52;
+  --success-bg: #e4f4ec;
+  --warning: #b36b09;
+  --warning-bg: #fef3dc;
+  --danger: #b83b3b;
+  --danger-bg: #fdeaea;
+
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(8, 47, 45, 0.05);
+  --shadow-sm: 0 4px 14px rgba(8, 47, 45, 0.07);
+  --shadow-md: 0 12px 30px rgba(8, 47, 45, 0.14);
+  --shadow-lg: 0 20px 50px rgba(5, 34, 32, 0.24);
+
+  --header-h: 64px;
+  --bottom-nav-h: 66px;
+  --max-w: 1080px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--cream-50);
+  color: var(--ink);
+  line-height: 1.48;
+  font-size: 15px;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--caramel-500);
+  outline-offset: 2px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Botones reutilizables */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  border-radius: var(--radius-sm);
+  padding: 11px 18px;
+  transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: var(--forest-900);
+  color: var(--cream-50);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--forest-800);
+}
+
+.btn-whatsapp {
+  background: #1b8c52;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(27, 140, 82, 0.25);
+}
+
+.btn-whatsapp:hover:not(:disabled) {
+  background: #157544;
+}
+
+.btn-accent {
+  background: var(--caramel-500);
+  color: #ffffff;
+}
+
+.btn-accent:hover:not(:disabled) {
+  background: var(--caramel-600);
+}
+
+.btn-soft {
+  background: var(--forest-100);
+  color: var(--forest-900);
+}
+
+.btn-soft:hover:not(:disabled) {
+  background: #d5e5e2;
+}
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--forest-900);
+  border: 1.5px solid var(--line-strong);
+}
+
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--forest-800);
+}
+
+.btn-danger-soft {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 0.82rem;
+  border-radius: var(--radius-xs);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* Badges y utilidades */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.badge-new {
+  background: var(--caramel-100);
+  color: var(--caramel-600);
+}
+
+.badge-pop {
+  background: var(--forest-100);
+  color: var(--forest-900);
+}
+
+.badge-soldout {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.badge-ok {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 10px 13px;
+  color: var(--ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--forest-800);
+  box-shadow: 0 0 0 3px rgba(15, 64, 61, 0.12);
+  outline: none;
+}
+
+.textarea {
+  min-height: 70px;
+  resize: vertical;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}

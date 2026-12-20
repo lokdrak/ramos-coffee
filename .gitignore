@@ -1,0 +1,8 @@
+# Raw source photos from WhatsApp (not needed in public web repo)
+WhatsApp Image*.jpeg
+*.tmp.jpg
+
+# OS junk
+Thumbs.db
+.DS_Store
+desktop.ini
