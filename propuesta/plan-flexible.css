@@ -1,0 +1,538 @@
+@page {
+  size: A4;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: #16211f;
+  background: #ffffff;
+  line-height: 1.36;
+  font-size: 11.5px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  width: 210mm;
+  height: 297mm;
+  padding: 12mm 14mm 10mm;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  page-break-after: always;
+  overflow: hidden;
+  background: #fdfbf7;
+}
+
+.page:last-child {
+  page-break-after: auto;
+}
+
+/* Typography & Section Headings */
+.eyebrow {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e2b982;
+  margin-bottom: 5px;
+}
+
+.eyebrow-dark {
+  color: #a56e2d;
+}
+
+.section-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 17.5px;
+  color: #082f2d;
+  margin-bottom: 9px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1.5px;
+  background: #e3d5b8;
+}
+
+.muted {
+  color: #4f615d;
+  font-size: 10.6px;
+}
+
+/* Hero Split (Page 1) */
+.hero-split {
+  background: linear-gradient(135deg, #062624 0%, #0d403b 100%);
+  color: #fbf8f2;
+  border-radius: 18px;
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: 1.28fr 0.72fr;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 11px;
+}
+
+.hero-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: #ffffff;
+  padding: 4px;
+  object-fit: contain;
+}
+
+.hero-split h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 29px;
+  line-height: 1.08;
+  color: #f5ebd6;
+  margin-bottom: 8px;
+}
+
+.hero-split p {
+  font-size: 11.8px;
+  color: rgba(251, 248, 242, 0.88);
+  margin-bottom: 12px;
+}
+
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.price-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #c48b47;
+  color: #ffffff;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.url-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(226, 185, 130, 0.16);
+  border: 1px solid rgba(226, 185, 130, 0.55);
+  color: #f5ebd6;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 10.2px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* iPhone Mockups */
+.phone-frame {
+  background: #111615;
+  border-radius: 24px;
+  padding: 7px;
+  box-shadow: 0 14px 30px rgba(4, 24, 22, 0.32);
+  border: 2px solid #2b3a38;
+  margin: 0 auto;
+}
+
+.phone-frame-hero {
+  width: 158px;
+}
+
+.phone-frame-sm {
+  width: 152px;
+  border-radius: 22px;
+  padding: 6px;
+}
+
+.phone-notch {
+  width: 48px;
+  height: 5px;
+  border-radius: 99px;
+  background: #2b3a38;
+  margin: 1px auto 5px;
+}
+
+.phone-screen {
+  width: 100%;
+  display: block;
+  border-radius: 15px;
+  aspect-ratio: 480 / 920;
+  object-fit: cover;
+  object-position: top;
+  background: #fbf8f2;
+}
+
+/* KPI Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.kpi-card {
+  background: #ffffff;
+  border: 1px solid #e4dfd2;
+  border-top: 3px solid #c48b47;
+  border-radius: 12px;
+  padding: 11px 9px;
+  text-align: center;
+}
+
+.kpi-card.dark {
+  border-top-color: #082f2d;
+}
+
+.kpi-value {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #082f2d;
+  line-height: 1.08;
+}
+
+.kpi-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #526460;
+  margin-top: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Cards & Grids */
+.card {
+  background: #ffffff;
+  border: 1px solid #e4dfd2;
+  border-radius: 14px;
+  padding: 13px 15px;
+}
+
+.card-cream {
+  background: #f5efe2;
+  border: 1px solid #e3d5b8;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.card-dark {
+  background: #082f2d;
+  color: #fbf8f2;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px;
+}
+
+/* Pills & Badges */
+.pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 8.8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.pill-gold { background: #f7ecdd; color: #9c621d; }
+.pill-green { background: #e3f3eb; color: #166542; }
+.pill-dark { background: #c48b47; color: #ffffff; }
+.pill-forest { background: #082f2d; color: #f5ebd6; }
+.pill-coral { background: #fdebe8; color: #b43c2c; }
+
+.icon-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #f5efe2;
+  display: grid;
+  place-items: center;
+  margin-bottom: 7px;
+  color: #082f2d;
+}
+
+.icon-badge-dark {
+  background: rgba(226, 185, 130, 0.2);
+  color: #e2b982;
+}
+
+/* Tour Columns (Page 2) */
+.tour-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.tour-caption {
+  background: #ffffff;
+  border: 1px solid #e4dfd2;
+  border-radius: 12px;
+  padding: 9px 10px;
+  width: 100%;
+  min-height: 78px;
+}
+
+.tour-caption h3 {
+  font-size: 12.2px;
+  color: #082f2d;
+  margin-bottom: 3px;
+}
+
+.tour-num {
+  display: inline-grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #082f2d;
+  color: #f5ebd6;
+  font-weight: 800;
+  font-size: 10.5px;
+  margin-bottom: 3px;
+}
+
+/* Role Matrix Cards (Page 2) */
+.role-card {
+  background: #ffffff;
+  border: 1.5px solid #e4dfd2;
+  border-top: 4px solid #c48b47;
+  border-radius: 14px;
+  padding: 13px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.role-card.role-green {
+  border-top-color: #166542;
+}
+
+.role-card.role-owner {
+  background: #082f2d;
+  border-color: #082f2d;
+  border-top: 4px solid #c48b47;
+  color: #fbf8f2;
+}
+
+.role-card h3 {
+  font-size: 14px;
+  color: #082f2d;
+  margin-bottom: 2px;
+}
+
+.role-card.role-owner h3 {
+  color: #f5ebd6;
+}
+
+.role-sub {
+  font-size: 9.8px;
+  font-weight: 700;
+  color: #6b7c78;
+  margin-bottom: 9px;
+}
+
+.role-card.role-owner .role-sub {
+  color: #e2b982;
+}
+
+.role-foot {
+  margin-top: 10px;
+  padding-top: 7px;
+  border-top: 1px dashed rgba(155, 145, 125, 0.45);
+  font-size: 9.6px;
+  font-weight: 700;
+  color: #526460;
+}
+
+.role-card.role-owner .role-foot {
+  color: #e2b982;
+  border-top-color: rgba(226, 185, 130, 0.35);
+}
+
+/* Checklists */
+ul.checks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 10.6px;
+}
+
+ul.checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.chk {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #e3f3eb;
+  color: #166542;
+  font-size: 9.2px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+}
+
+.chk-gold {
+  background: rgba(226, 185, 130, 0.25);
+  color: #f5ebd6;
+}
+
+.chk-no {
+  background: #fdebe8;
+  color: #b43c2c;
+}
+
+/* Note Strip (Page 3) */
+.note-strip {
+  background: #f5efe2;
+  border: 1px solid #e3d5b8;
+  border-left: 4px solid #c48b47;
+  border-radius: 12px;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Roadmap & Checklist (Page 4) */
+.roadmap-card {
+  background: #ffffff;
+  border: 1.5px solid #e4dfd2;
+  border-radius: 14px;
+  padding: 14px 15px;
+}
+
+.roadmap-card.phase-dark {
+  background: #082f2d;
+  border-color: #082f2d;
+  color: #fbf8f2;
+}
+
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.check-tile {
+  background: #ffffff;
+  border: 1px solid #e4dfd2;
+  border-radius: 12px;
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.check-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #c48b47;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 5px;
+}
+
+.check-tile h4 {
+  font-size: 10.6px;
+  color: #082f2d;
+  margin-bottom: 2px;
+}
+
+.check-tile p {
+  font-size: 9.4px;
+  color: #526460;
+  line-height: 1.28;
+}
+
+/* Mini Product Strip */
+.thumb-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: flex-end;
+}
+
+.thumb-row img {
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 10px rgba(8, 47, 45, 0.14);
+}
+
+/* CTA Box */
+.cta-box {
+  background: linear-gradient(135deg, #062624 0%, #114742 100%);
+  color: #fbf8f2;
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.page-foot {
+  border-top: 1px solid #e3d5b8;
+  padding-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.3px;
+  color: #6b7c78;
+  font-weight: 600;
+}
+
+.svg-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}

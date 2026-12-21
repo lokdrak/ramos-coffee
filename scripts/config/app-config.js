@@ -12,9 +12,16 @@ export const appConfig = {
   hoursLabel: 'Lun a Dom · 8:00 a.m. – 10:00 p.m.',
   openHour: 8,
   closeHour: 22,
-  // TODO: Reemplazar con el número real de WhatsApp de Ramos Coffee
-  whatsappPhone: '51999999999',
-  isWhatsappPlaceholder: true,
+  // Número oficial de WhatsApp (pruebas en vivo antes de entrega)
+  whatsappPhone: '51918760291',
+  isWhatsappPlaceholder: false,
+  storeCoords: { lat: -12.0628, lng: -77.1105 },
+  deliveryZones: [
+    { id: 'zona-1', label: 'Zona 1 · 0 a 2 km (Bellavista cercano)', maxKm: 2, fee: 4 },
+    { id: 'zona-2', label: 'Zona 2 · 2 a 5 km (Callao / La Perla / San Miguel)', maxKm: 5, fee: 9 },
+    { id: 'zona-3', label: 'Zona 3 · 5 a 8 km (Zonas alejadas)', maxKm: 8, fee: 13 },
+    { id: 'zona-custom', label: 'Más de 8 km (Tarifa a confirmar por WSP)', maxKm: 999, fee: 0, confirmOnWa: true }
+  ],
   instagramUrl: 'https://www.instagram.com/ramoscoffee.pe/',
   pedidosYaUrl:
     'https://www.pedidosya.com.pe/restaurantes/lima/ramos-coffee-24a74556-a6cc-42ef-9841-14b9da35bab6-menu',

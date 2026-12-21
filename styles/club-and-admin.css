@@ -356,3 +356,200 @@
     grid-template-columns: repeat(5, 1fr);
   }
 }
+
+/* CRM de Fidelización, Retención y Notificaciones PWA */
+.loyalty-visit-meta {
+  font-size: 0.76rem;
+  color: rgba(245, 235, 214, 0.85);
+  margin-top: 6px;
+}
+
+.notif-optin-card {
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #f5efe2 0%, #ffffff 100%);
+  border-left: 4px solid var(--caramel-500);
+}
+
+.club-promos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.club-promo-item {
+  background: var(--cream-100);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.crm-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.crm-notif-bar {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-left: 4px solid var(--forest-900);
+}
+
+.crm-toolbar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 600px) {
+  .crm-toolbar {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+
+.crm-cust-card {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.crm-cust-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.crm-cust-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+  margin-top: 3px;
+}
+
+.crm-cust-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.retention-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.retention-pill.is-active { background: #e3f3eb; color: #166542; }
+.retention-pill.is-ready { background: #082f2d; color: #f5ebd6; }
+.retention-pill.is-near { background: #f7ecdd; color: #9c621d; }
+.retention-pill.is-risk { background: #fff0d6; color: #a15206; }
+.retention-pill.is-inactive { background: #fdebe8; color: #b43c2c; }
+.retention-pill.is-vip { background: #f5ebd6; color: #824f14; margin-left: 4px; }
+
+.crm-promo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--cream-100);
+  border: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.crm-promo-item.is-paused {
+  opacity: 0.65;
+}
+
+/* Modal de vista previa y selector de destinatarios */
+.promo-hist-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.promo-hist-chip {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #166542;
+  background: #e3f3eb;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.psm-preview-box {
+  background: var(--cream-100);
+  border: 1.5px dashed var(--caramel-500);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.psm-preview-tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--caramel-600, #9c621d);
+}
+
+.psm-recipient-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.psm-recipient-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+}
+
+.psm-recipient-row.is-selected {
+  border-color: var(--forest-900);
+  background: #f5efe2;
+}
+
+.psm-rec-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.psm-rec-check input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--forest-900);
+  flex-shrink: 0;
+}

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Plan Completo Flexible — Ramos Coffee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./plan-flexible.css" />
+</head>
+<body>
+  <!-- PÁGINA 1: PORTADA + ARQUITECTURA EN 1 VISTAZO -->
+  <section class="page">
+    <div>
+      <div class="hero-split">
+        <div>
+          <div class="hero-brand">
+            <img class="hero-logo" src="../assets/logo-ramos.jpeg" alt="Ramos Coffee" />
+            <div>
+              <div class="eyebrow" style="margin-bottom:1px;">Propuesta Personalizada · Erik · Ramos Coffee</div>
+              <div style="font-size:11px;color:#e7efed;font-weight:600;">Reunión de Cierre · Bellavista, Callao</div>
+            </div>
+          </div>
+          <h1>Plan Completo Flexible</h1>
+          <p>Tu <strong>Carta Digital (79 fotos)</strong>, tu app <strong>Club Ramos</strong> instalable y un <strong>Panel Privado oculto</strong> con nube Firebase, soporte y crecimiento a tu medida.</p>
+          <div class="hero-pills">
+            <span class="price-hero-pill">S/ 180 arranque + S/ 99/mes</span>
+            <a class="url-pill" href="https://lokdrak.github.io/ramos-coffee/">● Ver demo en vivo</a>
+          </div>
+        </div>
+        <div class="phone-frame phone-frame-hero">
+          <div class="phone-notch"></div>
+          <img class="phone-screen" src="./capturas/app-carta.png" alt="Carta Digital Ramos Coffee" />
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card dark">
+          <div class="kpi-value">S/ 180</div>
+          <div class="kpi-label">Implementación</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">S/ 99/m</div>
+          <div class="kpi-label">Nube · Mín. 3 meses</div>
+        </div>
+        <div class="kpi-card dark">
+          <div class="kpi-value">79</div>
+          <div class="kpi-label">Productos con foto</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">0%</div>
+          <div class="kpi-label">Comisión WhatsApp</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Arquitectura en 1 vistazo: Simple afuera, segura adentro</h2>
+      <div class="card" style="margin-bottom:14px;">
+        <svg class="svg-chart" viewBox="0 0 650 220" xmlns="http://www.w3.org/2000/svg">
+          <!-- Public PWA Box -->
+          <rect x="8" y="14" width="212" height="192" rx="16" fill="#f5efe2" stroke="#c48b47" stroke-width="2"/>
+          <rect x="24" y="28" width="106" height="20" rx="10" fill="#166542"/>
+          <text x="77" y="41" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="800" fill="#ffffff">1 APP PWA PÚBLICA</text>
+          <text x="24" y="68" font-family="Playfair Display, Georgia, serif" font-size="16" font-weight="700" fill="#082f2d">Para tus clientes</text>
+          <text x="24" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" fill="#4f615d">Abren por QR en mesa o link de IG</text>
+
+          <rect x="24" y="98" width="180" height="28" rx="8" fill="#ffffff" stroke="#e3d5b8"/>
+          <circle cx="38" cy="112" r="4" fill="#166542"/>
+          <text x="48" y="116" font-family="Plus Jakarta Sans, sans-serif" font-size="10.2" font-weight="700" fill="#082f2d">Carta Digital + Pedidos WSP</text>
+          <rect x="24" y="132" width="180" height="28" rx="8" fill="#ffffff" stroke="#e3d5b8"/>
+          <circle cx="38" cy="146" r="4" fill="#c48b47"/>
+          <text x="48" y="150" font-family="Plus Jakarta Sans, sans-serif" font-size="10.2" font-weight="700" fill="#082f2d">Club Ramos (8 sellos + App)</text>
+          <rect x="24" y="166" width="180" height="28" rx="8" fill="#ffffff" stroke="#e3d5b8"/>
+          <circle cx="38" cy="180" r="4" fill="#082f2d"/>
+          <text x="48" y="184" font-family="Plus Jakarta Sans, sans-serif" font-size="10.2" font-weight="700" fill="#082f2d">Club Lectura (25% OFF)</text>
+
+          <!-- Arrows to Firebase -->
+          <path d="M224 110 L256 110 M249 103 L257 110 L249 117" stroke="#c48b47" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M256 122 L224 122 M231 115 L223 122 L231 129" stroke="#082f2d" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Center Cloud: Firebase -->
+          <rect x="262" y="42" width="126" height="136" rx="16" fill="#082f2d"/>
+          <circle cx="325" cy="79" r="21" fill="rgba(226,185,130,0.2)" stroke="#e2b982" stroke-width="1.5"/>
+          <path d="M315 84 C315 76 320 73 325 73 C330 73 335 76 335 84 Z" fill="none" stroke="#e2b982" stroke-width="2"/>
+          <circle cx="325" cy="79" r="3" fill="#e2b982"/>
+          <text x="325" y="117" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#f5ebd6">NUBE FIREBASE</text>
+          <text x="325" y="133" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.2" fill="#e2b982">Tiempo real 24/7</text>
+          <text x="325" y="150" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.6" fill="#d9e7e4">Reglas estrictas</text>
+          <text x="325" y="162" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.6" fill="#d9e7e4">Sellos · Stock · Precios</text>
+
+          <!-- Arrows to Private Panel -->
+          <path d="M394 110 L426 110 M419 103 L427 110 L419 117" stroke="#c48b47" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M426 122 L394 122 M401 115 L393 122 L401 129" stroke="#082f2d" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Private Admin Box -->
+          <rect x="430" y="14" width="212" height="192" rx="16" fill="#102927" stroke="#c48b47" stroke-width="2"/>
+          <rect x="446" y="28" width="128" height="20" rx="10" fill="#c48b47"/>
+          <text x="510" y="41" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="800" fill="#ffffff">PANEL OCULTO PRIVADO</text>
+          <text x="446" y="68" font-family="Playfair Display, Georgia, serif" font-size="16" font-weight="700" fill="#f5ebd6">/barista.html</text>
+          <text x="446" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="9.3" fill="#e2b982">Sin botón visible para clientes</text>
+
+          <rect x="446" y="98" width="180" height="28" rx="8" fill="rgba(255,255,255,0.09)" stroke="rgba(226,185,130,0.4)"/>
+          <circle cx="460" cy="112" r="4" fill="#e2b982"/>
+          <text x="470" y="116" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="#f5ebd6">Login Firebase (Correo+Clave)</text>
+          <rect x="446" y="132" width="180" height="28" rx="8" fill="rgba(255,255,255,0.09)" stroke="rgba(226,185,130,0.4)"/>
+          <circle cx="460" cy="146" r="4" fill="#7fd1a8"/>
+          <text x="470" y="150" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="#f5ebd6">Sellos · Agotado · Precios</text>
+          <rect x="446" y="166" width="180" height="28" rx="8" fill="rgba(196,139,71,0.22)" stroke="#c48b47"/>
+          <circle cx="460" cy="180" r="4" fill="#c48b47"/>
+          <text x="470" y="184" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="#f5ebd6">Fase 2: Costos (Solo Erik)</text>
+        </svg>
+      </div>
+
+      <div class="card-cream" style="display:grid;grid-template-columns:1.35fr 0.65fr;gap:12px;align-items:center;">
+        <div>
+          <span class="pill pill-forest">¿Por qué es un plus real?</span>
+          <h3 style="font-size:14px;color:#082f2d;margin-bottom:4px;">Todo en una sola app, pero 100% blindado</h3>
+          <p class="muted">El cliente <strong>solo ve tu carta y su tarjeta Club Ramos</strong> (que puede instalar en su celular como app). El panel de trabajo vive aparte en <code>/barista.html</code>, protegido por Firebase Auth real — nadie puede entrar ni ver tus precios internos o costos.</p>
+        </div>
+        <div class="thumb-row">
+          <img src="../assets/productos/cmb-triple-pasado.jpg" alt="Combo" />
+          <img src="../assets/productos/esp-affogato-brownie.jpg" alt="Affogato" />
+          <img src="../assets/productos/met-chemex.jpg" alt="Chemex" />
+        </div>
+      </div>
+    </div>
+
+    <div class="page-foot">
+      <span>Ramos Coffee · Plan Completo Flexible (Propuesta Erik)</span>
+      <span>Página 1 de 4</span>
+    </div>
+  </section>
+
+  <!-- PÁGINA 2: TOUR VISUAL + ROLES Y SEGURIDAD -->
+  <section class="page">
+    <div>
+      <div class="eyebrow eyebrow-dark">Así funciona en el día a día</div>
+      <h2 class="section-title">Pantallas reales que ya puedes probar hoy</h2>
+
+      <div class="grid-3" style="margin: 8px 0 18px;">
+        <div class="tour-col">
+          <div class="phone-frame phone-frame-sm">
+            <div class="phone-notch"></div>
+            <img class="phone-screen" src="./capturas/app-carta.png" alt="Carta Digital" />
+          </div>
+          <div class="tour-caption">
+            <div class="tour-num">1</div>
+            <h3>Carta Digital + Ofertas</h3>
+            <p class="muted">79 fotos, filtros con íconos, combos, molienda 250g y carrito listo para WhatsApp.</p>
+          </div>
+        </div>
+
+        <div class="tour-col">
+          <div class="phone-frame phone-frame-sm">
+            <div class="phone-notch"></div>
+            <img class="phone-screen" src="./capturas/app-club.png" alt="Club Ramos" />
+          </div>
+          <div class="tour-caption">
+            <div class="tour-num">2</div>
+            <h3>Club Ramos (PWA)</h3>
+            <p class="muted">Tarjeta de 8 sellos instalable desde la web + reserva y Carnet 25% OFF de Lectura.</p>
+          </div>
+        </div>
+
+        <div class="tour-col">
+          <div class="phone-frame phone-frame-sm">
+            <div class="phone-notch"></div>
+            <img class="phone-screen" src="./capturas/app-admin.png" alt="Panel Privado" />
+          </div>
+          <div class="tour-caption">
+            <div class="tour-num">3</div>
+            <h3>Panel Privado Oculto</h3>
+            <p class="muted">Sin acceso público. Login por rol para sellos, <em>Agotado hoy</em>, precios y QRs de mesas.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">3 niveles de acceso: cada quien ve solo lo suyo</h2>
+      <div class="grid-3" style="margin-bottom:16px;">
+        <div class="role-card role-green">
+          <div>
+            <div class="icon-badge" style="background:#e3f3eb;color:#166542;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <span class="pill pill-green">Público · Sin clave</span>
+            <h3>Cliente</h3>
+            <div class="role-sub">QR en mesa o link de Instagram</div>
+            <ul class="checks">
+              <li><span class="chk">✓</span><span>Ver 79 productos con foto real</span></li>
+              <li><span class="chk">✓</span><span>Pedir por WhatsApp (0% comisión)</span></li>
+              <li><span class="chk">✓</span><span>Instalar tarjeta Club (8 sellos)</span></li>
+              <li><span class="chk">✓</span><span>Reservar Club Lectura (25% OFF)</span></li>
+              <li><span class="chk chk-no">✕</span><span>No ve botón de panel admin</span></li>
+            </ul>
+          </div>
+          <div class="role-foot">Experiencia rápida, cero registro largo</div>
+        </div>
+
+        <div class="role-card">
+          <div>
+            <div class="icon-badge" style="background:#f7ecdd;color:#9c621d;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/></svg>
+            </div>
+            <span class="pill pill-gold">Correo + Clave</span>
+            <h3>Barista</h3>
+            <div class="role-sub">Cuenta operativa en /barista.html</div>
+            <ul class="checks">
+              <li><span class="chk">✓</span><span>Sumar y canjear sellos al instante</span></li>
+              <li><span class="chk">✓</span><span>Marcar <em>Agotado hoy</em> en 1 toque</span></li>
+              <li><span class="chk">✓</span><span>Validar cupos Club de Lectura</span></li>
+              <li><span class="chk">✓</span><span>Copiar links y QRs por mesa</span></li>
+              <li><span class="chk chk-no">✕</span><span>Bloqueado: precios y costos</span></li>
+            </ul>
+          </div>
+          <div class="role-foot">Ideal para turno de barra sin riesgo</div>
+        </div>
+
+        <div class="role-card role-owner">
+          <div>
+            <div class="icon-badge icon-badge-dark">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <span class="pill pill-dark">Control Total · Erik</span>
+            <h3>Dueño (Erik)</h3>
+            <div class="role-sub">Seguridad verificada en Firebase</div>
+            <ul class="checks" style="color:#f5ebd6;">
+              <li><span class="chk chk-gold">✓</span><span><strong>Todo lo del Barista</strong></span></li>
+              <li><span class="chk chk-gold">✓</span><span>Editar precios en vivo desde celular</span></li>
+              <li><span class="chk chk-gold">✓</span><span>Respaldo total de clientes y club</span></li>
+              <li><span class="chk chk-gold">✓</span><span>Administrar accesos del equipo</span></li>
+              <li><span class="chk chk-gold">★</span><span><strong>Fase 2:</strong> Costos y Márgenes</span></li>
+            </ul>
+          </div>
+          <div class="role-foot">Exclusivo para tu correo personal</div>
+        </div>
+      </div>
+
+      <div class="note-strip">
+        <div class="icon-badge" style="margin:0;flex-shrink:0;background:#ffffff;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div>
+          <div style="font-size:11.5px;font-weight:800;color:#082f2d;">¿Cómo se instala Club Ramos en el celular del cliente?</div>
+          <div class="muted">Dentro de la misma carta, un botón <strong>"Instalar Club Ramos"</strong> guarda el ícono directo en su pantalla de inicio (Android en 1 toque, iPhone con guía visual). Así tiene su tarjeta de sellos siempre a la mano sin ocupar espacio de Play Store.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-foot">
+      <span>Ramos Coffee · Pantallas, Roles y Seguridad</span>
+      <span>Página 2 de 4</span>
+    </div>
+  </section>
+
+  <!-- PÁGINA 3: LÍNEA DE TIEMPO DE PAGOS + ROI REAL -->
+  <section class="page">
+    <div>
+      <div class="eyebrow eyebrow-dark">Cuentas claras desde el día 1</div>
+      <h2 class="section-title">¿Cuándo pagas cada monto? (Sin sorpresas)</h2>
+
+      <div class="card" style="margin-bottom:16px;padding:16px 14px 12px;">
+        <svg class="svg-chart" viewBox="0 0 650 156" xmlns="http://www.w3.org/2000/svg">
+          <!-- Connector line -->
+          <line x1="80" y1="48" x2="570" y2="48" stroke="#e3d5b8" stroke-width="4" stroke-linecap="round"/>
+          <line x1="80" y1="48" x2="245" y2="48" stroke="#c48b47" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- Node 1: Día 1 -->
+          <circle cx="80" cy="48" r="22" fill="#082f2d"/>
+          <text x="80" y="53" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#f5ebd6">DÍA 1</text>
+          <rect x="14" y="82" width="132" height="62" rx="10" fill="#f5efe2" stroke="#c48b47" stroke-width="1.5"/>
+          <text x="80" y="102" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="16" font-weight="700" fill="#082f2d">S/ 180</text>
+          <text x="80" y="118" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="800" fill="#9c621d">Arranque / Setup</text>
+          <text x="80" y="132" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.6" fill="#4f615d">Firebase + QRs + datos</text>
+
+          <!-- Node 2: 48h -->
+          <circle cx="243" cy="48" r="22" fill="#c48b47"/>
+          <text x="243" y="53" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#ffffff">48 H</text>
+          <rect x="177" y="82" width="132" height="62" rx="10" fill="#ffffff" stroke="#e4dfd2" stroke-width="1.5"/>
+          <text x="243" y="102" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="14.5" font-weight="700" fill="#082f2d">En Vivo</text>
+          <text x="243" y="118" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="800" fill="#166542">Link #1 en Instagram</text>
+          <text x="243" y="132" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.6" fill="#4f615d">Listo para recibir pedidos</text>
+
+          <!-- Node 3: 7 días -->
+          <circle cx="407" cy="48" r="22" fill="#166542"/>
+          <text x="407" y="53" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="800" fill="#ffffff">7 DÍAS</text>
+          <rect x="341" y="82" width="132" height="62" rx="10" fill="#e3f3eb" stroke="#9fd4ba" stroke-width="1.5"/>
+          <text x="407" y="102" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="16" font-weight="700" fill="#166542">S/ 0</text>
+          <text x="407" y="118" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="800" fill="#166542">Marcha Blanca</text>
+          <text x="407" y="132" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.6" fill="#2c5e46">Ajustes y pruebas reales</text>
+
+          <!-- Node 4: Mes 1-3 -->
+          <circle cx="570" cy="48" r="22" fill="#082f2d"/>
+          <text x="570" y="52" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.2" font-weight="800" fill="#e2b982">M 1–3</text>
+          <rect x="504" y="82" width="132" height="62" rx="10" fill="#082f2d"/>
+          <text x="570" y="102" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="15.5" font-weight="700" fill="#f5ebd6">S/ 99/mes</text>
+          <text x="570" y="118" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.2" font-weight="800" fill="#e2b982">Mínimo 3 meses</text>
+          <text x="570" y="132" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.4" fill="#d9e7e4">Nube + Soporte continuo</text>
+        </svg>
+        <div style="margin-top:8px;text-align:center;font-size:10.3px;color:#4f615d;">
+          Inversión total asegurada (3 primeros meses): <strong style="color:#082f2d;">S/ 180 + (3 × S/ 99) = S/ 477</strong> · Luego decides si sigues mes a mes sin ataduras.
+        </div>
+      </div>
+
+      <h2 class="section-title">¿Cómo se paga solo? (35 pedidos al mes)</h2>
+      <div class="card-cream" style="margin-bottom:16px;">
+        <svg class="svg-chart" viewBox="0 0 650 150" xmlns="http://www.w3.org/2000/svg">
+          <text x="12" y="22" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="800" fill="#4f615d">Ejemplo conservador: 35 pedidos/mes de S/ 12.85 promedio (~S/ 450 en ventas)</text>
+
+          <!-- Bar 1: PedidosYa -->
+          <text x="12" y="56" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#16211f">PedidosYa</text>
+          <text x="12" y="70" font-family="Plus Jakarta Sans, sans-serif" font-size="9.4" fill="#6b7c78">~28% comisión</text>
+          <rect x="135" y="40" width="320" height="34" rx="8" fill="#d9e2e0"/>
+          <rect x="455" y="40" width="180" height="34" rx="8" fill="#d65a47"/>
+          <text x="295" y="61" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#082f2d">S/ 324 para ti</text>
+          <text x="545" y="61" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#ffffff">-S/ 126 perdidos</text>
+
+          <!-- Bar 2: Carta + WSP -->
+          <text x="12" y="109" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#082f2d">Tu Carta + WSP</text>
+          <text x="12" y="123" font-family="Plus Jakarta Sans, sans-serif" font-size="9.4" fill="#166542" font-weight="700">0% comisión</text>
+          <rect x="135" y="93" width="500" height="34" rx="8" fill="#082f2d"/>
+          <text x="385" y="114" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="800" fill="#f5ebd6">S/ 450 para Ramos Coffee  (+S/ 126 ahorrados al mes)</text>
+        </svg>
+        <div style="margin-top:8px;display:flex;justify-content:center;gap:16px;font-size:10.8px;font-weight:700;">
+          <span style="color:#166542;">✓ Ahorro: S/ 126/mes</span>
+          <span style="color:#082f2d;">− Mensualidad: S/ 99/mes</span>
+          <span style="background:#082f2d;color:#f5ebd6;padding:2px 10px;border-radius:99px;">Te sobran +S/ 27/mes</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">¿Qué cubre exactamente tu mensualidad de S/ 99?</h2>
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="card" style="text-align:center;">
+          <div class="icon-badge" style="margin:0 auto 6px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          </div>
+          <h3 style="font-size:12.8px;color:#082f2d;margin-bottom:3px;">Nube Firebase 24/7</h3>
+          <p class="muted">Sincronización en vivo de sellos, stock <em>Agotado hoy</em> y precios sin caídas.</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div class="icon-badge" style="margin:0 auto 6px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 style="font-size:12.8px;color:#082f2d;margin-bottom:3px;">Seguridad + Respaldos</h3>
+          <p class="muted">Reglas de servidor para proteger tus clientes y datos del Club de Lectura.</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div class="icon-badge" style="margin:0 auto 6px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3 style="font-size:12.8px;color:#082f2d;margin-bottom:3px;">Soporte directo WSP</h3>
+          <p class="muted">Cambios de fotos, campañas, banners de temporada y ayuda técnica rápida.</p>
+        </div>
+      </div>
+
+      <div class="note-strip">
+        <div class="icon-badge" style="margin:0;flex-shrink:0;background:#ffffff;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        </div>
+        <div>
+          <div style="font-size:11.3px;font-weight:800;color:#082f2d;">¿Y la impresora de tickets? (Opcional a futuro)</div>
+          <div class="muted">Por ahora <strong>no hace falta gastar en impresora</strong>: los pedidos llegan ordenados por WhatsApp listos para preparar. Cuando el local crezca y decidas sumar una impresora térmica, podemos activar el botón de impresión directa sin cambiar de sistema.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-foot">
+      <span>Ramos Coffee · Pagos, Retorno y Cobertura Mensual</span>
+      <span>Página 3 de 4</span>
+    </div>
+  </section>
+
+  <!-- PÁGINA 4: HOJA DE RUTA (FASE 1 + BONUS COSTOS) + CHECKLIST 5:00 PM -->
+  <section class="page">
+    <div>
+      <div class="eyebrow eyebrow-dark">Hoja de ruta hecha a tu medida</div>
+      <h2 class="section-title">De la reunión de hoy a vender en piloto automático</h2>
+
+      <div class="grid-2" style="margin: 10px 0 18px;">
+        <div class="roadmap-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="pill pill-green" style="margin:0;">Fase 1 · En vivo en 48h</span>
+            <span style="font-size:10px;font-weight:800;color:#166542;">INCLUIDO HOY</span>
+          </div>
+          <h3 style="font-size:16.5px;color:#082f2d;margin-bottom:4px;">Carta + Club + Panel Seguro</h3>
+          <p class="muted" style="margin-bottom:10px;">Todo listo para salir en Instagram y en las mesas del local.</p>
+          <ul class="checks">
+            <li><span class="chk">✓</span><span><strong>79 productos</strong> con foto y tus precios reales</span></li>
+            <li><span class="chk">✓</span><span>Pedidos directos a tu <strong>WhatsApp oficial</strong></span></li>
+            <li><span class="chk">✓</span><span><strong>Club Ramos PWA</strong> instalable (8 sellos)</span></li>
+            <li><span class="chk">✓</span><span><strong>Club de Lectura</strong> + Carnet 25% OFF</span></li>
+            <li><span class="chk">✓</span><span>Panel oculto <code>/barista.html</code> con roles Firebase</span></li>
+            <li><span class="chk">✓</span><span>Archivos digitales de <strong>QRs por mesa</strong> listos</span></li>
+          </ul>
+        </div>
+
+        <div class="roadmap-card phase-dark">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="pill pill-dark" style="margin:0;">Fase 2 · Bonus Amigo</span>
+            <span style="font-size:10px;font-weight:800;color:#e2b982;">PRÓXIMO PASO</span>
+          </div>
+          <h3 style="font-size:16.5px;color:#f5ebd6;margin-bottom:4px;">App de Costos y Márgenes</h3>
+          <p style="font-size:10.6px;color:rgba(245,235,214,0.82);margin-bottom:10px;">Integrada dentro del <strong>mismo panel de Dueño</strong> — solo visible para Erik.</p>
+          <ul class="checks" style="color:#f5ebd6;">
+            <li><span class="chk chk-gold">★</span><span><strong>Adiós al cálculo "al ojo":</strong> registra insumos reales</span></li>
+            <li><span class="chk chk-gold">★</span><span><strong>Recetas (escandallo):</strong> vinculadas a tus 79 ítems</span></li>
+            <li><span class="chk chk-gold">★</span><span><strong>Margen automático %</strong> por cada bebida o postre</span></li>
+            <li><span class="chk chk-gold">★</span><span><strong>Alertas visuales</strong> cuando sube un insumo</span></li>
+            <li><span class="chk chk-gold">★</span><span>Cero contraseñas extra: entra con tu misma cuenta</span></li>
+            <li><span class="chk chk-gold">★</span><span>Base de datos protegida solo para Dueño</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section-title">5 datos rápidos para definir hoy a las 5:00 p.m.</h2>
+      <div class="check-grid" style="margin-bottom:16px;">
+        <div class="check-tile">
+          <div class="check-num">1</div>
+          <h4>WhatsApp oficial</h4>
+          <p>Número real donde llegarán los pedidos.</p>
+        </div>
+        <div class="check-tile">
+          <div class="check-num">2</div>
+          <h4>Correos de acceso</h4>
+          <p>1 Dueño (Erik) y 1 cuenta para barra.</p>
+        </div>
+        <div class="check-tile">
+          <div class="check-num">3</div>
+          <h4>Precios finales</h4>
+          <p>Confirmar si algún ítem cambió de precio.</p>
+        </div>
+        <div class="check-tile">
+          <div class="check-num">4</div>
+          <h4>Total de mesas</h4>
+          <p>Para generar los QRs exactos del local.</p>
+        </div>
+        <div class="check-tile">
+          <div class="check-num">5</div>
+          <h4>Club Lectura</h4>
+          <p>Fecha, libro y fotos reales prioritarias.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card-cream" style="display:flex;gap:10px;align-items:center;">
+          <div class="icon-badge" style="margin:0;flex-shrink:0;background:#ffffff;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:800;color:#082f2d;">Dominio propio (opcional)</div>
+            <div class="muted">Ej. <code>ramoscoffee.pe</code> (~S/ 55–110/año). Gratis con subdominio HTTPS.</div>
+          </div>
+        </div>
+        <div class="card-cream" style="display:flex;gap:10px;align-items:center;">
+          <div class="icon-badge" style="margin:0;flex-shrink:0;background:#ffffff;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:800;color:#082f2d;">Stickers QR físicos</div>
+            <div class="muted">Entregamos los archivos digitales listos; impresión corre por el local.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;padding:12px 15px;border-left:4px solid #166542;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <div style="font-size:12px;font-weight:800;color:#082f2d;">Resumen Final — Plan Completo Flexible</div>
+            <div class="muted">Carta Digital + Club Ramos PWA + Panel Privado Firebase + Soporte continuo · <strong>Mínimo 3 meses</strong></div>
+          </div>
+          <div style="text-align:right;flex-shrink:0;">
+            <div style="font-family:'Playfair Display',Georgia,serif;font-size:21px;font-weight:700;color:#082f2d;line-height:1.05;">S/ 180</div>
+            <div style="font-size:10.5px;font-weight:800;color:#a56e2d;">+ S/ 99/mes</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <div>
+          <span class="eyebrow">Demo lista para probar en la reunión</span>
+          <h3 style="font-family:'Playfair Display',Georgia,serif;font-size:20px;color:#f5ebd6;margin-bottom:5px;">Ramos Coffee en tu Celular</h3>
+          <p style="font-size:11px;color:#e7efed;margin-bottom:10px;">
+            Recorre las 79 fotos, arma un pedido de prueba, activa tu tarjeta Club Ramos y prueba el Panel Barista demo con el PIN <strong style="color:#e2b982;">2026</strong>.
+          </p>
+          <a class="url-pill" href="https://lokdrak.github.io/ramos-coffee/">
+            <span>●</span> https://lokdrak.github.io/ramos-coffee/
+          </a>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <img src="../assets/logo-ramos.jpeg" alt="Logo Ramos Coffee" style="width:60px;height:60px;border-radius:14px;background:#fff;padding:5px;object-fit:contain;margin-bottom:6px;" />
+          <div style="font-size:11px;font-weight:800;color:#e2b982;">Alexis Temoche</div>
+          <div style="font-size:9.3px;color:rgba(251,248,242,0.82);">Soluciones Digitales a Medida</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-foot">
+      <span>Ramos Coffee · Bellavista, Callao · Plan Completo Flexible</span>
+      <span>Página 4 de 4</span>
+    </div>
+  </section>
+</body>
+</html>

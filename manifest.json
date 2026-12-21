@@ -10,10 +10,30 @@
   "lang": "es-PE",
   "icons": [
     {
-      "src": "./assets/icon-ramos.jpeg",
-      "sizes": "512x512",
-      "type": "image/jpeg",
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Carta Digital",
+      "short_name": "Carta",
+      "url": "./index.html#menu",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Club Ramos",
+      "short_name": "Club Ramos",
+      "url": "./index.html#club",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

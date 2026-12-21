@@ -1,0 +1,314 @@
+/* Delivery por zonas / GPS en el carrito */
+.delivery-zone-box {
+  background: var(--cream-100);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.delivery-gps-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.delivery-km-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e3f3eb;
+  color: #166542;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.cart-summary-sub {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+/* Módulo de Costeos, Compras y Gráficas */
+.costing-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cost-subtabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: var(--cream-100);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+.cost-subtab {
+  border: none;
+  background: transparent;
+  padding: 8px 6px;
+  border-radius: 9px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.cost-subtab.is-active {
+  background: var(--forest-900);
+  color: var(--cream-50, #fbf8f2);
+}
+
+.cost-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .cost-kpi-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.cost-kpi {
+  padding: 12px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-top: 3px solid var(--forest-900);
+}
+
+.cost-kpi.is-warn {
+  border-top-color: #d65a47;
+}
+
+.cost-kpi strong {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--forest-900);
+}
+
+.cost-kpi span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.cost-chart-card {
+  padding: 14px;
+}
+
+.cost-chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.cost-chart-head h4 {
+  color: var(--forest-900);
+  font-size: 0.94rem;
+}
+
+.costing-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.chart-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.cost-alert-row,
+.purchase-row,
+.ing-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  flex-wrap: wrap;
+}
+
+.cost-alert-row {
+  border-bottom: 1px dashed var(--line);
+  padding: 9px 0;
+}
+
+.cost-alert-row:last-child {
+  border-bottom: none;
+}
+
+.cost-filter-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cost-filter-btn {
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--ink-soft);
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cost-filter-btn.is-active {
+  background: var(--gold-500, #c48b47);
+  border-color: var(--gold-500, #c48b47);
+  color: #ffffff;
+}
+
+.recipe-card {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recipe-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.recipe-compare {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--cream-100);
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+}
+
+.recipe-card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cost-pill {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.pill-ok { background: #e3f3eb; color: #166542; }
+.pill-warn { background: #f7ecdd; color: #9c621d; }
+.pill-danger { background: #fdebe8; color: #b43c2c; }
+.pill-none { background: #eceae4; color: #6b7c78; }
+
+.cost-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.cost-delta {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-left: 4px;
+}
+
+.cost-delta.is-up { background: #fdebe8; color: #b43c2c; }
+.cost-delta.is-down { background: #e3f3eb; color: #166542; }
+
+.recipe-live-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  background: var(--forest-900);
+  color: #f5ebd6;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.recipe-live-bar span {
+  display: block;
+  font-size: 0.66rem;
+  opacity: 0.8;
+}
+
+.recipe-live-bar strong {
+  font-size: 0.88rem;
+}
+
+.recipe-lines-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.recipe-line-row {
+  display: grid;
+  grid-template-columns: 1fr 70px 58px auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.recipe-line-cost {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: right;
+  color: var(--forest-900);
+}
+
+.delivery-zone-edit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--line);
+  flex-wrap: wrap;
+}
+
+.delivery-zone-edit-row:last-child {
+  border-bottom: none;
+}

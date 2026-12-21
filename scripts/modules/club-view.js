@@ -8,6 +8,13 @@ import {
   reserveReadingClub,
   setActiveCustomerPhone
 } from '../services/data-service.js';
+import {
+  getActivePromos,
+  getCustomerRetentionInfo,
+  getPwaNotificationStatus,
+  requestPwaNotificationPermission,
+  sendPwaNotification
+} from '../services/loyalty-crm-service.js';
 import { escapeHtml, showConfirmModal, showToast } from './ui-feedback.js';
 
 function buildMiniQrSvg(seedText) {
@@ -77,6 +84,10 @@ export function renderClubView(container) {
               <span>${customer.stamps} / ${target} sellos</span>
               <span>Premios canjeados: ${customer.rewardsRedeemed}</span>
             </div>
+            ${(() => {
+              const info = getCustomerRetentionInfo(customer, target);
+              return `<div class="loyalty-visit-meta">${info.totalVisits} visitas totales · Última visita: <strong>${escapeHtml(info.daysLabel)}</strong>${info.cadenceDays ? ` · Cada ~${info.cadenceDays}d` : ''}</div>`;
+            })()}
 
             ${rewardReady
               ? `<div class="reward-banner">🎉 ¡Felicidades! Ya tienes <strong>${escapeHtml(appConfig.loyalty.rewardText)}</strong>. Muestra este código en barra.</div>`
@@ -165,18 +176,95 @@ export function renderClubView(container) {
     </div>
   `;
 
+  const activePromos = getActivePromos();
+  const notifStatus = getPwaNotificationStatus();
+
+  const notifOptInHtml = `
+    <div class="card notif-optin-card">
+      <div style="flex:1;min-width:170px;">
+        <strong style="color:var(--forest-900);font-size:0.9rem;">🔔 Recordatorios y promos en tu celular</strong>
+        <p class="muted" style="font-size:0.78rem;margin-top:2px;">
+          ${notifStatus === 'granted'
+            ? 'Notificaciones activas. Te avisaremos de promos 2x1 y cuando falte poco para tu café gratis.'
+            : notifStatus === 'denied'
+              ? 'Están bloqueadas en tu navegador. Actívalas desde la configuración del sitio si deseas recibir avisos.'
+              : notifStatus === 'unsupported'
+                ? 'En iPhone, agrega esta web a tu Pantalla de Inicio para recibir notificaciones PWA.'
+                : 'Activa las notificaciones PWA para recibir alertas de promos exclusivas y tu progreso de sellos.'
+          }
+        </p>
+      </div>
+      ${notifStatus === 'granted'
+        ? `<button class="btn btn-soft btn-sm" type="button" id="club-test-notif-btn">Probar aviso</button>`
+        : notifStatus === 'default'
+          ? `<button class="btn btn-primary btn-sm" type="button" id="club-enable-notif-btn">Activar alertas</button>`
+          : ''
+      }
+    </div>
+  `;
+
+  const promosHtml = activePromos.length
+    ? `
+      <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <h3 style="font-family:var(--font-serif);color:var(--forest-900);font-size:1.18rem;">Promos exclusivas del Club</h3>
+          <span class="badge badge-ok">${activePromos.length} activa${activePromos.length === 1 ? '' : 's'}</span>
+        </div>
+        <div class="club-promos-list">
+          ${activePromos.map((p) => `
+            <div class="club-promo-item">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <strong>${escapeHtml(p.title)}</strong>
+                <span class="badge badge-new">${escapeHtml(p.badge || 'Socios')}</span>
+              </div>
+              <p class="muted" style="font-size:0.8rem;margin-top:3px;">${escapeHtml(p.detail)}</p>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `
+    : '';
+
   container.innerHTML = `
     <div class="module-stack">
       <div class="module-header-card">
         <h2>Club Ramos</h2>
         <p>Tu tarjeta digital de sellos (<strong>8 cafés = 1 gratis</strong>) y tu carnet del Club de Lectura con <strong>${escapeHtml(appConfig.loyalty.readingClubDiscount)} de descuento</strong> en tienda.</p>
       </div>
+      ${notifOptInHtml}
       <div class="club-grid">
         ${loyaltyHtml}
         ${readingHtml}
       </div>
+      ${promosHtml}
     </div>
   `;
+
+  container.querySelector('#club-enable-notif-btn')?.addEventListener('click', async () => {
+    const res = await requestPwaNotificationPermission();
+    if (res.ok) {
+      showToast('¡Alertas activadas en tu celular!', 'success');
+      await sendPwaNotification({
+        title: '¡Bienvenido a las alertas de Club Ramos!',
+        body: 'Te avisaremos de promos 2x1 y cuando estés cerca de tu café gratis.',
+        tag: 'ramos-club-welcome'
+      });
+    } else {
+      showToast(res.error || 'No se activaron las notificaciones', 'danger');
+    }
+    renderClubView(container);
+  });
+
+  container.querySelector('#club-test-notif-btn')?.addEventListener('click', async () => {
+    const promo = activePromos[0];
+    const sent = await sendPwaNotification({
+      title: promo ? `${promo.title} · Club Ramos` : 'Recordatorio Club Ramos',
+      body: promo ? promo.detail : `Tienes ${customer ? `${customer.stamps}/${target}` : 'tu tarjeta lista'} en Ramos Coffee.`,
+      tag: 'ramos-club-test'
+    });
+    if (sent.ok) showToast('Notificación PWA enviada a tu pantalla', 'success');
+    else showToast(sent.error || 'Activa permisos de notificación', 'danger');
+  });
 
   container.querySelector('#club-auth-form')?.addEventListener('submit', (e) => {
     e.preventDefault();

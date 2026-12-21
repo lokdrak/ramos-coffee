@@ -1,24 +1,23 @@
 import { appConfig } from '../config/app-config.js';
 import { MENU_PRODUCTS } from '../data/menu-catalog.js';
 import {
-  addStamp,
   cancelReadingClub,
   getEffectivePrice,
   getState,
   isProductSoldOut,
-  redeemReward,
-  registerOrLoginCustomer,
   toggleReadingCheckIn,
   toggleSoldOut,
   updateProductPrice,
   updateReadingClubSession
 } from '../services/data-service.js';
+import { getDeliveryZones, updateDeliveryZone } from '../services/delivery-service.js';
 import { formatMoney } from '../services/whatsapp-service.js';
-import { escapeHtml, showConfirmModal, showToast } from './ui-feedback.js';
+import { renderCostingView } from './costing-view.js';
+import { renderLoyaltyCrmView } from './loyalty-crm-view.js';
+import { escapeHtml, showToast } from './ui-feedback.js';
 
 let isUnlocked = false;
 let activeSubTab = 'stamps';
-let customerSearch = '';
 let menuSearch = '';
 
 export function renderAdminPanel(container, { onMenuDataChanged }) {
@@ -52,64 +51,10 @@ export function renderAdminPanel(container, { onMenuDataChanged }) {
   }
 
   const state = getState();
-  const target = appConfig.loyalty.stampsTarget;
-  const readyCount = state.customers.filter((c) => c.stamps >= target).length;
-
   let bodyHtml = '';
 
   if (activeSubTab === 'stamps') {
-    const q = customerSearch.trim().toLowerCase();
-    const list = state.customers.filter(
-      (c) => !q || c.name.toLowerCase().includes(q) || c.phone.includes(q) || c.code.toLowerCase().includes(q)
-    );
-    const rows = list
-      .map((c) => {
-        const ready = c.stamps >= target;
-        return `
-          <div class="card admin-row">
-            <div>
-              <strong>${escapeHtml(c.name)}</strong>
-              <span class="badge ${ready ? 'badge-ok' : 'badge-pop'}" style="margin-left:6px;">${c.stamps}/${target} sellos</span>
-              <div class="muted" style="font-size:0.78rem;margin-top:2px;">Cel: ${escapeHtml(c.phone)} · Código: ${escapeHtml(c.code)}</div>
-            </div>
-            <div class="admin-row-actions">
-              <button class="btn btn-primary btn-sm" type="button" data-add-stamp="${escapeHtml(c.phone)}">+1 Sello</button>
-              ${ready ? `<button class="btn btn-accent btn-sm" type="button" data-redeem="${escapeHtml(c.phone)}">Canjear</button>` : ''}
-            </div>
-          </div>
-        `;
-      })
-      .join('');
-
-    const logs = state.activityLog
-      .slice(0, 5)
-      .map((l) => `<div style="font-size:0.78rem;color:var(--ink-soft);padding:6px 0;border-bottom:1px dashed var(--line);"><strong>${escapeHtml(l.time)}:</strong> ${escapeHtml(l.text)}</div>`)
-      .join('');
-
-    bodyHtml = `
-      <div class="stats-row">
-        <div class="card stat-box"><strong>${state.customers.length}</strong><span>Socios</span></div>
-        <div class="card stat-box"><strong>${readyCount}</strong><span>Premios listos</span></div>
-        <div class="card stat-box"><strong>${state.readingClub.attendees.length}/${state.readingClub.capacity}</strong><span>Club Lectura</span></div>
-      </div>
-
-      <div class="card" style="padding:14px;">
-        <h4 style="margin-bottom:8px;color:var(--forest-900);">Registrar cliente rápido en barra</h4>
-        <form id="admin-add-customer" style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input id="adm-cname" class="input" style="flex:1;min-width:140px;" type="text" placeholder="Nombre" required />
-          <input id="adm-cphone" class="input" style="flex:1;min-width:140px;" type="tel" maxlength="11" placeholder="Celular (9 dígitos)" required />
-          <button class="btn btn-soft btn-sm" type="submit">Crear + 1 sello</button>
-        </form>
-      </div>
-
-      <input id="adm-cust-search" class="input" type="search" placeholder="Buscar socio por nombre, celular o código RC..." value="${escapeHtml(customerSearch)}" />
-      <div class="admin-list">${rows || `<p class="muted" style="padding:12px;">Sin coincidencias.</p>`}</div>
-
-      <div class="card" style="padding:14px;">
-        <h4 style="margin-bottom:6px;color:var(--forest-900);">Actividad reciente</h4>
-        ${logs}
-      </div>
-    `;
+    bodyHtml = `<div id="loyalty-crm-mount"></div>`;
   } else if (activeSubTab === 'club') {
     const rc = state.readingClub;
     const attendeesHtml = rc.attendees
@@ -159,6 +104,8 @@ export function renderAdminPanel(container, { onMenuDataChanged }) {
       <h4 style="color:var(--forest-900);">Lista de inscritos (${rc.attendees.length}/${rc.capacity})</h4>
       <div class="admin-list">${attendeesHtml || `<p class="muted">Aún no hay inscritos.</p>`}</div>
     `;
+  } else if (activeSubTab === 'costing') {
+    bodyHtml = `<div id="costing-view-mount"></div>`;
   } else {
     const q = menuSearch.trim().toLowerCase();
     const products = MENU_PRODUCTS.filter((p) => !q || p.name.toLowerCase().includes(q));
@@ -190,7 +137,30 @@ export function renderAdminPanel(container, { onMenuDataChanged }) {
       .map((n) => `<button class="btn btn-outline btn-sm" type="button" data-copy-table="${n}">QR Mesa #${n}</button>`)
       .join('');
 
+    const deliveryRows = getDeliveryZones()
+      .filter((z) => !z.confirmOnWa)
+      .map(
+        (z) => `
+          <div class="delivery-zone-edit-row">
+            <div style="flex:1;min-width:150px;font-size:0.82rem;font-weight:700;color:var(--forest-900);">${escapeHtml(z.label.split('(')[0].trim())}</div>
+            <div class="admin-row-actions">
+              <input class="price-inline-input" type="number" step="0.5" min="0.5" value="${z.maxKm}" data-dz-km="${escapeHtml(z.id)}" aria-label="Límite km" title="Hasta km" />
+              <span class="muted" style="font-size:0.72rem;">km</span>
+              <input class="price-inline-input" type="number" step="0.5" min="0" value="${z.fee}" data-dz-fee="${escapeHtml(z.id)}" aria-label="Tarifa S/" title="Tarifa S/" />
+              <button class="btn btn-soft btn-sm" type="button" data-dz-save="${escapeHtml(z.id)}">OK</button>
+            </div>
+          </div>
+        `
+      )
+      .join('');
+
     bodyHtml = `
+      <div class="card" style="padding:14px;">
+        <h4 style="color:var(--forest-900);margin-bottom:4px;">Tarifas de Delivery por Distancia (km)</h4>
+        <p class="muted" style="font-size:0.76rem;margin-bottom:6px;">Ajusta el radio (km) y el costo en S/ que se suma automáticamente en el carrito.</p>
+        ${deliveryRows}
+      </div>
+
       <div class="card" style="padding:14px;">
         <h4 style="color:var(--forest-900);margin-bottom:4px;">Enlaces QR por Mesa</h4>
         <p class="muted" style="font-size:0.78rem;margin-bottom:10px;">Copia el enlace de cada mesa para generar su QR impreso.</p>
@@ -216,11 +186,22 @@ export function renderAdminPanel(container, { onMenuDataChanged }) {
         <button class="admin-subtab ${activeSubTab === 'stamps' ? 'is-active' : ''}" data-subtab="stamps" type="button">Sellos</button>
         <button class="admin-subtab ${activeSubTab === 'club' ? 'is-active' : ''}" data-subtab="club" type="button">Club Lectura</button>
         <button class="admin-subtab ${activeSubTab === 'menu' ? 'is-active' : ''}" data-subtab="menu" type="button">Carta / QR</button>
+        <button class="admin-subtab ${activeSubTab === 'costing' ? 'is-active' : ''}" data-subtab="costing" type="button">Costos</button>
       </div>
 
       ${bodyHtml}
     </div>
   `;
+
+  if (activeSubTab === 'stamps') {
+    const mount = container.querySelector('#loyalty-crm-mount');
+    renderLoyaltyCrmView(mount);
+  }
+
+  if (activeSubTab === 'costing') {
+    const mount = container.querySelector('#costing-view-mount');
+    renderCostingView(mount, { onMenuDataChanged });
+  }
 
   container.querySelector('#admin-lock-btn')?.addEventListener('click', () => {
     isUnlocked = false;
@@ -231,54 +212,6 @@ export function renderAdminPanel(container, { onMenuDataChanged }) {
     btn.addEventListener('click', () => {
       activeSubTab = btn.dataset.subtab;
       renderAdminPanel(container, { onMenuDataChanged });
-    });
-  });
-
-  container.querySelector('#admin-add-customer')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const res = registerOrLoginCustomer({
-      name: container.querySelector('#adm-cname').value,
-      phone: container.querySelector('#adm-cphone').value
-    });
-    if (!res.ok) return showToast(res.error, 'danger');
-    showToast(res.isNew ? 'Socio creado con 1 sello inicial' : 'Socio ya existía', 'success');
-    renderAdminPanel(container, { onMenuDataChanged });
-  });
-
-  const custInput = container.querySelector('#adm-cust-search');
-  custInput?.addEventListener('input', (e) => {
-    customerSearch = e.target.value;
-    renderAdminPanel(container, { onMenuDataChanged });
-    const next = container.querySelector('#adm-cust-search');
-    if (next) {
-      next.focus();
-      next.setSelectionRange(customerSearch.length, customerSearch.length);
-    }
-  });
-
-  container.querySelectorAll('[data-add-stamp]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const res = addStamp(btn.dataset.addStamp);
-      if (res.ok) {
-        showToast(res.rewardReady ? `¡Premio listo para ${res.customer.name}!` : `+1 sello sumado (${res.customer.stamps}/${target})`, 'success');
-        renderAdminPanel(container, { onMenuDataChanged });
-      }
-    });
-  });
-
-  container.querySelectorAll('[data-redeem]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const ok = await showConfirmModal({
-        title: 'Canjear premio gratis',
-        message: `Se descontarán ${target} sellos para entregar ${appConfig.loyalty.rewardText}.`,
-        confirmText: 'Sí, canjear'
-      });
-      if (!ok) return;
-      const res = redeemReward(btn.dataset.redeem);
-      if (res.ok) {
-        showToast(`Premio canjeado por ${res.customer.name}`, 'success');
-        renderAdminPanel(container, { onMenuDataChanged });
-      }
     });
   });
 
@@ -337,6 +270,18 @@ export function renderAdminPanel(container, { onMenuDataChanged }) {
       if (!res.ok) return showToast('Ingresa un precio válido', 'danger');
       showToast('Precio actualizado en la carta', 'success');
       onMenuDataChanged();
+      renderAdminPanel(container, { onMenuDataChanged });
+    });
+  });
+
+  container.querySelectorAll('[data-dz-save]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.dzSave;
+      const maxKm = container.querySelector(`[data-dz-km="${id}"]`)?.value;
+      const fee = container.querySelector(`[data-dz-fee="${id}"]`)?.value;
+      const res = updateDeliveryZone(id, { maxKm, fee });
+      if (!res.ok) return showToast(res.error, 'danger');
+      showToast('Tarifa de delivery actualizada', 'success');
       renderAdminPanel(container, { onMenuDataChanged });
     });
   });

@@ -1,27 +1,38 @@
-const CACHE_NAME = 'ramos-coffee-v5';
+const CACHE_NAME = 'ramos-coffee-v8';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
   './assets/logo-ramos.jpeg',
   './assets/icon-ramos.jpeg',
+  './assets/icon-192.png',
+  './assets/icon-512.png',
   './styles/tokens.css',
   './styles/layout.css',
   './styles/menu.css',
   './styles/club-and-admin.css',
+  './styles/costing.css',
   './styles/modals.css',
   './scripts/main.js',
   './scripts/config/app-config.js',
   './scripts/data/category-icons.js',
   './scripts/data/menu-catalog.js',
+  './scripts/data/costing-defaults.js',
   './scripts/services/data-service.js',
   './scripts/services/whatsapp-service.js',
+  './scripts/services/delivery-service.js',
+  './scripts/services/costing-service.js',
+  './scripts/services/loyalty-crm-service.js',
   './scripts/modules/ui-feedback.js',
   './scripts/modules/menu-view.js',
   './scripts/modules/cart-drawer.js',
   './scripts/modules/club-view.js',
   './scripts/modules/about-view.js',
-  './scripts/modules/admin-panel.js'
+  './scripts/modules/admin-panel.js',
+  './scripts/modules/costing-charts.js',
+  './scripts/modules/costing-view.js',
+  './scripts/modules/loyalty-crm-view.js',
+  './scripts/modules/promo-send-modal.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -63,6 +74,23 @@ self.addEventListener('fetch', (event) => {
         })
         .catch(() => cached);
       return cached || networkFetch;
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const targetUrl = (event.notification.data && event.notification.data.url) || './index.html#club';
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientsArr) => {
+      for (const client of clientsArr) {
+        if ('focus' in client) {
+          client.navigate(targetUrl).catch(() => null);
+          return client.focus();
+        }
+      }
+      if (self.clients.openWindow) return self.clients.openWindow(targetUrl);
+      return null;
     })
   );
 });
