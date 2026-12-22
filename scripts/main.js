@@ -8,9 +8,6 @@ import { initCookieBanner, openClaimsBookModal, openLegalDocModal } from './modu
 import { renderMenuView } from './modules/menu-view.js';
 import { escapeHtml } from './modules/ui-feedback.js';
 
-const params = new URLSearchParams(window.location.search);
-const mesaParam = Number(params.get('mesa'));
-
 function parseHashView() {
   const hash = window.location.hash.replace('#', '');
   if (hash === 'club') return 'club';
@@ -20,8 +17,7 @@ function parseHashView() {
 }
 
 let currentView = parseHashView();
-let orderMode = Number.isInteger(mesaParam) && mesaParam >= 1 ? 'mesa' : 'recojo';
-let tableNumber = Number.isInteger(mesaParam) && mesaParam >= 1 ? Math.min(mesaParam, appConfig.tablesCount) : 1;
+let orderMode = 'recojo';
 let cartItems = [];
 
 const viewMenu = document.getElementById('view-menu');
@@ -55,22 +51,6 @@ function renderContextBanner() {
       </div>
     `;
     root.querySelector('#banner-back-menu')?.addEventListener('click', () => switchView('menu'));
-    return;
-  }
-
-  if (orderMode === 'mesa' && currentView === 'menu') {
-    root.innerHTML = `
-      <div class="context-banner">
-        <div class="context-banner-inner">
-          <span>🍽 Estás en la carta digital de <strong>Mesa #${tableNumber}</strong>. Pide directo sin moverte.</span>
-          <button class="btn btn-outline btn-sm" type="button" id="banner-switch-takeaway">Cambiar a Recojo</button>
-        </div>
-      </div>
-    `;
-    root.querySelector('#banner-switch-takeaway')?.addEventListener('click', () => {
-      orderMode = 'recojo';
-      renderAll();
-    });
     return;
   }
 
@@ -122,7 +102,6 @@ function refreshCartBar() {
       openCartDrawer({
         items: cartItems,
         orderMode,
-        tableNumber,
         onUpdateQty: (idx, delta) => {
           const item = cartItems[idx];
           if (!item) return;
@@ -160,9 +139,7 @@ function buildMenuContext() {
   return {
     container: viewMenu,
     orderMode,
-    tableNumber,
     onOrderModeChange: (nextMode) => { orderMode = nextMode; renderAll(); },
-    onTableChange: (nextTable) => { tableNumber = nextTable; renderAll(); },
     onAddToCart: addToCart,
     onOpenClub: () => switchView('club')
   };

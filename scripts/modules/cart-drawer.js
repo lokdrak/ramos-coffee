@@ -17,6 +17,8 @@ let checkoutMeta = {
 
 const ICON_PIN = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1112 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>`;
 const ICON_GPS = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="7"/></svg>`;
+const ICON_PHONE = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>`;
+const ICON_CARD = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg>`;
 
 function splitZoneLabel(zone) {
   if (!zone) return { title: 'Por confirmar', detail: '' };
@@ -50,7 +52,6 @@ export function renderFloatingCart({ root, items, onOpen }) {
 export function openCartDrawer({
   items,
   orderMode,
-  tableNumber,
   onUpdateQty,
   onClearCart
 }) {
@@ -71,7 +72,6 @@ export function openCartDrawer({
     const message = buildOrderMessage({
       items,
       mode: orderMode,
-      tableNumber,
       ...checkoutMeta,
       deliveryZone: hasDetectedZone ? selectedZone : null,
       deliveryFee
@@ -128,7 +128,7 @@ export function openCartDrawer({
             <div>
               <h3>Tu pedido (${items.reduce((s, i) => s + i.qty, 0)})</h3>
               <p class="muted" style="font-size:0.8rem;">
-                ${orderMode === 'mesa' ? `Mesa #${tableNumber} · Consumo en local` : orderMode === 'delivery' ? 'Delivery directo · 0% comisión' : 'Recojo en barra'}
+                ${orderMode === 'delivery' ? 'Delivery directo · 0% comisión' : 'Para llevar / Recojo en barra'}
               </p>
             </div>
             <button class="sheet-close" type="button" data-cart-close aria-label="Cerrar">&times;</button>
@@ -182,12 +182,17 @@ export function openCartDrawer({
                    : ''
                  }
                  <div class="field">
-                   <label for="co-pay">Medio de pago</label>
-                   <select id="co-pay" class="select">
-                     <option value="Yape / Plin" ${checkoutMeta.paymentMethod === 'Yape / Plin' ? 'selected' : ''}>Yape / Plin</option>
-                     <option value="Efectivo" ${checkoutMeta.paymentMethod === 'Efectivo' ? 'selected' : ''}>Efectivo</option>
-                     <option value="Tarjeta / POS" ${checkoutMeta.paymentMethod === 'Tarjeta / POS' ? 'selected' : ''}>Tarjeta / POS</option>
-                   </select>
+                   <label>Medio de pago</label>
+                   <div class="pay-methods-grid" role="radiogroup" aria-label="Medio de pago">
+                     <button type="button" class="pay-method-btn ${checkoutMeta.paymentMethod === 'Yape / Plin' ? 'is-selected' : ''}" data-pay-method="Yape / Plin" role="radio" aria-checked="${checkoutMeta.paymentMethod === 'Yape / Plin'}">
+                       ${ICON_PHONE}
+                       <span>Yape / Plin</span>
+                     </button>
+                     <button type="button" class="pay-method-btn ${checkoutMeta.paymentMethod === 'Tarjeta / POS' ? 'is-selected' : ''}" data-pay-method="Tarjeta / POS" role="radio" aria-checked="${checkoutMeta.paymentMethod === 'Tarjeta / POS'}">
+                       ${ICON_CARD}
+                       <span>Tarjeta / POS</span>
+                     </button>
+                   </div>
                  </div>
                  <div class="field">
                    <label for="co-notes">Observación adicional (opcional)</label>
@@ -238,6 +243,12 @@ export function openCartDrawer({
       const deltaBtn = e.target.closest('[data-cart-delta]');
       if (deltaBtn) {
         onUpdateQty(Number(deltaBtn.dataset.cartIdx), Number(deltaBtn.dataset.cartDelta));
+        renderDrawer();
+        return;
+      }
+      const payBtn = e.target.closest('[data-pay-method]');
+      if (payBtn) {
+        checkoutMeta.paymentMethod = payBtn.dataset.payMethod;
         renderDrawer();
         return;
       }
@@ -307,7 +318,6 @@ export function openCartDrawer({
     });
 
     root.querySelector('#co-name')?.addEventListener('input', (e) => { checkoutMeta.customerName = e.target.value; });
-    root.querySelector('#co-pay')?.addEventListener('change', (e) => { checkoutMeta.paymentMethod = e.target.value; renderDrawer(); });
     root.querySelector('#co-notes')?.addEventListener('input', (e) => { checkoutMeta.generalNotes = e.target.value; });
   };
 

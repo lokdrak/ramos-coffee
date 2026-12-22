@@ -213,13 +213,10 @@ function renderOffersSection() {
 }
 
 export function renderMenuView(ctx) {
-  const { container, orderMode, tableNumber, onOrderModeChange, onTableChange, onAddToCart, onOpenClub } = ctx;
+  const { container, orderMode, onOrderModeChange, onAddToCart, onOpenClub } = ctx;
   if (!container) return;
 
   const filtered = getFilteredProducts();
-  const tableOptions = Array.from({ length: appConfig.tablesCount }, (_, i) => i + 1)
-    .map((n) => `<option value="${n}" ${n === tableNumber ? 'selected' : ''}>Mesa #${n}</option>`)
-    .join('');
 
   const buildTile = (id, label, count) => `
     <button class="cat-chip ${activeCategory === id ? 'is-active' : ''}" data-cat="${id}" type="button">
@@ -291,7 +288,7 @@ export function renderMenuView(ctx) {
     <div class="hero-banner">
       <div class="hero-copy">
         <span class="hero-eyebrow">☕ ${escapeHtml(appConfig.tagline)}</span>
-        <h1 class="hero-title">Tu rincón cafetero, ahora directo a tu mesa o WhatsApp</h1>
+        <h1 class="hero-title">Tu rincón cafetero, para llevar o por delivery directo</h1>
         <p class="hero-sub">Sin comisiones ni esperas. Elige tu café de especialidad, arma tu combo y junta sellos en Club Ramos (8 cafés = 1 gratis).</p>
         <div class="hero-actions">
           <button class="btn btn-accent btn-sm" type="button" data-go-club>★ Ver mis sellos · Club Ramos</button>
@@ -305,18 +302,12 @@ export function renderMenuView(ctx) {
 
     <div class="card order-mode-panel">
       <div class="mode-tabs" role="tablist" aria-label="Modalidad de pedido">
-        <button class="mode-tab ${orderMode === 'mesa' ? 'is-active' : ''}" data-mode="mesa" type="button">🍽 En Mesa</button>
-        <button class="mode-tab ${orderMode === 'recojo' ? 'is-active' : ''}" data-mode="recojo" type="button">🛍 Recojo</button>
+        <button class="mode-tab ${orderMode === 'recojo' ? 'is-active' : ''}" data-mode="recojo" type="button">🛍 Para llevar / Recojo</button>
         <button class="mode-tab ${orderMode === 'delivery' ? 'is-active' : ''}" data-mode="delivery" type="button">🛵 Delivery</button>
       </div>
-      ${orderMode === 'mesa'
-        ? `<div class="table-selector-row">
-            <span>Estás viendo la carta en modo <strong>mesa</strong>. Tu pedido llegará identificado a barra.</span>
-            <select class="select" id="table-select" aria-label="Número de mesa">${tableOptions}</select>
-          </div>`
-        : orderMode === 'delivery'
-          ? `<p class="muted" style="font-size:0.82rem;">Pide directo por WhatsApp con <strong>0% comisión de app</strong>. Coordinamos el envío en Bellavista y alrededores.</p>`
-          : `<p class="muted" style="font-size:0.82rem;">Ordena antes de llegar y recoge tu pedido listo en barra (${escapeHtml(appConfig.address)}).</p>`
+      ${orderMode === 'delivery'
+        ? `<p class="muted" style="font-size:0.82rem;">Pide directo por WhatsApp con <strong>0% comisión de app</strong>. Delivery propio en Bellavista y alrededores (Zona 1 S/ 4 · Zona 2 S/ 6).</p>`
+        : `<p class="muted" style="font-size:0.82rem;">Ordena antes de llegar y recoge tu pedido listo en barra (${escapeHtml(appConfig.address)}).</p>`
       }
     </div>
 
@@ -339,9 +330,6 @@ export function renderMenuView(ctx) {
   container.querySelectorAll('[data-go-club]').forEach((b) => b.addEventListener('click', onOpenClub));
   container.querySelectorAll('[data-mode]').forEach((btn) => {
     btn.addEventListener('click', () => onOrderModeChange(btn.dataset.mode));
-  });
-  container.querySelector('#table-select')?.addEventListener('change', (e) => {
-    onTableChange(Number(e.target.value) || 1);
   });
   container.querySelectorAll('[data-cat]').forEach((chip) => {
     chip.addEventListener('click', () => {

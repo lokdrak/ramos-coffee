@@ -29,6 +29,10 @@
 .dz-card.is-pedidosya.is-selected .dz-card-price { background: #ffffff; color: #b43c2c; }
 .dz-out-of-range-card { background: #fdf6e9; border: 1.5px solid #e0a36f; border-radius: 12px; padding: 11px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 0.76rem; color: var(--forest-900); }
 .dz-out-of-range-card p { margin: 0; color: var(--ink-soft); line-height: 1.38; }
+.pay-methods-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.pay-method-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1.5px solid #dfd3bc; background: var(--cream-50, #fbf8f2); color: var(--forest-900); border-radius: 12px; padding: 11px 10px; font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: all 0.16s ease; }
+.pay-method-btn:hover { border-color: var(--forest-900); }
+.pay-method-btn.is-selected { background: var(--forest-900); border-color: var(--caramel-500, #c48b47); color: #fbf8f2; box-shadow: 0 5px 14px rgba(8, 47, 45, 0.2); }
 
 /* Cumplimiento legal (Ley 29733, Cookies e INDECOPI) */
 .legal-check-row { display: flex; align-items: flex-start; gap: 8px; font-size: 0.76rem; line-height: 1.38; color: var(--ink-soft); cursor: pointer; background: var(--cream-50, #fbf8f2); border: 1px solid var(--line); padding: 8px 10px; border-radius: 9px; }

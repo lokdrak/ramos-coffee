@@ -47,7 +47,6 @@ export const appConfig = {
     'https://www.pedidosya.com.pe/restaurantes/lima/ramos-coffee-24a74556-a6cc-42ef-9841-14b9da35bab6-menu',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Av.+Oscar+R.+Benavides+3170,+Bellavista,+Callao,+Peru',
-  tablesCount: 10,
   loyalty: {
     stampsTarget: 8,
     rewardText: '1 café de especialidad gratis'

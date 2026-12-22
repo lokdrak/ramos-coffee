@@ -85,9 +85,10 @@ export function renderAdminPanel(container, { onMenuDataChanged }) {
       })
       .join('');
 
-    const qrLinks = Array.from({ length: appConfig.tablesCount }, (_, i) => i + 1)
-      .map((n) => `<button class="btn btn-outline btn-sm" type="button" data-copy-table="${n}">QR Mesa #${n}</button>`)
-      .join('');
+    const qrLinks = `
+      <button class="btn btn-primary btn-sm" type="button" data-copy-qr="club">QR Club Ramos (8 sellos)</button>
+      <button class="btn btn-outline btn-sm" type="button" data-copy-qr="menu">QR Carta Digital</button>
+    `;
 
     const deliveryRows = getDeliveryZones()
       .filter((z) => !z.confirmOnWa)
@@ -126,8 +127,8 @@ export function renderAdminPanel(container, { onMenuDataChanged }) {
       </div>
 
       <div class="card" style="padding:14px;">
-        <h4 style="color:var(--forest-900);margin-bottom:4px;">Enlaces QR por Mesa</h4>
-        <p class="muted" style="font-size:0.78rem;margin-bottom:10px;">Copia el enlace de cada mesa para generar su QR impreso.</p>
+        <h4 style="color:var(--forest-900);margin-bottom:4px;">Enlaces QR para Barra / Vitrina</h4>
+        <p class="muted" style="font-size:0.78rem;margin-bottom:10px;">Copia el enlace para imprimir tu QR de mostrador y activar tarjetas del Club o recibir pedidos para llevar.</p>
         <div class="qr-links-grid">${qrLinks}</div>
       </div>
 
@@ -263,15 +264,17 @@ export function renderAdminPanel(container, { onMenuDataChanged }) {
     renderAdminPanel(container, { onMenuDataChanged });
   });
 
-  container.querySelectorAll('[data-copy-table]').forEach((btn) => {
+  container.querySelectorAll('[data-copy-qr]').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const n = btn.dataset.copyTable;
-      const url = `${window.location.origin}${window.location.pathname}?mesa=${n}`;
+      const target = btn.dataset.copyQr;
+      const base = `${window.location.origin}${window.location.pathname}`;
+      const url = target === 'club' ? `${base}#club` : base;
+      const label = target === 'club' ? 'QR Club Ramos' : 'QR Carta Digital';
       try {
         await navigator.clipboard.writeText(url);
-        showToast(`Enlace copiado: ?mesa=${n}`, 'success');
+        showToast(`Enlace copiado: ${label}`, 'success');
       } catch {
-        showToast(`URL: ?mesa=${n}`);
+        showToast(`URL: ${url}`);
       }
     });
   });

@@ -7,7 +7,6 @@ export function formatMoney(amount) {
 export function buildOrderMessage({
   items,
   mode,
-  tableNumber,
   customerName,
   paymentMethod,
   generalNotes,
@@ -23,12 +22,7 @@ export function buildOrderMessage({
   const appliedFee = isDelivery && !confirmFeeOnWa ? Number(deliveryFee || 0) : 0;
   const grandTotal = subtotalProducts + appliedFee;
 
-  const modeHeader =
-    mode === 'mesa'
-      ? `Mesa #${tableNumber || 1} (Consumo en local)`
-      : isDelivery
-        ? 'Delivery directo'
-        : 'Recojo en local';
+  const modeHeader = isDelivery ? 'Delivery directo' : 'Para llevar / Recojo en local';
 
   const lines = [
     `*Pedido ${appConfig.businessName}*`,

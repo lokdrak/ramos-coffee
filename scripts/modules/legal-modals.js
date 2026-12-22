@@ -88,7 +88,7 @@ function buildDocContent(docType) {
         <h4>¿Qué guardamos localmente?</h4>
         <ul>
           <li><strong>Esenciales:</strong> carrito temporal, estado de lectura de esta política, caché de la carta y sesión local de tu tarjeta de sellos.</li>
-          <li><strong>Preferencias:</strong> modalidad de pedido (mesa/recojo/delivery) y permiso de notificaciones PWA si las activas.</li>
+          <li><strong>Preferencias:</strong> modalidad de pedido (recojo o delivery) y permiso de notificaciones PWA si las activas.</li>
         </ul>
         <p class="muted" style="font-size:0.78rem;">Estado actual en este dispositivo: <strong>${escapeHtml(currentPref)}</strong>.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
