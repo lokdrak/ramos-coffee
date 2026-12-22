@@ -1,11 +1,8 @@
 import { appConfig } from '../config/app-config.js';
 import {
-  cancelReadingClub,
   findCustomerByPhone,
   getActiveCustomerPhone,
-  getState,
   registerOrLoginCustomer,
-  reserveReadingClub,
   setActiveCustomerPhone
 } from '../services/data-service.js';
 import {
@@ -15,7 +12,8 @@ import {
   requestPwaNotificationPermission,
   sendPwaNotification
 } from '../services/loyalty-crm-service.js';
-import { escapeHtml, showConfirmModal, showToast } from './ui-feedback.js';
+import { openLegalDocModal } from './legal-modals.js';
+import { escapeHtml, showToast } from './ui-feedback.js';
 
 function buildMiniQrSvg(seedText) {
   let hash = 0;
@@ -39,12 +37,8 @@ function buildMiniQrSvg(seedText) {
 export function renderClubView(container) {
   if (!container) return;
 
-  const state = getState();
   const activePhone = getActiveCustomerPhone();
   const customer = activePhone ? findCustomerByPhone(activePhone) : null;
-  const rc = state.readingClub;
-  const spotsLeft = Math.max(0, rc.capacity - rc.attendees.length);
-  const isReserved = customer ? rc.attendees.some((a) => a.phone === customer.phone) : false;
   const target = appConfig.loyalty.stampsTarget;
 
   const loyaltyHtml = customer
@@ -64,6 +58,7 @@ export function renderClubView(container) {
           `;
         }).join('');
 
+        const info = getCustomerRetentionInfo(customer, target);
         return `
           <div class="loyalty-card">
             <div class="loyalty-top">
@@ -84,10 +79,7 @@ export function renderClubView(container) {
               <span>${customer.stamps} / ${target} sellos</span>
               <span>Premios canjeados: ${customer.rewardsRedeemed}</span>
             </div>
-            ${(() => {
-              const info = getCustomerRetentionInfo(customer, target);
-              return `<div class="loyalty-visit-meta">${info.totalVisits} visitas totales · Última visita: <strong>${escapeHtml(info.daysLabel)}</strong>${info.cadenceDays ? ` · Cada ~${info.cadenceDays}d` : ''}</div>`;
-            })()}
+            <div class="loyalty-visit-meta">${info.totalVisits} visitas totales · Última visita: <strong>${escapeHtml(info.daysLabel)}</strong>${info.cadenceDays ? ` · Cada ~${info.cadenceDays}d` : ''}</div>
 
             ${rewardReady
               ? `<div class="reward-banner">🎉 ¡Felicidades! Ya tienes <strong>${escapeHtml(appConfig.loyalty.rewardText)}</strong>. Muestra este código en barra.</div>`
@@ -119,62 +111,19 @@ export function renderClubView(container) {
             <label for="club-phone">Celular (9 dígitos)</label>
             <input id="club-phone" class="input" type="tel" inputmode="numeric" maxlength="11" placeholder="Ej. 987654321" required />
           </div>
+          <label class="legal-check-row">
+            <input type="checkbox" id="club-accept-privacy" />
+            <span>He leído y acepto los <button type="button" class="inline-legal-link" data-open-legal="terms">Términos y Condiciones</button> y la <button type="button" class="inline-legal-link" data-open-legal="privacy">Política de Privacidad</button> (Ley N° 29733).</span>
+          </label>
+          <label class="legal-check-row">
+            <input type="checkbox" id="club-accept-marketing" />
+            <span>Autorizo recibir promociones y recordatorios de Club Ramos por WhatsApp y notificaciones PWA (opcional).</span>
+          </label>
           <button class="btn btn-primary btn-block" type="submit">Ver / Crear mi tarjeta digital</button>
         </form>
         <p class="muted" style="font-size:0.74rem;">Demo rápido: prueba con <strong>987654321</strong> (Camila, 5 sellos) o <strong>955112233</strong> (Diego, premio listo).</p>
       </div>
     `;
-
-  const readingHtml = `
-    <div class="card reading-card">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
-        <div>
-          <span class="badge badge-new">Comunidad · ${escapeHtml(appConfig.loyalty.readingClubDiscount)} OFF</span>
-          <h3 style="font-family:var(--font-serif);font-size:1.3rem;color:var(--forest-900);margin-top:6px;">Club de Lectura Ramos</h3>
-        </div>
-        <span class="badge ${spotsLeft > 0 ? 'badge-ok' : 'badge-soldout'}">${spotsLeft > 0 ? `${spotsLeft} cupos libres` : 'Sin cupos'}</span>
-      </div>
-
-      <div class="reading-meta-grid">
-        <div class="meta-tile">
-          <span>Libro del mes</span>
-          <strong>${escapeHtml(rc.bookTitle)}</strong>
-        </div>
-        <div class="meta-tile">
-          <span>Autor</span>
-          <strong>${escapeHtml(rc.author || 'Por confirmar')}</strong>
-        </div>
-        <div class="meta-tile" style="grid-column:span 2;">
-          <span>Próxima sesión</span>
-          <strong>${escapeHtml(rc.nextDate)} · ${rc.attendees.length}/${rc.capacity} inscritos</strong>
-        </div>
-      </div>
-
-      ${isReserved
-        ? `
-          <div class="member-pass">
-            <div>
-              <span style="font-size:0.72rem;font-weight:800;color:var(--caramel-600);text-transform:uppercase;letter-spacing:0.06em;">Carnet Digital Activo</span>
-              <div style="font-weight:800;color:var(--forest-900);font-size:1rem;">${escapeHtml(customer.name)} · ${escapeHtml(customer.code)}</div>
-              <p class="muted" style="font-size:0.78rem;">Lugar reservado · Preséntalo en caja</p>
-            </div>
-            <div class="member-pass-discount">${escapeHtml(appConfig.loyalty.readingClubDiscount)} OFF</div>
-          </div>
-          <button class="btn btn-danger-soft btn-sm" type="button" id="rc-cancel-btn">Liberar mi lugar</button>
-        `
-        : customer
-          ? `<button class="btn btn-accent btn-block" type="button" id="rc-reserve-btn" ${spotsLeft === 0 ? 'disabled' : ''}>
-               ${spotsLeft > 0 ? 'Reservar mi lugar en 1 toque' : 'Cupos completos'}
-             </button>`
-          : `<form id="rc-quick-form" style="display:flex;flex-direction:column;gap:8px;padding-top:4px;border-top:1px dashed var(--line-strong);">
-               <p class="muted" style="font-size:0.8rem;">Guarda tu cupo al instante (sin escribir por DM):</p>
-               <input id="rc-name" class="input" type="text" placeholder="Tu nombre" required />
-               <input id="rc-phone" class="input" type="tel" inputmode="numeric" maxlength="11" placeholder="Tu celular (9 dígitos)" required />
-               <button class="btn btn-accent btn-block" type="submit" ${spotsLeft === 0 ? 'disabled' : ''}>Guardar mi lugar + Carnet 25%</button>
-             </form>`
-      }
-    </div>
-  `;
 
   const activePromos = getActivePromos();
   const notifStatus = getPwaNotificationStatus();
@@ -229,14 +178,13 @@ export function renderClubView(container) {
     <div class="module-stack">
       <div class="module-header-card">
         <h2>Club Ramos</h2>
-        <p>Tu tarjeta digital de sellos (<strong>8 cafés = 1 gratis</strong>) y tu carnet del Club de Lectura con <strong>${escapeHtml(appConfig.loyalty.readingClubDiscount)} de descuento</strong> en tienda.</p>
+        <p>Tu tarjeta digital de sellos (<strong>8 cafés = 1 gratis</strong>) y promociones exclusivas directo en tu celular.</p>
       </div>
       ${notifOptInHtml}
       <div class="club-grid">
         ${loyaltyHtml}
-        ${readingHtml}
+        ${promosHtml}
       </div>
-      ${promosHtml}
     </div>
   `;
 
@@ -266,11 +214,24 @@ export function renderClubView(container) {
     else showToast(sent.error || 'Activa permisos de notificación', 'danger');
   });
 
+  container.querySelectorAll('[data-open-legal]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openLegalDocModal(btn.dataset.openLegal);
+    });
+  });
+
   container.querySelector('#club-auth-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
+    const acceptPrivacy = container.querySelector('#club-accept-privacy')?.checked;
+    if (!acceptPrivacy) {
+      showToast('Debes aceptar los Términos y la Política de Privacidad para continuar.', 'danger');
+      return;
+    }
+    const marketingConsent = Boolean(container.querySelector('#club-accept-marketing')?.checked);
     const name = container.querySelector('#club-name').value;
     const phone = container.querySelector('#club-phone').value;
-    const res = registerOrLoginCustomer({ name, phone });
+    const res = registerOrLoginCustomer({ name, phone, privacyAccepted: true, marketingConsent });
     if (!res.ok) {
       showToast(res.error, 'danger');
       return;
@@ -281,40 +242,6 @@ export function renderClubView(container) {
 
   container.querySelector('#club-logout-btn')?.addEventListener('click', () => {
     setActiveCustomerPhone('');
-    renderClubView(container);
-  });
-
-  container.querySelector('#rc-reserve-btn')?.addEventListener('click', () => {
-    if (!customer) return;
-    const res = reserveReadingClub({ name: customer.name, phone: customer.phone });
-    if (!res.ok) return showToast(res.error, 'danger');
-    showToast('¡Lugar reservado! Ya tienes tu Carnet 25% OFF.', 'success');
-    renderClubView(container);
-  });
-
-  container.querySelector('#rc-quick-form')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = container.querySelector('#rc-name').value;
-    const phone = container.querySelector('#rc-phone').value;
-    const auth = registerOrLoginCustomer({ name, phone });
-    if (!auth.ok) return showToast(auth.error, 'danger');
-    const res = reserveReadingClub({ name: auth.customer.name, phone: auth.customer.phone });
-    if (!res.ok) return showToast(res.error, 'danger');
-    showToast('¡Inscrito! Carnet digital activado.', 'success');
-    renderClubView(container);
-  });
-
-  container.querySelector('#rc-cancel-btn')?.addEventListener('click', async () => {
-    if (!customer) return;
-    const ok = await showConfirmModal({
-      title: 'Liberar tu cupo',
-      message: '¿Deseas cancelar tu reserva para esta sesión del Club de Lectura?',
-      confirmText: 'Sí, liberar',
-      danger: true
-    });
-    if (!ok) return;
-    cancelReadingClub(customer.phone);
-    showToast('Reserva liberada');
     renderClubView(container);
   });
 }

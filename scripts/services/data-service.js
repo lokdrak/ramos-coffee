@@ -66,22 +66,10 @@ const DEFAULT_STATE = {
       lastPromoSent: ''
     }
   ],
-  readingClub: {
-    bookTitle: 'El mundo de Sofía',
-    author: 'Jostein Gaarder',
-    nextDate: 'Miércoles 23 · 7:30 p.m.',
-    location: 'Salón Ramos Coffee · Bellavista',
-    capacity: 15,
-    attendees: [
-      { phone: '987654321', name: 'Camila Paredes', joinedAt: '2026-12-14', checkedIn: false },
-      { phone: '944778899', name: 'Valeria Soto', joinedAt: '2026-12-16', checkedIn: true }
-    ]
-  },
   soldOutIds: ['pos-tiramisu'],
   priceOverrides: {},
   activityLog: [
-    { id: 'act-1', time: 'Hoy 10:15', text: 'Sello #8 sumado a Diego Mendoza (Premio listo)' },
-    { id: 'act-2', time: 'Ayer 19:40', text: 'Valeria Soto se inscribió al Club de Lectura' }
+    { id: 'act-1', time: 'Hoy 10:15', text: 'Sello #8 sumado a Diego Mendoza (Premio listo)' }
   ]
 };
 
@@ -122,11 +110,7 @@ function loadState() {
     return {
       ...clone(DEFAULT_STATE),
       ...parsed,
-      customers,
-      readingClub: {
-        ...clone(DEFAULT_STATE.readingClub),
-        ...(parsed.readingClub || {})
-      }
+      customers
     };
   } catch {
     return clone(DEFAULT_STATE);
@@ -204,7 +188,7 @@ export function findCustomerByPhone(phone) {
   return state.customers.find((c) => c.phone === clean) || null;
 }
 
-export function registerOrLoginCustomer({ name, phone }) {
+export function registerOrLoginCustomer({ name, phone, privacyAccepted = false, marketingConsent = false }) {
   const cleanPhone = normalizePhone(phone);
   const cleanName = String(name || '').trim();
   if (cleanPhone.length !== 9) {
@@ -213,6 +197,7 @@ export function registerOrLoginCustomer({ name, phone }) {
 
   let customer = state.customers.find((c) => c.phone === cleanPhone);
   let isNew = false;
+  const consentAt = new Date().toISOString();
 
   if (!customer) {
     if (cleanName.length < 2) {
@@ -230,14 +215,27 @@ export function registerOrLoginCustomer({ name, phone }) {
       lastVisit: todayIso(),
       visitDates: [todayIso()],
       lastPromoSent: '',
-      promoHistory: []
+      promoHistory: [],
+      privacyAccepted: Boolean(privacyAccepted),
+      marketingConsent: Boolean(marketingConsent),
+      consentAt
     };
     state.customers.unshift(customer);
     pushActivity(`Nuevo socio en Club Ramos: ${customer.name} (+1 sello de bienvenida)`);
     commit();
-  } else if (cleanName && cleanName.length >= 2 && customer.name !== cleanName) {
-    customer.name = cleanName;
-    commit();
+  } else {
+    let changed = false;
+    if (cleanName && cleanName.length >= 2 && customer.name !== cleanName) {
+      customer.name = cleanName;
+      changed = true;
+    }
+    if (privacyAccepted) {
+      customer.privacyAccepted = true;
+      customer.marketingConsent = Boolean(marketingConsent);
+      customer.consentAt = consentAt;
+      changed = true;
+    }
+    if (changed) commit();
   }
 
   setActiveCustomerPhone(cleanPhone);
@@ -282,64 +280,6 @@ export function redeemReward(phone) {
   pushActivity(`Premio canjeado por ${customer.name} (${appConfig.loyalty.rewardText})`);
   commit();
   return { ok: true, customer: clone(customer) };
-}
-
-export function reserveReadingClub({ name, phone }) {
-  const cleanPhone = normalizePhone(phone);
-  const cleanName = String(name || '').trim();
-  if (cleanPhone.length !== 9 || cleanName.length < 2) {
-    return { ok: false, error: 'Completa tu nombre y celular (9 dígitos) para guardar tu lugar.' };
-  }
-  if (state.readingClub.attendees.some((a) => a.phone === cleanPhone)) {
-    return { ok: false, error: 'Ya tienes un lugar reservado para esta sesión.' };
-  }
-  if (state.readingClub.attendees.length >= state.readingClub.capacity) {
-    return { ok: false, error: 'La sesión alcanzó su cupo máximo.' };
-  }
-
-  state.readingClub.attendees.push({
-    phone: cleanPhone,
-    name: cleanName,
-    joinedAt: todayIso(),
-    checkedIn: false
-  });
-  pushActivity(`${cleanName} reservó cupo en el Club de Lectura`);
-  commit();
-  return { ok: true };
-}
-
-export function cancelReadingClub(phone) {
-  const clean = normalizePhone(phone);
-  const before = state.readingClub.attendees.length;
-  state.readingClub.attendees = state.readingClub.attendees.filter((a) => a.phone !== clean);
-  if (state.readingClub.attendees.length === before) {
-    return { ok: false, error: 'No se encontró la reserva.' };
-  }
-  pushActivity(`Reserva liberada en el Club de Lectura (${clean})`);
-  commit();
-  return { ok: true };
-}
-
-export function toggleReadingCheckIn(phone) {
-  const clean = normalizePhone(phone);
-  const attendee = state.readingClub.attendees.find((a) => a.phone === clean);
-  if (!attendee) return { ok: false };
-  attendee.checkedIn = !attendee.checkedIn;
-  commit();
-  return { ok: true, checkedIn: attendee.checkedIn };
-}
-
-export function updateReadingClubSession({ bookTitle, author, nextDate, capacity }) {
-  if (bookTitle) state.readingClub.bookTitle = String(bookTitle).trim();
-  if (author !== undefined) state.readingClub.author = String(author).trim();
-  if (nextDate) state.readingClub.nextDate = String(nextDate).trim();
-  const capNum = Number(capacity);
-  if (Number.isFinite(capNum) && capNum >= 1 && capNum <= 100) {
-    state.readingClub.capacity = Math.round(capNum);
-  }
-  pushActivity(`Sesión Club de Lectura actualizada: ${state.readingClub.bookTitle}`);
-  commit();
-  return { ok: true };
 }
 
 export function toggleSoldOut(productId) {

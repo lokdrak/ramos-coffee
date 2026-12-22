@@ -5,16 +5,25 @@ import { escapeHtml, showConfirmModal, showToast } from './ui-feedback.js';
 
 let checkoutMeta = {
   customerName: '',
-  address: '',
   paymentMethod: 'Yape / Plin',
-  isReadingMember: false,
   generalNotes: '',
-  showPreview: false,
-  deliveryZoneId: 'zona-1',
+  deliveryZoneId: '',
   deliveryKm: null,
   deliveryMapsLink: '',
-  locatingGps: false
+  locatingGps: false,
+  gpsDenied: false
 };
+
+const ICON_PIN = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1112 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>`;
+const ICON_GPS = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="7"/></svg>`;
+
+function splitZoneLabel(zone) {
+  if (!zone) return { title: 'Por confirmar', detail: '' };
+  const parts = String(zone.label || '').split('(');
+  const title = parts[0].trim();
+  const detail = parts[1] ? parts[1].replace(/\)$/, '').trim() : '';
+  return { title, detail };
+}
 
 export function renderFloatingCart({ root, items, onOpen }) {
   if (!root) return;
@@ -49,13 +58,13 @@ export function openCartDrawer({
 
   const renderDrawer = () => {
     const zones = getDeliveryZones();
-    let selectedZone = zones.find((z) => z.id === checkoutMeta.deliveryZoneId) || zones[0];
-    if (selectedZone && checkoutMeta.deliveryZoneId !== selectedZone.id) {
-      checkoutMeta.deliveryZoneId = selectedZone.id;
-    }
     const isDelivery = orderMode === 'delivery';
+    const selectedZone = checkoutMeta.deliveryZoneId
+      ? zones.find((z) => z.id === checkoutMeta.deliveryZoneId) || null
+      : null;
+    const hasDetectedZone = Boolean(isDelivery && selectedZone && checkoutMeta.deliveryKm !== null);
     const subtotal = items.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
-    const deliveryFee = isDelivery && selectedZone && !selectedZone.confirmOnWa ? Number(selectedZone.fee || 0) : 0;
+    const deliveryFee = hasDetectedZone && !selectedZone.confirmOnWa ? Number(selectedZone.fee || 0) : 0;
     const grandTotal = subtotal + deliveryFee;
 
     const message = buildOrderMessage({
@@ -63,16 +72,26 @@ export function openCartDrawer({
       mode: orderMode,
       tableNumber,
       ...checkoutMeta,
-      deliveryZone: selectedZone,
+      deliveryZone: hasDetectedZone ? selectedZone : null,
       deliveryFee
     });
     const waUrl = buildWhatsappUrl(message);
 
-    const deliveryZoneOptions = zones
-      .map(
-        (z) =>
-          `<option value="${escapeHtml(z.id)}" ${z.id === selectedZone?.id ? 'selected' : ''}>${escapeHtml(z.label)} — ${z.confirmOnWa ? 'A confirmar' : formatMoney(z.fee)}</option>`
-      )
+    const deliveryZoneCards = zones
+      .map((z) => {
+        const isDetected = Boolean(hasDetectedZone && z.id === selectedZone.id);
+        const { title, detail } = splitZoneLabel(z);
+        const kmTag = z.confirmOnWa ? 'Fuera de radio habitual' : `Hasta ${z.maxKm} km`;
+        return `
+          <div class="dz-card is-readonly ${isDetected ? 'is-selected' : ''}" aria-label="${escapeHtml(title)}">
+            <div class="dz-card-info">
+              <strong>${escapeHtml(title)}${isDetected ? ' · Tu zona' : ''}</strong>
+              <span>${escapeHtml(detail ? `${kmTag} · ${detail}` : kmTag)}</span>
+            </div>
+            <span class="dz-card-price">${z.confirmOnWa ? 'A confirmar' : formatMoney(z.fee)}</span>
+          </div>
+        `;
+      })
       .join('');
 
     const itemsHtml = items
@@ -116,24 +135,31 @@ export function openCartDrawer({
                  </div>
                  ${isDelivery
                    ? `<div class="delivery-zone-box">
-                        <div class="field">
-                          <label for="co-delivery-zone">Zona de entrega (tarifa según distancia)</label>
-                          <select id="co-delivery-zone" class="select">${deliveryZoneOptions}</select>
+                        <div class="dz-header">
+                          <span class="dz-icon-badge">${ICON_PIN}</span>
+                          <div>
+                            <h4>Calcula tu envío con GPS</h4>
+                            <p>Desde Av. Óscar R. Benavides 3170, Bellavista</p>
+                          </div>
                         </div>
+
                         <div class="delivery-gps-row">
-                          <button class="btn btn-soft btn-sm" type="button" id="calc-gps-btn" ${checkoutMeta.locatingGps ? 'disabled' : ''}>
-                            ${checkoutMeta.locatingGps ? 'Calculando distancia...' : '📍 Calcular envío con mi ubicación (GPS)'}
+                          <button class="dz-gps-btn" type="button" id="calc-gps-btn" ${checkoutMeta.locatingGps ? 'disabled' : ''}>
+                            ${ICON_GPS}
+                            <span>${checkoutMeta.locatingGps ? 'Detectando tu ubicación...' : (hasDetectedZone ? 'Volver a detectar GPS' : 'Detectar mi zona con GPS')}</span>
                           </button>
-                          ${checkoutMeta.deliveryKm !== null
-                            ? `<span class="delivery-km-pill">~${checkoutMeta.deliveryKm.toFixed(1)} km · ${selectedZone?.confirmOnWa ? 'Confirmar' : formatMoney(deliveryFee)}</span>`
-                            : ''
+                          ${hasDetectedZone
+                            ? `<span class="delivery-km-pill">~${checkoutMeta.deliveryKm.toFixed(1)} km · ${selectedZone.confirmOnWa ? 'A confirmar' : formatMoney(deliveryFee)}</span>`
+                            : checkoutMeta.gpsDenied
+                              ? `<span class="dz-gps-warn-pill">GPS no activado · Tarifa a confirmar en WSP</span>`
+                              : ''
                           }
                         </div>
-                        <p class="muted" style="font-size:0.72rem;margin:0;">Referencia desde Av. Óscar R. Benavides 3170, Bellavista. Puedes elegir tu zona manualmente si prefieres no usar GPS.</p>
-                      </div>
-                      <div class="field">
-                        <label for="co-address">Dirección / Referencia</label>
-                        <input id="co-address" class="input" type="text" placeholder="Calle, número, distrito o referencia" value="${escapeHtml(checkoutMeta.address)}" />
+
+                        <div class="dz-tariff-title">Tarifario referencial (se asigna automáticamente por GPS)</div>
+                        <div class="delivery-zone-cards">${deliveryZoneCards}</div>
+
+                        <p class="dz-hint">Tu tarifa se calcula automáticamente con tu GPS. Al abrir WhatsApp compártenos tu ubicación actual para confirmar la entrega.</p>
                       </div>`
                    : ''
                  }
@@ -145,20 +171,10 @@ export function openCartDrawer({
                      <option value="Tarjeta / POS" ${checkoutMeta.paymentMethod === 'Tarjeta / POS' ? 'selected' : ''}>Tarjeta / POS</option>
                    </select>
                  </div>
-                 <label class="option-row">
-                   <span class="option-row-left">
-                     <input type="checkbox" id="co-member" ${checkoutMeta.isReadingMember ? 'checked' : ''} />
-                     <span>Soy miembro del Club de Lectura (25% OFF)</span>
-                   </span>
-                 </label>
                  <div class="field">
                    <label for="co-notes">Observación adicional (opcional)</label>
                    <input id="co-notes" class="input" type="text" placeholder="Ej. Vasos para llevar, cubiertos, etc." value="${escapeHtml(checkoutMeta.generalNotes)}" />
                  </div>
-                 <button class="btn btn-soft btn-sm" type="button" id="toggle-preview-btn">
-                   ${checkoutMeta.showPreview ? 'Ocultar vista previa del mensaje' : 'Ver vista previa del mensaje WhatsApp'}
-                 </button>
-                 ${checkoutMeta.showPreview ? `<pre class="wa-preview-box">${escapeHtml(message)}</pre>` : ''}
                  <button class="btn btn-danger-soft btn-sm" type="button" id="clear-cart-btn">Vaciar carrito</button>`
               : `<div class="empty-state"><strong>Tu carrito está vacío</strong><p style="margin-top:4px;font-size:0.86rem;">Agrega tus cafés, combos o postres favoritos desde la carta.</p></div>`
             }
@@ -171,14 +187,14 @@ export function openCartDrawer({
                         <span>${formatMoney(subtotal)}</span>
                       </div>
                       <div class="cart-summary-sub">
-                        <span>Delivery (${escapeHtml(selectedZone?.confirmOnWa ? 'por confirmar' : selectedZone?.label?.split('·')[0]?.trim() || 'Zona')})</span>
-                        <span>${selectedZone?.confirmOnWa ? 'A confirmar' : formatMoney(deliveryFee)}</span>
+                        <span>Delivery (${hasDetectedZone ? escapeHtml(selectedZone.confirmOnWa ? 'por confirmar' : splitZoneLabel(selectedZone).title) : 'GPS pendiente'})</span>
+                        <span>${hasDetectedZone && !selectedZone.confirmOnWa ? formatMoney(deliveryFee) : 'Por calcular (GPS / WSP)'}</span>
                       </div>`
                    : ''
                  }
                  <div class="cart-summary-row">
                    <span>Total estimado</span>
-                   <span>${formatMoney(grandTotal)}${isDelivery && selectedZone?.confirmOnWa ? ' + envío' : ''}</span>
+                   <span>${formatMoney(grandTotal)}${isDelivery && (!hasDetectedZone || selectedZone.confirmOnWa) ? ' + envío' : ''}</span>
                  </div>
                  ${appConfig.isWhatsappPlaceholder ? `<p class="muted" style="font-size:0.72rem;text-align:center;">Número demo configurado en <code>app-config.js</code> (reemplazar antes de publicar).</p>` : ''}
                  <a class="btn btn-whatsapp btn-block" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener" id="send-wa-btn">
@@ -203,11 +219,6 @@ export function openCartDrawer({
         renderDrawer();
         return;
       }
-      if (e.target.closest('#toggle-preview-btn')) {
-        checkoutMeta.showPreview = !checkoutMeta.showPreview;
-        renderDrawer();
-        return;
-      }
       if (e.target.closest('#clear-cart-btn')) {
         const ok = await showConfirmModal({
           title: 'Vaciar pedido',
@@ -224,10 +235,15 @@ export function openCartDrawer({
       }
       if (e.target.closest('#calc-gps-btn')) {
         if (!navigator.geolocation) {
-          showToast('Tu navegador no soporta GPS; elige tu zona manualmente.', 'danger');
+          checkoutMeta.gpsDenied = true;
+          checkoutMeta.deliveryZoneId = '';
+          checkoutMeta.deliveryKm = null;
+          showToast('Sin GPS no podemos calcular el envío aquí; se confirmará por WhatsApp según tu ubicación.', 'danger');
+          renderDrawer();
           return;
         }
         checkoutMeta.locatingGps = true;
+        checkoutMeta.gpsDenied = false;
         renderDrawer();
         navigator.geolocation.getCurrentPosition(
           (pos) => {
@@ -235,15 +251,20 @@ export function openCartDrawer({
             const km = calcRoadKm(latitude, longitude);
             const match = findZoneByKm(km);
             checkoutMeta.locatingGps = false;
+            checkoutMeta.gpsDenied = false;
             checkoutMeta.deliveryKm = km;
             checkoutMeta.deliveryZoneId = match.id;
             checkoutMeta.deliveryMapsLink = `https://maps.google.com/?q=${latitude.toFixed(5)},${longitude.toFixed(5)}`;
-            showToast(`Distancia estimada: ${km.toFixed(1)} km (${match.confirmOnWa ? 'tarifa a confirmar' : formatMoney(match.fee)})`, 'success');
+            showToast(`Zona detectada: ~${km.toFixed(1)} km (${match.confirmOnWa ? 'tarifa a confirmar' : formatMoney(match.fee)})`, 'success');
             renderDrawer();
           },
           () => {
             checkoutMeta.locatingGps = false;
-            showToast('No se pudo obtener tu ubicación. Elige tu zona manualmente.', 'danger');
+            checkoutMeta.gpsDenied = true;
+            checkoutMeta.deliveryZoneId = '';
+            checkoutMeta.deliveryKm = null;
+            checkoutMeta.deliveryMapsLink = '';
+            showToast('Sin GPS no podemos calcular el envío aquí; se confirmará por WhatsApp según tu ubicación.', 'danger');
             renderDrawer();
           },
           { enableHighAccuracy: true, timeout: 9000, maximumAge: 60000 }
@@ -255,14 +276,8 @@ export function openCartDrawer({
       }
     });
 
-    root.querySelector('#co-delivery-zone')?.addEventListener('change', (e) => {
-      checkoutMeta.deliveryZoneId = e.target.value;
-      renderDrawer();
-    });
     root.querySelector('#co-name')?.addEventListener('input', (e) => { checkoutMeta.customerName = e.target.value; });
-    root.querySelector('#co-address')?.addEventListener('input', (e) => { checkoutMeta.address = e.target.value; });
     root.querySelector('#co-pay')?.addEventListener('change', (e) => { checkoutMeta.paymentMethod = e.target.value; renderDrawer(); });
-    root.querySelector('#co-member')?.addEventListener('change', (e) => { checkoutMeta.isReadingMember = e.target.checked; renderDrawer(); });
     root.querySelector('#co-notes')?.addEventListener('input', (e) => { checkoutMeta.generalNotes = e.target.value; });
   };
 

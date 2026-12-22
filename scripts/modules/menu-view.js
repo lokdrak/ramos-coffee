@@ -201,11 +201,11 @@ function renderOffersSection() {
         ${cards}
         <article class="offer-card offer-card-club">
           <div>
-            <span class="badge badge-new" style="margin-bottom:8px;">Comunidad Ramos</span>
-            <div class="offer-club-big">25% OFF</div>
-            <p style="font-size:0.8rem;color:rgba(251,248,242,0.88);margin-top:6px;">Para miembros del Club de Lectura y 1 café gratis cada 8 sellos.</p>
+            <span class="badge badge-new" style="margin-bottom:8px;">Club Ramos</span>
+            <div class="offer-club-big">8 SELLOS</div>
+            <p style="font-size:0.8rem;color:rgba(251,248,242,0.88);margin-top:6px;">Acumula 8 sellos digitales con tu celular y llévate 1 café de especialidad gratis.</p>
           </div>
-          <button class="btn btn-accent btn-sm btn-block" type="button" data-go-club>Activar mi beneficio</button>
+          <button class="btn btn-accent btn-sm btn-block" type="button" data-go-club>Activar mi tarjeta</button>
         </article>
       </div>
     </div>
@@ -294,7 +294,7 @@ export function renderMenuView(ctx) {
         <h1 class="hero-title">Tu rincón cafetero, ahora directo a tu mesa o WhatsApp</h1>
         <p class="hero-sub">Sin comisiones ni esperas. Elige tu café de especialidad, arma tu combo y junta sellos en Club Ramos (8 cafés = 1 gratis).</p>
         <div class="hero-actions">
-          <button class="btn btn-accent btn-sm" type="button" data-go-club>★ Ver mis sellos / Club Lectura</button>
+          <button class="btn btn-accent btn-sm" type="button" data-go-club>★ Ver mis sellos · Club Ramos</button>
           <a class="btn btn-soft btn-sm" href="${escapeHtml(appConfig.mapsUrl)}" target="_blank" rel="noopener">Cómo llegar</a>
         </div>
       </div>

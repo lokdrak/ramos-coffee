@@ -1,0 +1,205 @@
+/* Carta Física A4 Imprimible — Ramos Coffee (Verde Bosque + Crema) */
+:root {
+  --forest-950: #052220; --forest-900: #082f2d; --forest-800: #0f403d; --forest-700: #16544f;
+  --cream-50: #fbf8f2; --cream-paper: #f3ede0; --cream-200: #e5dac2;
+  --caramel-500: #c48b47; --caramel-600: #a56e2d; --seal-green: #1b7a52;
+  --ink: #16211f; --ink-soft: #435350; --ink-muted: #5d6e6a;
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+@page { size: A4 portrait; margin: 0; }
+
+html, body { margin: 0; padding: 0; font-family: var(--font-sans); color: var(--ink); background: var(--forest-950); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, p, ul { margin: 0; padding: 0; }
+img { display: block; max-width: 100%; }
+
+/* Barra superior visible solo en pantalla */
+.print-toolbar {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 24px; background: #041a18;
+  border-bottom: 1px solid rgba(251, 248, 242, 0.14);
+  color: var(--cream-50); font-size: 0.85rem;
+}
+.toolbar-info strong { color: var(--caramel-500); }
+.btn-print {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 18px; border: none; border-radius: 8px;
+  background: var(--caramel-500); color: #ffffff;
+  font-family: var(--font-sans); font-weight: 700; font-size: 0.85rem;
+  cursor: pointer; transition: background 0.15s ease, transform 0.1s ease;
+}
+.btn-print:hover { background: var(--caramel-600); }
+.btn-print:active { transform: scale(0.98); }
+
+/* Contenedor de hojas A4 */
+.pages-wrap { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 16px 40px; }
+.sheet {
+  position: relative; width: 210mm; height: 297mm; overflow: hidden;
+  background: var(--cream-paper); box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48);
+  page-break-after: always; break-after: page;
+}
+.sheet:last-of-type { page-break-after: auto; break-after: auto; }
+
+/* Textura sutil de papel crema */
+.sheet-interior {
+  background-color: var(--cream-paper);
+  background-image: radial-gradient(rgba(15, 64, 61, 0.055) 1.2px, transparent 1.2px), radial-gradient(rgba(196, 139, 71, 0.06) 1.5px, transparent 1.5px);
+  background-size: 26px 26px, 44px 44px; background-position: 0 0, 13px 13px;
+  padding: 13mm 12mm 11mm; display: flex; flex-direction: column;
+}
+.sheet-interior::before { content: ''; position: absolute; inset: 6mm; border: 1px solid rgba(8, 47, 45, 0.16); pointer-events: none; }
+
+/* Portada */
+.sheet-cover {
+  background-color: var(--forest-900);
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(22, 84, 79, 0.55) 0%, transparent 42%),
+    radial-gradient(circle at 82% 76%, rgba(5, 34, 32, 0.72) 0%, transparent 48%),
+    radial-gradient(circle at 50% 45%, rgba(15, 64, 61, 0.4) 0%, transparent 60%);
+  color: var(--cream-50); display: flex; flex-direction: column;
+  align-items: center; justify-content: space-between;
+  padding: 20mm 16mm 18mm; text-align: center;
+}
+.cover-doodles { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.12; pointer-events: none; }
+.cover-border { position: absolute; inset: 9mm; border: 1.5px solid rgba(196, 139, 71, 0.45); pointer-events: none; }
+.cover-top-tag { position: relative; z-index: 2; font-family: var(--font-display); font-size: 11pt; letter-spacing: 0.24em; text-transform: uppercase; color: var(--cream-200); }
+.cover-brand-lockup { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; width: 100%; }
+.cover-logo-ring {
+  width: 78mm; height: 78mm; border-radius: 50%; padding: 3.5mm;
+  background: var(--cream-50); border: 2.5px solid var(--caramel-500);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42); overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.cover-logo-ring img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.cover-ribbon {
+  position: relative; margin-top: -11mm; padding: 3.2mm 14mm;
+  background: var(--cream-paper); color: var(--forest-900);
+  font-family: var(--font-display); font-size: 27pt; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  border-top: 2px solid var(--caramel-500); border-bottom: 2px solid var(--caramel-500);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+}
+.cover-subtitle { margin-top: 5mm; font-size: 10.5pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--caramel-500); max-width: 145mm; }
+.cover-title-wrap { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 2mm; }
+.cover-rays { width: 58mm; height: 14mm; }
+.cover-main-title {
+  font-family: var(--font-display); font-size: 74pt; font-weight: 700;
+  line-height: 0.92; letter-spacing: 0.08em; color: var(--cream-50);
+  text-transform: uppercase; text-shadow: 0 6px 0 rgba(5, 34, 32, 0.7);
+}
+.cover-footer {
+  position: relative; z-index: 2; width: 100%; padding-top: 6mm;
+  border-top: 1px solid rgba(251, 248, 242, 0.22);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 9pt; color: var(--cream-200); letter-spacing: 0.02em;
+}
+
+/* Grid interior */
+.page-grid { position: relative; z-index: 1; flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; align-items: stretch; }
+.col { display: flex; flex-direction: column; gap: 5.5mm; min-width: 0; }
+.col-between { justify-content: space-between; }
+.page-mini-head {
+  position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 3mm; margin-bottom: 4.5mm; border-bottom: 1px solid rgba(8, 47, 45, 0.2);
+  font-family: var(--font-display); font-size: 8.5pt; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--forest-800);
+}
+
+/* Banner pincelado de categoría */
+.banner-wrap { position: relative; }
+.cat-banner {
+  position: relative; background: var(--forest-800); color: var(--cream-50);
+  text-align: center; padding: 2.8mm 5mm;
+  clip-path: polygon(0% 7%, 100% 0%, 98.5% 93%, 1.5% 100%);
+  box-shadow: 0 3px 0 rgba(5, 34, 32, 0.2);
+}
+.cat-banner h2 { font-family: var(--font-display); font-size: 16.5pt; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; line-height: 1.05; }
+.cat-banner .banner-sub { display: block; margin-top: 0.8mm; font-size: 7.4pt; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream-200); }
+
+/* Panel destacado oscuro (Mayor Margen) */
+.featured-panel {
+  position: relative; background: var(--forest-900); color: var(--cream-50);
+  padding: 7mm 6mm 6mm; clip-path: polygon(0.8% 0.8%, 99.4% 0%, 100% 99.2%, 0% 100%);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 4mm; height: 100%;
+}
+.featured-title-box { text-align: center; padding-bottom: 3.5mm; border-bottom: 1.5px dashed rgba(196, 139, 71, 0.55); }
+.featured-title-box h2 { font-family: var(--font-display); font-size: 20pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cream-50); line-height: 1.04; }
+.featured-title-box .banner-sub { display: block; margin-top: 1.2mm; font-size: 7.6pt; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--caramel-500); }
+
+/* Lista de productos */
+.menu-list { list-style: none; display: flex; flex-direction: column; gap: 3.6mm; }
+.menu-item { padding-bottom: 2.8mm; border-bottom: 1px dotted rgba(8, 47, 45, 0.25); }
+.menu-item:last-child { border-bottom: none; padding-bottom: 0; }
+.featured-panel .menu-item { border-bottom-color: rgba(251, 248, 242, 0.22); }
+.item-row { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+.item-name { font-size: 10.6pt; font-weight: 800; letter-spacing: 0.01em; color: var(--forest-900); line-height: 1.2; }
+.featured-panel .item-name { color: var(--cream-50); font-size: 11pt; }
+.item-tag {
+  display: inline-block; margin-left: 1.5mm; padding: 0.4mm 1.8mm; border-radius: 99px;
+  font-size: 6.4pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+  background: var(--caramel-500); color: #ffffff; vertical-align: middle;
+}
+.item-price { font-family: var(--font-display); font-size: 11.8pt; font-weight: 700; color: var(--forest-900); white-space: nowrap; flex-shrink: 0; }
+.featured-panel .item-price { color: var(--caramel-500); font-size: 12.2pt; }
+.item-desc { margin-top: 1mm; font-size: 8.6pt; line-height: 1.32; color: var(--ink-soft); }
+.featured-panel .item-desc { color: rgba(251, 248, 242, 0.84); font-size: 8.7pt; }
+.item-variants { margin-top: 1.2mm; display: flex; flex-wrap: wrap; gap: 1.2mm 3.2mm; font-size: 8.1pt; font-weight: 700; color: var(--forest-800); }
+.featured-panel .item-variants { color: var(--cream-200); }
+.variant-dot { color: var(--caramel-600); }
+
+/* Fotos reales y sellos */
+.photo-block { position: relative; display: flex; justify-content: center; align-items: center; margin-top: 1mm; }
+.menu-photo { width: 100%; height: 54mm; object-fit: cover; border-radius: 4mm; border: 2.5px solid var(--cream-50); box-shadow: 0 8px 20px rgba(5, 34, 32, 0.24); }
+.menu-photo.circle { width: 58mm; height: 58mm; border-radius: 50%; border: 3px solid var(--cream-50); }
+.menu-photo.tall { height: 58mm; }
+.seal-badge {
+  position: absolute; top: -3mm; right: 2mm; width: 22mm; height: 22mm; border-radius: 50%;
+  background: var(--seal-green); color: #ffffff; border: 2px solid var(--cream-50);
+  display: flex; align-items: center; justify-content: center; text-align: center; padding: 2mm;
+  font-family: var(--font-display); font-size: 7.8pt; font-weight: 700; line-height: 1.05;
+  text-transform: uppercase; letter-spacing: 0.04em; transform: rotate(-10deg);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.26);
+}
+.seal-badge.caramel { background: var(--caramel-600); }
+.seal-badge.banner-right { top: -6mm; right: -2mm; width: 20mm; height: 20mm; font-size: 7.2pt; }
+
+/* Ilustraciones SVG line-art */
+.doodle-box { display: flex; justify-content: center; align-items: center; padding: 2mm 0; }
+.doodle-svg { width: 44mm; height: 44mm; color: var(--forest-800); opacity: 0.88; }
+.doodle-svg.wide { width: 54mm; height: 36mm; }
+
+/* Bloques auxiliares y notas */
+.info-box { background: rgba(255, 255, 255, 0.62); border: 1.5px solid var(--forest-800); border-radius: 3mm; padding: 4mm 4.5mm; }
+.info-box-dark { background: var(--forest-900); color: var(--cream-50); border-radius: 3mm; padding: 4.5mm 5mm; border: 1.5px solid var(--caramel-500); }
+.info-box-title { font-family: var(--font-display); font-size: 12pt; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--forest-900); margin-bottom: 1.5mm; }
+.info-box-dark .info-box-title { color: var(--caramel-500); }
+.info-note { font-size: 8.3pt; line-height: 1.38; color: var(--ink-soft); }
+.info-box-dark .info-note { color: rgba(251, 248, 242, 0.88); }
+.daily-note {
+  margin-top: 2mm; padding: 3mm 3.5mm; border-left: 3px solid var(--caramel-500);
+  background: rgba(196, 139, 71, 0.12); font-size: 8.3pt; line-height: 1.35; color: var(--ink);
+}
+
+/* Pie de página interior */
+.page-footer {
+  position: relative; z-index: 1; margin-top: 4mm; padding-top: 2.5mm;
+  border-top: 1px solid rgba(8, 47, 45, 0.18);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 7.8pt; color: var(--ink-muted);
+}
+.page-num { font-family: var(--font-display); font-size: 8.5pt; font-weight: 700; color: var(--forest-800); letter-spacing: 0.08em; }
+
+/* Utilidades menores */
+.mt-4 { margin-top: 4mm; }
+.mt-45 { margin-top: 4.5mm; }
+.mt-5 { margin-top: 5mm; }
+
+@media print {
+  html, body { background: #ffffff; }
+  .print-toolbar { display: none !important; }
+  .pages-wrap { padding: 0; gap: 0; }
+  .sheet { box-shadow: none; margin: 0; }
+}

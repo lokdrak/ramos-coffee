@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ramos-coffee-v8';
+const CACHE_NAME = 'ramos-coffee-v11';
 const APP_SHELL = [
   './',
   './index.html',
@@ -27,10 +27,13 @@ const APP_SHELL = [
   './scripts/modules/menu-view.js',
   './scripts/modules/cart-drawer.js',
   './scripts/modules/club-view.js',
+  './scripts/modules/legal-modals.js',
   './scripts/modules/about-view.js',
   './scripts/modules/admin-panel.js',
   './scripts/modules/costing-charts.js',
   './scripts/modules/costing-view.js',
+  './scripts/modules/inventory-view.js',
+  './scripts/modules/recipe-editor-modal.js',
   './scripts/modules/loyalty-crm-view.js',
   './scripts/modules/promo-send-modal.js'
 ];

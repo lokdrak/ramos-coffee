@@ -1,4 +1,4 @@
-/* Módulo 2: Club Ramos (Sellos + Club de Lectura) & Panel Barista */
+/* Módulo 2: Club Ramos (Sellos) & Panel Barista */
 .module-stack {
   display: flex;
   flex-direction: column;
@@ -146,60 +146,6 @@
   font-size: 0.84rem;
   font-weight: 700;
   margin-top: 10px;
-}
-
-/* Club de Lectura */
-.reading-card {
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.reading-meta-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-
-.meta-tile {
-  background: var(--cream-50);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-}
-
-.meta-tile span {
-  display: block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--ink-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.meta-tile strong {
-  font-size: 0.92rem;
-  color: var(--forest-900);
-}
-
-.member-pass {
-  background: linear-gradient(125deg, var(--caramel-100), #fffaf0);
-  border: 1.5px solid var(--caramel-500);
-  border-radius: var(--radius-md);
-  padding: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.member-pass-discount {
-  font-family: var(--font-serif);
-  font-size: 1.45rem;
-  font-weight: 700;
-  color: var(--forest-900);
 }
 
 /* Panel Barista (Admin) */

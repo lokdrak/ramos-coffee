@@ -1,20 +1,21 @@
 import { appConfig } from '../config/app-config.js';
 import { MENU_PRODUCTS } from '../data/menu-catalog.js';
 import {
-  cancelReadingClub,
   getEffectivePrice,
-  getState,
   isProductSoldOut,
-  toggleReadingCheckIn,
   toggleSoldOut,
-  updateProductPrice,
-  updateReadingClubSession
+  updateProductPrice
 } from '../services/data-service.js';
-import { getDeliveryZones, updateDeliveryZone } from '../services/delivery-service.js';
+import {
+  addDeliveryZone,
+  deleteDeliveryZone,
+  getDeliveryZones,
+  updateDeliveryZone
+} from '../services/delivery-service.js';
 import { formatMoney } from '../services/whatsapp-service.js';
 import { renderCostingView } from './costing-view.js';
 import { renderLoyaltyCrmView } from './loyalty-crm-view.js';
-import { escapeHtml, showToast } from './ui-feedback.js';
+import { escapeHtml, showConfirmModal, showToast } from './ui-feedback.js';
 
 let isUnlocked = false;
 let activeSubTab = 'stamps';
@@ -28,7 +29,7 @@ export function renderAdminPanel(container, { onMenuDataChanged }) {
       <div class="card pin-gate-card">
         <div style="font-size:2rem;">🔐</div>
         <h2 style="font-family:var(--font-serif);color:var(--forest-900);">Panel Barista / Dueño</h2>
-        <p class="muted" style="font-size:0.86rem;">Gestiona sellos de clientes, lista del Club de Lectura, agotados del día y enlaces QR de mesas.</p>
+        <p class="muted" style="font-size:0.86rem;">Gestiona sellos de clientes, promociones del Club, agotados del día, zonas de delivery y costeos.</p>
         <form id="admin-pin-form" style="display:flex;flex-direction:column;gap:10px;margin-top:6px;">
           <input id="admin-pin-input" class="input" type="password" inputmode="numeric" maxlength="6" placeholder="Ingresa el PIN" style="text-align:center;font-size:1.15rem;letter-spacing:0.25em;font-weight:800;" required />
           <button class="btn btn-primary btn-block" type="submit">Ingresar al panel</button>
@@ -50,60 +51,10 @@ export function renderAdminPanel(container, { onMenuDataChanged }) {
     return;
   }
 
-  const state = getState();
   let bodyHtml = '';
 
   if (activeSubTab === 'stamps') {
     bodyHtml = `<div id="loyalty-crm-mount"></div>`;
-  } else if (activeSubTab === 'club') {
-    const rc = state.readingClub;
-    const attendeesHtml = rc.attendees
-      .map(
-        (a) => `
-          <div class="card admin-row">
-            <div>
-              <strong>${escapeHtml(a.name)}</strong>
-              <span class="badge ${a.checkedIn ? 'badge-ok' : 'badge-new'}" style="margin-left:6px;">${a.checkedIn ? 'Asistió' : 'Pendiente'}</span>
-              <div class="muted" style="font-size:0.78rem;">Cel: ${escapeHtml(a.phone)} · Inscrito: ${escapeHtml(a.joinedAt)}</div>
-            </div>
-            <div class="admin-row-actions">
-              <button class="btn btn-soft btn-sm" type="button" data-rc-checkin="${escapeHtml(a.phone)}">${a.checkedIn ? 'Desmarcar' : 'Check-in'}</button>
-              <button class="btn btn-danger-soft btn-sm" type="button" data-rc-remove="${escapeHtml(a.phone)}">Quitar</button>
-            </div>
-          </div>
-        `
-      )
-      .join('');
-
-    bodyHtml = `
-      <div class="card" style="padding:16px;">
-        <h4 style="margin-bottom:10px;color:var(--forest-900);">Editar próxima sesión del Club de Lectura</h4>
-        <form id="admin-rc-form" style="display:grid;gap:10px;">
-          <div class="field">
-            <label for="rc-edit-book">Libro actual</label>
-            <input id="rc-edit-book" class="input" type="text" value="${escapeHtml(rc.bookTitle)}" required />
-          </div>
-          <div class="field">
-            <label for="rc-edit-author">Autor</label>
-            <input id="rc-edit-author" class="input" type="text" value="${escapeHtml(rc.author || '')}" />
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 110px;gap:10px;">
-            <div class="field">
-              <label for="rc-edit-date">Fecha y hora</label>
-              <input id="rc-edit-date" class="input" type="text" value="${escapeHtml(rc.nextDate)}" required />
-            </div>
-            <div class="field">
-              <label for="rc-edit-cap">Cupo máx.</label>
-              <input id="rc-edit-cap" class="input" type="number" min="1" max="100" value="${rc.capacity}" required />
-            </div>
-          </div>
-          <button class="btn btn-primary btn-sm" type="submit">Guardar sesión</button>
-        </form>
-      </div>
-
-      <h4 style="color:var(--forest-900);">Lista de inscritos (${rc.attendees.length}/${rc.capacity})</h4>
-      <div class="admin-list">${attendeesHtml || `<p class="muted">Aún no hay inscritos.</p>`}</div>
-    `;
   } else if (activeSubTab === 'costing') {
     bodyHtml = `<div id="costing-view-mount"></div>`;
   } else {
@@ -142,12 +93,13 @@ export function renderAdminPanel(container, { onMenuDataChanged }) {
       .map(
         (z) => `
           <div class="delivery-zone-edit-row">
-            <div style="flex:1;min-width:150px;font-size:0.82rem;font-weight:700;color:var(--forest-900);">${escapeHtml(z.label.split('(')[0].trim())}</div>
+            <input class="input" style="flex:1;min-width:140px;padding:6px 8px;font-size:0.8rem;" type="text" value="${escapeHtml(z.label)}" data-dz-label="${escapeHtml(z.id)}" aria-label="Nombre de zona" />
             <div class="admin-row-actions">
               <input class="price-inline-input" type="number" step="0.5" min="0.5" value="${z.maxKm}" data-dz-km="${escapeHtml(z.id)}" aria-label="Límite km" title="Hasta km" />
               <span class="muted" style="font-size:0.72rem;">km</span>
               <input class="price-inline-input" type="number" step="0.5" min="0" value="${z.fee}" data-dz-fee="${escapeHtml(z.id)}" aria-label="Tarifa S/" title="Tarifa S/" />
               <button class="btn btn-soft btn-sm" type="button" data-dz-save="${escapeHtml(z.id)}">OK</button>
+              <button class="btn btn-danger-soft btn-sm" type="button" data-dz-del="${escapeHtml(z.id)}" data-dz-name="${escapeHtml(z.label)}" aria-label="Eliminar zona">&times;</button>
             </div>
           </div>
         `
@@ -156,9 +108,17 @@ export function renderAdminPanel(container, { onMenuDataChanged }) {
 
     bodyHtml = `
       <div class="card" style="padding:14px;">
-        <h4 style="color:var(--forest-900);margin-bottom:4px;">Tarifas de Delivery por Distancia (km)</h4>
-        <p class="muted" style="font-size:0.76rem;margin-bottom:6px;">Ajusta el radio (km) y el costo en S/ que se suma automáticamente en el carrito.</p>
+        <h4 style="color:var(--forest-900);margin-bottom:4px;">Zonas y Tarifas de Delivery (km)</h4>
+        <p class="muted" style="font-size:0.76rem;margin-bottom:8px;">Edita, elimina o crea nuevas zonas. Los cambios se reflejan al instante en el carrito.</p>
         ${deliveryRows}
+        <form id="admin-add-dz-form" class="dz-admin-add-form">
+          <input id="dz-new-label" class="input" type="text" placeholder="Ej. Zona 4 · San Isidro" required />
+          <div class="dz-admin-add-row">
+            <input id="dz-new-km" class="input" type="number" step="0.5" min="0.5" placeholder="Hasta km" required />
+            <input id="dz-new-fee" class="input" type="number" step="0.5" min="0" placeholder="Tarifa S/" required />
+            <button class="btn btn-primary btn-sm" type="submit">+ Zona</button>
+          </div>
+        </form>
       </div>
 
       <div class="card" style="padding:14px;">
@@ -177,14 +137,13 @@ export function renderAdminPanel(container, { onMenuDataChanged }) {
       <div class="module-header-card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
         <div>
           <h2>Panel Barista</h2>
-          <p>Control en vivo de fidelización, Club de Lectura y disponibilidad de carta.</p>
+          <p>Control en vivo de sellos, promociones, carta, delivery y costeos.</p>
         </div>
         <button class="btn btn-soft btn-sm" type="button" id="admin-lock-btn">Bloquear</button>
       </div>
 
       <div class="admin-subtabs" role="tablist">
         <button class="admin-subtab ${activeSubTab === 'stamps' ? 'is-active' : ''}" data-subtab="stamps" type="button">Sellos</button>
-        <button class="admin-subtab ${activeSubTab === 'club' ? 'is-active' : ''}" data-subtab="club" type="button">Club Lectura</button>
         <button class="admin-subtab ${activeSubTab === 'menu' ? 'is-active' : ''}" data-subtab="menu" type="button">Carta / QR</button>
         <button class="admin-subtab ${activeSubTab === 'costing' ? 'is-active' : ''}" data-subtab="costing" type="button">Costos</button>
       </div>
@@ -194,13 +153,11 @@ export function renderAdminPanel(container, { onMenuDataChanged }) {
   `;
 
   if (activeSubTab === 'stamps') {
-    const mount = container.querySelector('#loyalty-crm-mount');
-    renderLoyaltyCrmView(mount);
+    renderLoyaltyCrmView(container.querySelector('#loyalty-crm-mount'));
   }
 
   if (activeSubTab === 'costing') {
-    const mount = container.querySelector('#costing-view-mount');
-    renderCostingView(mount, { onMenuDataChanged });
+    renderCostingView(container.querySelector('#costing-view-mount'), { onMenuDataChanged });
   }
 
   container.querySelector('#admin-lock-btn')?.addEventListener('click', () => {
@@ -211,33 +168,6 @@ export function renderAdminPanel(container, { onMenuDataChanged }) {
   container.querySelectorAll('[data-subtab]').forEach((btn) => {
     btn.addEventListener('click', () => {
       activeSubTab = btn.dataset.subtab;
-      renderAdminPanel(container, { onMenuDataChanged });
-    });
-  });
-
-  container.querySelector('#admin-rc-form')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    updateReadingClubSession({
-      bookTitle: container.querySelector('#rc-edit-book').value,
-      author: container.querySelector('#rc-edit-author').value,
-      nextDate: container.querySelector('#rc-edit-date').value,
-      capacity: container.querySelector('#rc-edit-cap').value
-    });
-    showToast('Sesión actualizada', 'success');
-    renderAdminPanel(container, { onMenuDataChanged });
-  });
-
-  container.querySelectorAll('[data-rc-checkin]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      toggleReadingCheckIn(btn.dataset.rcCheckin);
-      renderAdminPanel(container, { onMenuDataChanged });
-    });
-  });
-
-  container.querySelectorAll('[data-rc-remove]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      cancelReadingClub(btn.dataset.rcRemove);
-      showToast('Inscrito removido');
       renderAdminPanel(container, { onMenuDataChanged });
     });
   });
@@ -277,13 +207,44 @@ export function renderAdminPanel(container, { onMenuDataChanged }) {
   container.querySelectorAll('[data-dz-save]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.dataset.dzSave;
+      const label = container.querySelector(`[data-dz-label="${id}"]`)?.value;
       const maxKm = container.querySelector(`[data-dz-km="${id}"]`)?.value;
       const fee = container.querySelector(`[data-dz-fee="${id}"]`)?.value;
-      const res = updateDeliveryZone(id, { maxKm, fee });
+      const res = updateDeliveryZone(id, { label, maxKm, fee });
       if (!res.ok) return showToast(res.error, 'danger');
-      showToast('Tarifa de delivery actualizada', 'success');
+      showToast('Zona de delivery actualizada', 'success');
       renderAdminPanel(container, { onMenuDataChanged });
     });
+  });
+
+  container.querySelectorAll('[data-dz-del]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.dzDel;
+      const name = btn.dataset.dzName;
+      const ok = await showConfirmModal({
+        title: 'Eliminar zona de delivery',
+        message: `¿Seguro que deseas quitar "${name}"?`,
+        confirmText: 'Sí, quitar',
+        danger: true
+      });
+      if (!ok) return;
+      const res = deleteDeliveryZone(id);
+      if (!res.ok) return showToast(res.error, 'danger');
+      showToast('Zona de delivery eliminada');
+      renderAdminPanel(container, { onMenuDataChanged });
+    });
+  });
+
+  container.querySelector('#admin-add-dz-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const res = addDeliveryZone({
+      label: container.querySelector('#dz-new-label').value,
+      maxKm: container.querySelector('#dz-new-km').value,
+      fee: container.querySelector('#dz-new-fee').value
+    });
+    if (!res.ok) return showToast(res.error, 'danger');
+    showToast('Nueva zona agregada al delivery', 'success');
+    renderAdminPanel(container, { onMenuDataChanged });
   });
 
   container.querySelectorAll('[data-copy-table]').forEach((btn) => {

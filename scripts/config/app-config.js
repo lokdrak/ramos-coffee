@@ -30,8 +30,13 @@ export const appConfig = {
   tablesCount: 10,
   loyalty: {
     stampsTarget: 8,
-    rewardText: '1 café de especialidad gratis',
-    readingClubDiscount: '25%'
+    rewardText: '1 café de especialidad gratis'
+  },
+  legal: {
+    razonSocial: 'Ramos Coffee (Razón Social por confirmar)',
+    ruc: 'Por confirmar (RUC)',
+    emailContacto: 'contacto@ramoscoffee.pe',
+    direccionFiscal: 'Av. Óscar R. Benavides 3170, Bellavista, Callao, Perú'
   },
   // PIN demo para probar el Panel Barista
   adminPin: '2026',

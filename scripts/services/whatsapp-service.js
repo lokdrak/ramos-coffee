@@ -9,9 +9,7 @@ export function buildOrderMessage({
   mode,
   tableNumber,
   customerName,
-  address,
   paymentMethod,
-  isReadingMember,
   generalNotes,
   deliveryZone,
   deliveryFee = 0,
@@ -20,7 +18,8 @@ export function buildOrderMessage({
 }) {
   const subtotalProducts = items.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
   const isDelivery = mode === 'delivery';
-  const confirmFeeOnWa = Boolean(isDelivery && deliveryZone?.confirmOnWa);
+  const hasDetectedZone = Boolean(isDelivery && deliveryZone && deliveryKm !== null && Number.isFinite(Number(deliveryKm)));
+  const confirmFeeOnWa = Boolean(isDelivery && (!hasDetectedZone || deliveryZone?.confirmOnWa));
   const appliedFee = isDelivery && !confirmFeeOnWa ? Number(deliveryFee || 0) : 0;
   const grandTotal = subtotalProducts + appliedFee;
 
@@ -37,16 +36,16 @@ export function buildOrderMessage({
   ];
 
   if (customerName) lines.push(`Cliente: ${customerName.trim()}`);
-  if (isDelivery && deliveryZone) {
-    lines.push(`Zona de envío: ${deliveryZone.label}`);
-    if (deliveryKm !== null && Number.isFinite(Number(deliveryKm))) {
+  if (isDelivery) {
+    if (hasDetectedZone && deliveryZone) {
+      lines.push(`Zona de envío: ${deliveryZone.label}`);
       lines.push(`Distancia aprox.: ${Number(deliveryKm).toFixed(1)} km (GPS)`);
+    } else {
+      lines.push('Zona de envío: Por confirmar según ubicación en WhatsApp');
     }
   }
-  if (isDelivery && address) lines.push(`Dirección: ${address.trim()}`);
   if (isDelivery && deliveryMapsLink) lines.push(`Ubicación GPS: ${deliveryMapsLink}`);
   if (paymentMethod) lines.push(`Medio de pago: ${paymentMethod}`);
-  if (isReadingMember) lines.push(`Descuento: Miembro Club de Lectura (${appConfig.loyalty.readingClubDiscount} OFF a validar en caja)`);
 
   lines.push('', '*Detalle del pedido:*');
   items.forEach((item) => {
@@ -68,8 +67,10 @@ export function buildOrderMessage({
     lines.push(
       '',
       `Subtotal productos: ${formatMoney(subtotalProducts)}`,
-      `Delivery: ${confirmFeeOnWa ? 'A confirmar según dirección' : formatMoney(appliedFee)}`,
-      `*Total estimado: ${formatMoney(grandTotal)}${confirmFeeOnWa ? ' + envío' : ''}*`
+      `Delivery: ${confirmFeeOnWa ? 'A confirmar según ubicación' : formatMoney(appliedFee)}`,
+      `*Total estimado: ${formatMoney(grandTotal)}${confirmFeeOnWa ? ' + envío' : ''}*`,
+      '',
+      '📍 *Ubicación para el envío:* A continuación te comparto mi ubicación actual por WhatsApp.'
     );
   } else {
     lines.push('', `*Total estimado: ${formatMoney(subtotalProducts)}*`);

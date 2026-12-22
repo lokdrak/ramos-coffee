@@ -6,15 +6,21 @@ function clone(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
 
+function sortZones(list) {
+  const regular = list.filter((z) => !z.confirmOnWa).sort((a, b) => a.maxKm - b.maxKm);
+  const tail = list.filter((z) => z.confirmOnWa);
+  return [...regular, ...tail];
+}
+
 function loadZones() {
   try {
     const raw = localStorage.getItem(DELIVERY_STORAGE_KEY);
-    if (!raw) return clone(appConfig.deliveryZones);
+    if (!raw) return sortZones(clone(appConfig.deliveryZones));
     const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed) && parsed.length) return parsed;
-    return clone(appConfig.deliveryZones);
+    if (Array.isArray(parsed) && parsed.length) return sortZones(parsed);
+    return sortZones(clone(appConfig.deliveryZones));
   } catch {
-    return clone(appConfig.deliveryZones);
+    return sortZones(clone(appConfig.deliveryZones));
   }
 }
 
@@ -32,9 +38,39 @@ export function getDeliveryZones() {
   return clone(zones);
 }
 
-export function updateDeliveryZone(id, { maxKm, fee }) {
+export function addDeliveryZone({ label, maxKm, fee }) {
+  const cleanLabel = String(label || '').trim();
+  const parsedKm = Number(maxKm);
+  const parsedFee = Number(fee);
+
+  if (cleanLabel.length < 2) {
+    return { ok: false, error: 'Escribe el nombre de la zona (ej. Zona 4 · San Isidro).' };
+  }
+  if (!Number.isFinite(parsedKm) || parsedKm <= 0) {
+    return { ok: false, error: 'Ingresa un límite de km válido.' };
+  }
+  if (!Number.isFinite(parsedFee) || parsedFee < 0) {
+    return { ok: false, error: 'Ingresa una tarifa válida en S/.' };
+  }
+
+  const newZone = {
+    id: `zona-${Date.now()}`,
+    label: cleanLabel,
+    maxKm: Number(parsedKm.toFixed(1)),
+    fee: Number(parsedFee.toFixed(2))
+  };
+  zones = sortZones([...zones, newZone]);
+  saveZones();
+  return { ok: true, zone: clone(newZone) };
+}
+
+export function updateDeliveryZone(id, { label, maxKm, fee }) {
   const zone = zones.find((z) => z.id === id);
   if (!zone) return { ok: false, error: 'Zona no encontrada.' };
+
+  if (label !== undefined && String(label).trim().length >= 2) {
+    zone.label = String(label).trim();
+  }
 
   if (maxKm !== undefined && !zone.confirmOnWa) {
     const parsedKm = Number(maxKm);
@@ -52,12 +88,28 @@ export function updateDeliveryZone(id, { maxKm, fee }) {
     zone.fee = Number(parsedFee.toFixed(2));
   }
 
+  zones = sortZones(zones);
   saveZones();
   return { ok: true, zone: clone(zone) };
 }
 
+export function deleteDeliveryZone(id) {
+  const target = zones.find((z) => z.id === id);
+  if (!target) return { ok: false, error: 'Zona no encontrada.' };
+  if (target.confirmOnWa) {
+    return { ok: false, error: 'La opción "A confirmar por WSP" no se puede eliminar.' };
+  }
+  const regularCount = zones.filter((z) => !z.confirmOnWa).length;
+  if (regularCount <= 1) {
+    return { ok: false, error: 'Debes mantener al menos una zona de delivery.' };
+  }
+  zones = zones.filter((z) => z.id !== id);
+  saveZones();
+  return { ok: true };
+}
+
 export function resetDeliveryZones() {
-  zones = clone(appConfig.deliveryZones);
+  zones = sortZones(clone(appConfig.deliveryZones));
   saveZones();
   return getDeliveryZones();
 }
@@ -81,7 +133,7 @@ export function calcRoadKm(lat, lng) {
 }
 
 export function findZoneByKm(km) {
-  const sorted = [...zones].sort((a, b) => a.maxKm - b.maxKm);
+  const sorted = sortZones(zones);
   const match = sorted.find((z) => km <= z.maxKm);
   return clone(match || sorted[sorted.length - 1]);
 }

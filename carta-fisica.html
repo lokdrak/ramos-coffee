@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carta Física A4 — Ramos Coffee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/carta-fisica.css">
+</head>
+<body>
+
+  <header class="print-toolbar">
+    <div class="toolbar-info">
+      <strong>Carta Física A4 · Ramos Coffee</strong> — Configuración de impresión:
+      Papel <strong>A4</strong> · Márgenes: <strong>Ninguno</strong> · Activar <strong>Gráficos de fondo</strong>
+    </div>
+    <button type="button" class="btn-print" onclick="window.print()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Imprimir / Guardar PDF (A4)
+    </button>
+  </header>
+
+  <main class="pages-wrap">
+
+    <!-- ================= PÁGINA 1: PORTADA ================= -->
+    <section class="sheet sheet-cover" aria-label="Portada">
+      <div class="cover-border"></div>
+      <svg class="cover-doodles" viewBox="0 0 794 1123" fill="none" stroke="#fbf8f2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M70 110c20-30 58-22 62 12-4 32-38 42-56 18-10-12-12-22-6-30z"/><path d="M76 112c20 4 30 16 42 36"/>
+        <rect x="640" y="95" width="76" height="58" rx="8"/><path d="M716 108h16c12 0 12 28 0 28h-16"/><path d="M658 80c0-10 8-14 8-22M682 80c0-10 8-14 8-22M704 80c0-10 8-14 8-22"/>
+        <path d="M88 520l34 62 34-62z"/><path d="M80 520h84"/><ellipse cx="122" cy="605" rx="34" ry="8"/>
+        <path d="M656 490c26 0 46 22 46 52H610c0-30 20-52 46-52z"/><path d="M636 502l-6 40M676 502l6 40"/>
+        <path d="M85 880h58l-8 84H93z"/><path d="M95 880l10-32h18l10 32"/>
+        <path d="M630 890c18-24 52-18 56 12-4 28-34 36-50 14z"/><path d="M636 892c16 4 26 14 36 30"/>
+        <circle cx="210" cy="210" r="8"/><circle cx="580" cy="250" r="6"/><circle cx="190" cy="740" r="7"/><circle cx="600" cy="730" r="9"/>
+      </svg>
+
+      <div class="cover-top-tag">Bellavista · Callao · Café de Especialidad</div>
+
+      <div class="cover-brand-lockup">
+        <div class="cover-logo-ring"><img src="./assets/logo-ramos.jpeg" alt="Logo Ramos Coffee"></div>
+        <div class="cover-ribbon">Ramos Coffee</div>
+        <p class="cover-subtitle">El 1° café de especialidad de Bellavista</p>
+      </div>
+
+      <div class="cover-title-wrap">
+        <svg class="cover-rays" viewBox="0 0 220 50" fill="none" stroke="#c48b47" stroke-width="3.5" stroke-linecap="round" aria-hidden="true">
+          <line x1="110" y1="42" x2="110" y2="8"/><line x1="76" y1="42" x2="60" y2="14"/><line x1="144" y1="42" x2="160" y2="14"/>
+          <line x1="46" y1="44" x2="22" y2="28"/><line x1="174" y1="44" x2="198" y2="28"/>
+        </svg>
+        <h1 class="cover-main-title">Carta</h1>
+      </div>
+
+      <footer class="cover-footer">
+        <span>Av. Óscar R. Benavides 3170, Bellavista</span>
+        <span>Lun a Dom · 8:00 a.m. – 10:00 p.m.</span>
+        <span>@ramoscoffee.pe</span>
+      </footer>
+    </section>
+
+    <!-- ================= PÁGINA 2: CAFÉ & ESPECIALES ================= -->
+    <section class="sheet sheet-interior" aria-label="Espresso Bar, Métodos y Especiales">
+      <div class="page-mini-head"><span>Ramos Coffee</span><span>Café de Especialidad</span></div>
+
+      <div class="page-grid">
+        <div class="col col-between">
+          <div>
+            <div class="cat-banner"><h2>Espresso Bar</h2><span class="banner-sub">Bebidas calientes de especialidad</span></div>
+            <ul class="menu-list mt-45">
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Café Bombón</span><span class="item-price">S/ 13.00</span></div>
+                <p class="item-desc">Espresso servido sobre leche condensada.</p>
+              </li>
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Mochaccino</span><span class="item-price">S/ 12.00</span></div>
+                <p class="item-desc">Espresso intenso con chocolate artesanal y leche.</p>
+              </li>
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Latte</span><span class="item-price">S/ 12.00</span></div>
+                <p class="item-desc">Suave y cremoso con leche vaporizada sedosa.</p>
+              </li>
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Cappuccino <span class="item-tag">Popular</span></span><span class="item-price">S/ 10.00</span></div>
+                <p class="item-desc">Balance perfecto entre espresso, leche vaporizada y espuma.</p>
+              </li>
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Americano</span><span class="item-price">S/ 8.00</span></div>
+                <p class="item-desc">Espresso de especialidad alargado con agua caliente.</p>
+              </li>
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Espresso Doble</span><span class="item-price">S/ 7.00</span></div>
+                <p class="item-desc">Extracción corta e intensa de café de especialidad.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="cat-banner"><h2>Métodos de Especialidad</h2><span class="banner-sub">Filtrados y extracción artesanal</span></div>
+            <ul class="menu-list mt-4">
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Filtrados y Métodos de Origen</span><span class="item-price">S/ 15.00</span></div>
+                <p class="item-desc">Elige tu método favorito preparado al momento:</p>
+                <div class="item-variants">
+                  <span>V60</span><span class="variant-dot">·</span><span>Chemex</span><span class="variant-dot">·</span>
+                  <span>AeroPress</span><span class="variant-dot">·</span><span>Prensa Francesa</span><span class="variant-dot">·</span><span>Moka Italiana</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="doodle-box">
+            <svg class="doodle-svg" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M52 52h76l-28 50H80z"/><path d="M128 56c12 0 14 18 0 22"/>
+              <path d="M62 102h56v42a12 12 0 0 1-12 12H74a12 12 0 0 1-12-12z"/><path d="M118 112h14a10 10 0 0 1 0 20h-14"/>
+              <path d="M44 156h92"/><path d="M78 38c0-8 6-12 6-18M94 38c0-8 6-12 6-18M110 38c0-8 6-12 6-18"/>
+              <path d="M26 98l-10-4M26 112l-12 0M154 98l10-4M154 112l12 0" opacity="0.6"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="featured-panel">
+            <div class="featured-title-box">
+              <h2>Especiales de la Casa</h2>
+              <span class="banner-sub">Bebidas insignia y fríos</span>
+            </div>
+
+            <ul class="menu-list">
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">The Coffee Of Ramos <span class="item-tag">Insignia</span></span><span class="item-price">S/ 15.00</span></div>
+                <p class="item-desc">Nuestra bebida insignia de especialidad.</p>
+              </li>
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Affogato</span><span class="item-price">S/ 15.00</span></div>
+                <p class="item-desc">Helado cremoso bañado con espresso recién extraído.</p>
+                <div class="item-variants"><span>Clásico · S/ 15.00</span><span class="variant-dot">·</span><span>Con Brownie · S/ 18.00</span></div>
+              </li>
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Cold Brew Tonic / Orange</span><span class="item-price">S/ 15.00</span></div>
+                <p class="item-desc">Extracción en frío sobre tónica helada o notas frescas de naranja.</p>
+              </li>
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Ice Latte <span class="item-tag">Popular</span></span><span class="item-price">S/ 13.00</span></div>
+                <p class="item-desc">Espresso con leche fría sobre hielo. Disponible en Mocha o Caramel.</p>
+              </li>
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Cold Brew</span><span class="item-price">S/ 12.00</span></div>
+                <p class="item-desc">Extracción en frío de baja acidez y sabor intenso.</p>
+              </li>
+            </ul>
+
+            <div class="photo-block">
+              <img class="menu-photo tall" src="./assets/productos/esp-affogato-brownie.jpg" alt="Affogato con Brownie de Ramos Coffee">
+              <div class="seal-badge caramel">De la<br>casa</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer"><span>Todos los precios están expresados en Soles (S/).</span><span class="page-num">02</span></footer>
+    </section>
+
+    <!-- ================= PÁGINA 3: FRAPPÉS, MILKSHAKES & SIN CAFÉ ================= -->
+    <section class="sheet sheet-interior" aria-label="Frappés, Sin Café y Milkshakes">
+      <div class="page-mini-head"><span>Ramos Coffee</span><span>Fríos, Frappés y Sin Café</span></div>
+
+      <div class="page-grid">
+        <div class="col col-between">
+          <div>
+            <div class="cat-banner"><h2>Frappés</h2><span class="banner-sub">Helados, batidos y cremosos</span></div>
+            <div class="photo-block mt-45" style="margin-bottom: 4mm;">
+              <img class="menu-photo" src="./assets/productos/esp-frappuccino.jpg" alt="Frappuccino de la Casa">
+            </div>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Frappuccino de la Casa</span><span class="item-price">S/ 14.00</span></div>
+                <p class="item-desc">Bebida helada batida con espresso de especialidad.</p>
+                <div class="item-variants"><span>Clásico · S/ 14.00</span><span class="variant-dot">·</span><span>Moka / Caramel / Algarrobina · S/ 15.00</span></div>
+              </li>
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Frappuccino Especial</span><span class="item-price">S/ 17.00</span></div>
+                <p class="item-desc">Versión Brownie, Oreo o coronado con Helado Frap.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="cat-banner"><h2>Sin Café</h2><span class="banner-sub">Opciones calientes y refrescantes</span></div>
+            <ul class="menu-list mt-45">
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Chocolate Caliente</span><span class="item-price">S/ 12.00</span></div>
+                <p class="item-desc">Espeso, aromático y reconfortante.</p>
+              </li>
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Soda Natural</span><span class="item-price">S/ 10.00</span></div>
+                <p class="item-desc">Burbujas artesanales bien heladas: Maracumango o Frutos Rojos.</p>
+              </li>
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Infusiones</span><span class="item-price">S/ 8.00</span></div>
+                <p class="item-desc">Selección de hierbas aromáticas.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col col-between">
+          <div>
+            <div class="cat-banner"><h2>Milkshakes</h2><span class="banner-sub">Batidos ultra cremosos</span></div>
+            <ul class="menu-list mt-45">
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Shake of Ramos <span class="item-tag">Especialidad</span></span><span class="item-price">S/ 18.00</span></div>
+                <p class="item-desc">El milkshake insignia de la casa.</p>
+              </li>
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Milkshake Especial</span><span class="item-price">S/ 17.00</span></div>
+                <p class="item-desc">Súper cremoso de Brownie u Oreo.</p>
+              </li>
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Milkshake de Fruta</span><span class="item-price">S/ 15.00</span></div>
+                <p class="item-desc">Batido cremoso de Mango natural o Frutos Rojos.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="doodle-box">
+            <svg class="doodle-svg" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M58 64h64l-10 86a8 8 0 0 1-8 7H76a8 8 0 0 1-8-7z"/><path d="M54 64a36 28 0 0 1 72 0"/><path d="M98 40l14-24 12 4"/>
+              <line x1="56" y1="88" x2="124" y2="88" opacity="0.5"/>
+              <rect x="74" y="102" width="16" height="16" rx="3" transform="rotate(-12 82 110)" opacity="0.65"/>
+              <rect x="94" y="116" width="15" height="15" rx="3" transform="rotate(14 101 123)" opacity="0.65"/>
+              <path d="M32 76l-10-4M30 92h-12M148 76l10-4M150 92h12" opacity="0.6"/>
+            </svg>
+          </div>
+
+          <div>
+            <div class="cat-banner"><h2>Personaliza tu Bebida</h2></div>
+            <div class="info-box mt-4">
+              <div class="item-row" style="margin-bottom: 1.5mm;">
+                <span class="item-name">Leche vegetal (almendra o avena)</span><span class="item-price">+S/ 2.00</span>
+              </div>
+              <p class="info-note">Todas nuestras bebidas con leche pueden prepararse con leche vegetal. Pregunta en barra por tu opción favorita.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer"><span>¿Deseas tu bebida para llevar? Pídela con empaque listo.</span><span class="page-num">03</span></footer>
+    </section>
+
+    <!-- ================= PÁGINA 4: SALADOS & COMBOS ================= -->
+    <section class="sheet sheet-interior" aria-label="Salados y Combos Ramos">
+      <div class="page-mini-head"><span>Ramos Coffee</span><span>Salados y Combos</span></div>
+
+      <div class="page-grid">
+        <div class="col col-between">
+          <div>
+            <div class="cat-banner"><h2>Salados</h2><span class="banner-sub">Al grill y recién horneados</span></div>
+            <ul class="menu-list mt-5">
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Tostón de Palta</span><span class="item-price">S/ 15.00</span></div>
+                <p class="item-desc">Pan tostado artesanal con palta fresca sazonada.</p>
+              </li>
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Mixto de la Casa</span><span class="item-price">S/ 10.00</span></div>
+                <p class="item-desc">Jamón y queso fundido al grill en pan crocante.</p>
+                <div class="item-variants">
+                  <span>Clásico · S/ 10.00</span><span class="variant-dot">·</span>
+                  <span>Especial · S/ 12.00</span><span class="variant-dot">·</span>
+                  <span>Ramos · S/ 15.00</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Croissant Artesanal</span><span class="item-price">S/ 5.00</span></div>
+                <p class="item-desc">Horneado dorado y tibio al momento.</p>
+                <div class="item-variants">
+                  <span>Mantequilla · S/ 5.00</span><span class="variant-dot">·</span>
+                  <span>Mixto · S/ 8.00</span><span class="variant-dot">·</span>
+                  <span>Pollo c/ apio · S/ 10.00</span><span class="variant-dot">·</span>
+                  <span>Ramos · S/ 15.00</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Triple Clásico</span><span class="item-price">S/ 7.00</span></div>
+                <p class="item-desc">Fresco y bien servido para cualquier hora.</p>
+                <div class="item-variants">
+                  <span>Palta con huevo · S/ 7.00</span><span class="variant-dot">·</span>
+                  <span>Pollo c/ apio, jamón y queso · S/ 8.00</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Empanada Horneada</span><span class="item-price">S/ 8.00</span></div>
+                <p class="item-desc">Horneada al momento. Elige tu relleno favorito:</p>
+                <div class="item-variants">
+                  <span>Lomo</span><span class="variant-dot">·</span><span>Ranchera</span><span class="variant-dot">·</span><span>Pollo en salsa champiñones</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="doodle-box">
+            <svg class="doodle-svg wide" viewBox="0 0 220 130" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M26 88c0-34 38-56 84-56s84 22 84 56c-18 14-40 16-58 6-18 12-34 12-52 0-18 10-40 8-58-6z"/>
+              <path d="M74 36c-6 20-8 38-4 58"/><path d="M110 32v62"/><path d="M146 36c6 20 8 38 4 58"/><path d="M40 108h140" opacity="0.45"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="col col-between">
+          <div class="photo-block mt-4"><img class="menu-photo circle" src="./assets/productos/sal-croissant-ramos.jpg" alt="Croissant Ramos"></div>
+
+          <div>
+            <div class="banner-wrap">
+              <div class="cat-banner"><h2>Combos Ramos</h2><span class="banner-sub">Tu café favorito + acompañamiento</span></div>
+              <div class="seal-badge banner-right">Ahorro</div>
+            </div>
+            <ul class="menu-list mt-5">
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Combo Favorito <span class="item-tag">Top</span></span><span class="item-price">S/ 18.00</span></div>
+                <p class="item-desc">Cappuccino + Croissant de pollo con apio.</p>
+              </li>
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Combo Tarde Fría</span><span class="item-price">S/ 17.00</span></div>
+                <p class="item-desc">Ice Latte o Ice Cappu + Brownie chocolatosísimo.</p>
+              </li>
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Combo Desayuno</span><span class="item-price">S/ 12.00</span></div>
+                <p class="item-desc">Triple clásico + Café pasado recién hecho.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-box">
+            <div class="info-box-title">¿Lo quieres con leche vegetal?</div>
+            <p class="info-note">Agrega leche vegetal de almendra o avena a cualquier combo con cappuccino o latte por <strong>+S/ 2.00</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer"><span>Pregunta en barra por nuestros salados recién horneados.</span><span class="page-num">04</span></footer>
+    </section>
+
+    <!-- ================= PÁGINA 5: POSTRES & CAFÉ 250G ================= -->
+    <section class="sheet sheet-interior" aria-label="Postres, Café 250g y Club Ramos">
+      <div class="page-mini-head"><span>Ramos Coffee</span><span>Postres y Café para Casa</span></div>
+
+      <div class="page-grid">
+        <div class="col col-between">
+          <div>
+            <div class="cat-banner"><h2>Postres</h2><span class="banner-sub">Dulces artesanales de vitrina</span></div>
+            <ul class="menu-list mt-5">
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Tiramisú <span class="item-tag">Especialidad</span></span><span class="item-price">S/ 15.00</span></div>
+                <p class="item-desc">Postre italiano elaborado con nuestro espresso.</p>
+              </li>
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Tres Leches Artesanal</span><span class="item-price">S/ 10.00</span></div>
+                <p class="item-desc">Bizcocho húmedo recién preparado.</p>
+                <div class="item-variants">
+                  <span>Café o Coco · S/ 12.00</span><span class="variant-dot">·</span>
+                  <span>Choco Lúcuma / Choco Manjar · S/ 10.00</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Torta de Chocolate <span class="item-tag">Popular</span></span><span class="item-price">S/ 10.00</span></div>
+                <p class="item-desc">Húmeda y con intenso fudge de cacao.</p>
+              </li>
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">Brownie & Galletas</span><span class="item-price">S/ 5.00</span></div>
+                <div class="item-variants">
+                  <span>Brownie · S/ 7.00</span><span class="variant-dot">·</span>
+                  <span>Galleta Nutella · S/ 7.00</span><span class="variant-dot">·</span>
+                  <span>Galleta Chocochips · S/ 5.00</span>
+                </div>
+              </li>
+            </ul>
+            <div class="daily-note">
+              <strong>Horneado del día — S/ 8.00:</strong> Queque artesanal (Plátano c/ chispas o Higo c/ pecanas) · Pie de Limón o Manzana. <em>Pregunta disponibilidad en barra.</em>
+            </div>
+          </div>
+
+          <div class="photo-block"><img class="menu-photo circle" src="./assets/productos/pos-tiramisu.jpg" alt="Tiramisú artesanal Ramos Coffee"></div>
+        </div>
+
+        <div class="col col-between">
+          <div class="doodle-box" style="margin-top: 2mm;">
+            <svg class="doodle-svg" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M52 46h76l10 106a8 8 0 0 1-8 8H50a8 8 0 0 1-8-8z"/><path d="M52 46l8-20h60l8 20"/>
+              <line x1="58" y1="62" x2="122" y2="62"/><ellipse cx="90" cy="108" rx="18" ry="24"/><path d="M90 84c-8 16 8 32 0 48"/>
+              <ellipse cx="32" cy="148" rx="9" ry="6" transform="rotate(-24 32 148)"/><ellipse cx="148" cy="146" rx="9" ry="6" transform="rotate(24 148 146)"/>
+            </svg>
+          </div>
+
+          <div>
+            <div class="banner-wrap">
+              <div class="cat-banner"><h2>Café 250g para Casa</h2><span class="banner-sub">Lleva nuestra experiencia a tu hogar</span></div>
+              <div class="seal-badge caramel banner-right">Tueste<br>Fresco</div>
+            </div>
+            <ul class="menu-list mt-5">
+              <li class="menu-item">
+                <div class="item-row"><span class="item-name">250g Café de Especialidad <span class="item-tag">Popular</span></span><span class="item-price">S/ 30.00</span></div>
+                <p class="item-desc">En grano entero o molido al instante para tu método favorito:</p>
+                <div class="item-variants">
+                  <span>Espresso</span><span class="variant-dot">·</span><span>V60 / Filtrado</span><span class="variant-dot">·</span>
+                  <span>Prensa Francesa</span><span class="variant-dot">·</span><span>Moka Italiana</span><span class="variant-dot">·</span><span>Cafetera tradicional</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-box-dark">
+            <div class="info-box-title">Club Ramos · Fidelización</div>
+            <p class="info-note" style="margin-bottom: 3mm;">Acumula <strong>8 sellos</strong> en tus visitas y lleva <strong>1 café de especialidad gratis</strong>.</p>
+            <p class="info-note" style="font-size: 7.9pt; opacity: 0.9;">
+              <strong>Visítanos:</strong> Av. Óscar R. Benavides 3170, Bellavista, Callao<br>
+              <strong>Horario:</strong> Lun a Dom · 8:00 a.m. – 10:00 p.m.<br>
+              <strong>Instagram:</strong> @ramoscoffee.pe
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer"><span>Gracias por elegir café de especialidad · Ramos Coffee</span><span class="page-num">05</span></footer>
+    </section>
+
+  </main>
+</body>
+</html>

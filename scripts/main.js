@@ -4,6 +4,7 @@ import { renderAboutView } from './modules/about-view.js';
 import { renderAdminPanel } from './modules/admin-panel.js';
 import { openCartDrawer, renderFloatingCart } from './modules/cart-drawer.js';
 import { renderClubView } from './modules/club-view.js';
+import { initCookieBanner, openClaimsBookModal, openLegalDocModal } from './modules/legal-modals.js';
 import { renderMenuView } from './modules/menu-view.js';
 import { escapeHtml } from './modules/ui-feedback.js';
 
@@ -83,10 +84,26 @@ function renderFooterLinks() {
   if (!root) return;
 
   root.innerHTML = `
-    <a class="btn btn-soft btn-sm" href="${escapeHtml(appConfig.instagramUrl)}" target="_blank" rel="noopener">Instagram</a>
-    <a class="btn btn-soft btn-sm" href="${escapeHtml(appConfig.mapsUrl)}" target="_blank" rel="noopener">Google Maps</a>
-    <a class="btn btn-outline btn-sm" href="${escapeHtml(appConfig.pedidosYaUrl)}" target="_blank" rel="noopener">PedidosYa</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;">
+      <a class="btn btn-soft btn-sm" href="${escapeHtml(appConfig.instagramUrl)}" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn btn-soft btn-sm" href="${escapeHtml(appConfig.mapsUrl)}" target="_blank" rel="noopener">Google Maps</a>
+      <a class="btn btn-outline btn-sm" href="${escapeHtml(appConfig.pedidosYaUrl)}" target="_blank" rel="noopener">PedidosYa</a>
+    </div>
+    <div class="footer-legal-row">
+      <button type="button" class="inline-legal-link" data-footer-legal="terms">Términos y Condiciones</button>
+      <button type="button" class="inline-legal-link" data-footer-legal="privacy">Política de Privacidad</button>
+      <button type="button" class="inline-legal-link" data-footer-legal="cookies">Cookies</button>
+      <button type="button" class="claims-book-btn" id="open-claims-book-btn">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        Libro de Reclamaciones
+      </button>
+    </div>
   `;
+
+  root.querySelectorAll('[data-footer-legal]').forEach((btn) => {
+    btn.addEventListener('click', () => openLegalDocModal(btn.dataset.footerLegal));
+  });
+  root.querySelector('#open-claims-book-btn')?.addEventListener('click', openClaimsBookModal);
 }
 
 function addToCart(entry) {
@@ -173,6 +190,7 @@ function init() {
   updateLiveStatus();
   renderFooterLinks();
   switchView(currentView);
+  initCookieBanner();
 
   document.getElementById('brand-home-btn')?.addEventListener('click', () => switchView('menu'));
   document.getElementById('footer-admin-btn')?.addEventListener('click', () => switchView('admin'));

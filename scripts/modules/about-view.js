@@ -52,8 +52,8 @@ export function renderAboutView(container, { onOpenClub, onOpenMenu }) {
         <div class="card about-pillar">
           <span class="about-pillar-icon">${CATEGORY_ICONS.ofertas}</span>
           <div>
-            <h4 style="color:var(--forest-900);margin-bottom:3px;">Club de Lectura</h4>
-            <p class="muted" style="font-size:0.82rem;">Sesiones cada miércoles por la noche con <strong>25% OFF</strong> para miembros.</p>
+            <h4 style="color:var(--forest-900);margin-bottom:3px;">Club Ramos · 8 Sellos</h4>
+            <p class="muted" style="font-size:0.82rem;">Acumula sellos digitales con tu celular y llévate <strong>1 café de especialidad gratis</strong>.</p>
           </div>
         </div>
       </div>
