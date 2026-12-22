@@ -15,12 +15,32 @@ export const appConfig = {
   // Número oficial de WhatsApp (pruebas en vivo antes de entrega)
   whatsappPhone: '51918760291',
   isWhatsappPlaceholder: false,
-  storeCoords: { lat: -12.0628, lng: -77.1105 },
+  storeCoords: { lat: -12.0568, lng: -77.1072 },
   deliveryZones: [
-    { id: 'zona-1', label: 'Zona 1 · 0 a 2 km (Bellavista cercano)', maxKm: 2, fee: 4 },
-    { id: 'zona-2', label: 'Zona 2 · 2 a 5 km (Callao / La Perla / San Miguel)', maxKm: 5, fee: 9 },
-    { id: 'zona-3', label: 'Zona 3 · 5 a 8 km (Zonas alejadas)', maxKm: 8, fee: 13 },
-    { id: 'zona-custom', label: 'Más de 8 km (Tarifa a confirmar por WSP)', maxKm: 999, fee: 0, confirmOnWa: true }
+    {
+      id: 'zona-1',
+      label: 'Zona 1 · Bellavista cercano (Santa Rosa ↔ Mallplaza · Pérez Salmón ↔ antes de Venezuela)',
+      maxKm: 1.2,
+      fee: 4,
+      polygon: [
+        [-12.0525, -77.1146], // NO: Av. Santa Rosa × Av. Pérez Salmón (Parque Olímpico)
+        [-12.0518, -77.1016], // NE: Av. Pérez Salmón altura Mallplaza / Faucett
+        [-12.0622, -77.1016], // SE: Mallplaza / Faucett antes de cruzar Av. Venezuela
+        [-12.0629, -77.1146]  // SO: Av. Santa Rosa antes de cruzar Av. Venezuela
+      ]
+    },
+    {
+      id: 'zona-2',
+      label: 'Zona 2 · Alcance Motorizado (Villanova · Faucett×Argentina · Precursores×Insurgentes · Óvalo La Perla)',
+      maxKm: 3.0,
+      fee: 6,
+      polygon: [
+        [-12.0498, -77.1165], // NO: Condominios Villanova (Av. Argentina / Santa Rosa cdra. 4)
+        [-12.0478, -77.0990], // NE: Av. Faucett × Av. Argentina
+        [-12.0732, -77.0865], // SE: Av. Precursores × Av. Insurgentes (Maranga / San Miguel)
+        [-12.0678, -77.1168]  // SO: Óvalo de La Perla (Av. La Marina / Santa Rosa)
+      ]
+    }
   ],
   instagramUrl: 'https://www.instagram.com/ramoscoffee.pe/',
   pedidosYaUrl:

@@ -1,5 +1,5 @@
 import { appConfig } from '../config/app-config.js';
-import { calcRoadKm, findZoneByKm, getDeliveryZones } from '../services/delivery-service.js';
+import { calcRoadKm, findZoneByCoords, getDeliveryZones } from '../services/delivery-service.js';
 import { buildOrderMessage, buildWhatsappUrl, formatMoney } from '../services/whatsapp-service.js';
 import { escapeHtml, showConfirmModal, showToast } from './ui-feedback.js';
 
@@ -11,7 +11,8 @@ let checkoutMeta = {
   deliveryKm: null,
   deliveryMapsLink: '',
   locatingGps: false,
-  gpsDenied: false
+  gpsDenied: false,
+  outOfRange: false
 };
 
 const ICON_PIN = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1112 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>`;
@@ -77,22 +78,28 @@ export function openCartDrawer({
     });
     const waUrl = buildWhatsappUrl(message);
 
-    const deliveryZoneCards = zones
-      .map((z) => {
-        const isDetected = Boolean(hasDetectedZone && z.id === selectedZone.id);
+    const deliveryZoneCards = `
+      ${zones.map((z) => {
+        const isDetected = Boolean(hasDetectedZone && !checkoutMeta.outOfRange && z.id === selectedZone.id);
         const { title, detail } = splitZoneLabel(z);
-        const kmTag = z.confirmOnWa ? 'Fuera de radio habitual' : `Hasta ${z.maxKm} km`;
         return `
           <div class="dz-card is-readonly ${isDetected ? 'is-selected' : ''}" aria-label="${escapeHtml(title)}">
             <div class="dz-card-info">
               <strong>${escapeHtml(title)}${isDetected ? ' · Tu zona' : ''}</strong>
-              <span>${escapeHtml(detail ? `${kmTag} · ${detail}` : kmTag)}</span>
+              <span>${escapeHtml(detail || `Hasta ${z.maxKm} km`)}</span>
             </div>
-            <span class="dz-card-price">${z.confirmOnWa ? 'A confirmar' : formatMoney(z.fee)}</span>
+            <span class="dz-card-price">${formatMoney(z.fee)}</span>
           </div>
         `;
-      })
-      .join('');
+      }).join('')}
+      <div class="dz-card is-readonly is-pedidosya ${checkoutMeta.outOfRange ? 'is-selected' : ''}" aria-label="Fuera de cobertura propia">
+        <div class="dz-card-info">
+          <strong>Fuera de este perímetro</strong>
+          <span>Disponible a través de PedidosYa</span>
+        </div>
+        <span class="dz-card-price">PedidosYa</span>
+      </div>
+    `;
 
     const itemsHtml = items
       .map(
@@ -148,13 +155,24 @@ export function openCartDrawer({
                             ${ICON_GPS}
                             <span>${checkoutMeta.locatingGps ? 'Detectando tu ubicación...' : (hasDetectedZone ? 'Volver a detectar GPS' : 'Detectar mi zona con GPS')}</span>
                           </button>
-                          ${hasDetectedZone
-                            ? `<span class="delivery-km-pill">~${checkoutMeta.deliveryKm.toFixed(1)} km · ${selectedZone.confirmOnWa ? 'A confirmar' : formatMoney(deliveryFee)}</span>`
-                            : checkoutMeta.gpsDenied
-                              ? `<span class="dz-gps-warn-pill">GPS no activado · Tarifa a confirmar en WSP</span>`
-                              : ''
+                          ${hasDetectedZone && !checkoutMeta.outOfRange
+                            ? `<span class="delivery-km-pill">~${checkoutMeta.deliveryKm.toFixed(1)} km · ${formatMoney(deliveryFee)}</span>`
+                            : checkoutMeta.outOfRange
+                              ? `<span class="dz-gps-warn-pill">~${checkoutMeta.deliveryKm.toFixed(1)} km · Fuera de reparto propio</span>`
+                              : checkoutMeta.gpsDenied
+                                ? `<span class="dz-gps-warn-pill">GPS no activado · Tarifa a confirmar en WSP</span>`
+                                : ''
                           }
                         </div>
+
+                        ${checkoutMeta.outOfRange
+                          ? `<div class="dz-out-of-range-card">
+                               <strong>¡No te quedes sin tu café!</strong>
+                               <p>Tu ubicación (~${checkoutMeta.deliveryKm.toFixed(1)} km) está fuera del alcance de nuestro motorizado propio. Pídelo al instante por <strong>PedidosYa</strong>.</p>
+                               <a class="btn btn-accent btn-sm btn-block" href="${escapeHtml(appConfig.pedidosYaUrl)}" target="_blank" rel="noopener">Ir a Ramos Coffee en PedidosYa</a>
+                             </div>`
+                          : ''
+                        }
 
                         <div class="dz-tariff-title">Tarifario referencial (se asigna automáticamente por GPS)</div>
                         <div class="delivery-zone-cards">${deliveryZoneCards}</div>
@@ -187,19 +205,23 @@ export function openCartDrawer({
                         <span>${formatMoney(subtotal)}</span>
                       </div>
                       <div class="cart-summary-sub">
-                        <span>Delivery (${hasDetectedZone ? escapeHtml(selectedZone.confirmOnWa ? 'por confirmar' : splitZoneLabel(selectedZone).title) : 'GPS pendiente'})</span>
-                        <span>${hasDetectedZone && !selectedZone.confirmOnWa ? formatMoney(deliveryFee) : 'Por calcular (GPS / WSP)'}</span>
+                        <span>Delivery (${checkoutMeta.outOfRange ? 'fuera de zona' : hasDetectedZone ? escapeHtml(splitZoneLabel(selectedZone).title) : 'GPS pendiente'})</span>
+                        <span>${checkoutMeta.outOfRange ? 'PedidosYa' : hasDetectedZone ? formatMoney(deliveryFee) : 'Por calcular (GPS / WSP)'}</span>
                       </div>`
                    : ''
                  }
                  <div class="cart-summary-row">
                    <span>Total estimado</span>
-                   <span>${formatMoney(grandTotal)}${isDelivery && (!hasDetectedZone || selectedZone.confirmOnWa) ? ' + envío' : ''}</span>
+                   <span>${formatMoney(grandTotal)}${isDelivery && (!hasDetectedZone || checkoutMeta.outOfRange) ? ' + envío' : ''}</span>
                  </div>
-                 ${appConfig.isWhatsappPlaceholder ? `<p class="muted" style="font-size:0.72rem;text-align:center;">Número demo configurado en <code>app-config.js</code> (reemplazar antes de publicar).</p>` : ''}
-                 <a class="btn btn-whatsapp btn-block" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener" id="send-wa-btn">
-                   Enviar pedido por WhatsApp
-                 </a>
+                 ${isDelivery && checkoutMeta.outOfRange
+                   ? `<a class="btn btn-accent btn-block" href="${escapeHtml(appConfig.pedidosYaUrl)}" target="_blank" rel="noopener" id="go-pedidosya-btn">
+                        Pedir por PedidosYa
+                      </a>`
+                   : `<a class="btn btn-whatsapp btn-block" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener" id="send-wa-btn">
+                        Enviar pedido por WhatsApp
+                      </a>`
+                 }
                </div>`
             : ''
           }
@@ -248,19 +270,27 @@ export function openCartDrawer({
         navigator.geolocation.getCurrentPosition(
           (pos) => {
             const { latitude, longitude } = pos.coords;
-            const km = calcRoadKm(latitude, longitude);
-            const match = findZoneByKm(km);
+            const result = findZoneByCoords(latitude, longitude);
             checkoutMeta.locatingGps = false;
             checkoutMeta.gpsDenied = false;
-            checkoutMeta.deliveryKm = km;
-            checkoutMeta.deliveryZoneId = match.id;
-            checkoutMeta.deliveryMapsLink = `https://maps.google.com/?q=${latitude.toFixed(5)},${longitude.toFixed(5)}`;
-            showToast(`Zona detectada: ~${km.toFixed(1)} km (${match.confirmOnWa ? 'tarifa a confirmar' : formatMoney(match.fee)})`, 'success');
+            checkoutMeta.deliveryKm = result.km;
+            if (result.inCoverage && result.zone) {
+              checkoutMeta.outOfRange = false;
+              checkoutMeta.deliveryZoneId = result.zone.id;
+              checkoutMeta.deliveryMapsLink = `https://maps.google.com/?q=${latitude.toFixed(5)},${longitude.toFixed(5)}`;
+              showToast(`Zona detectada: ${splitZoneLabel(result.zone).title} · ${formatMoney(result.zone.fee)}`, 'success');
+            } else {
+              checkoutMeta.outOfRange = true;
+              checkoutMeta.deliveryZoneId = '';
+              checkoutMeta.deliveryMapsLink = '';
+              showToast(`Fuera de cobertura propia (~${result.km.toFixed(1)} km) · Disponible en PedidosYa`, 'danger');
+            }
             renderDrawer();
           },
           () => {
             checkoutMeta.locatingGps = false;
             checkoutMeta.gpsDenied = true;
+            checkoutMeta.outOfRange = false;
             checkoutMeta.deliveryZoneId = '';
             checkoutMeta.deliveryKm = null;
             checkoutMeta.deliveryMapsLink = '';

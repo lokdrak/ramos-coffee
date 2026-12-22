@@ -24,6 +24,11 @@
 .dz-card.is-readonly { cursor: default; }
 .dz-tariff-title { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); }
 .dz-gps-warn-pill { display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 999px; background: #fdf0d8; color: #8c5a18; font-size: 0.72rem; font-weight: 800; }
+.dz-card.is-pedidosya { border-style: dashed; background: #fff9f2; }
+.dz-card.is-pedidosya.is-selected { background: #b43c2c; border-color: #b43c2c; border-style: solid; }
+.dz-card.is-pedidosya.is-selected .dz-card-price { background: #ffffff; color: #b43c2c; }
+.dz-out-of-range-card { background: #fdf6e9; border: 1.5px solid #e0a36f; border-radius: 12px; padding: 11px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 0.76rem; color: var(--forest-900); }
+.dz-out-of-range-card p { margin: 0; color: var(--ink-soft); line-height: 1.38; }
 
 /* Cumplimiento legal (Ley 29733, Cookies e INDECOPI) */
 .legal-check-row { display: flex; align-items: flex-start; gap: 8px; font-size: 0.76rem; line-height: 1.38; color: var(--ink-soft); cursor: pointer; background: var(--cream-50, #fbf8f2); border: 1px solid var(--line); padding: 8px 10px; border-radius: 9px; }

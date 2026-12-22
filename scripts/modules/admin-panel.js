@@ -10,6 +10,7 @@ import {
   addDeliveryZone,
   deleteDeliveryZone,
   getDeliveryZones,
+  resetDeliveryZones,
   updateDeliveryZone
 } from '../services/delivery-service.js';
 import { formatMoney } from '../services/whatsapp-service.js';
@@ -108,8 +109,11 @@ export function renderAdminPanel(container, { onMenuDataChanged }) {
 
     bodyHtml = `
       <div class="card" style="padding:14px;">
-        <h4 style="color:var(--forest-900);margin-bottom:4px;">Zonas y Tarifas de Delivery (km)</h4>
-        <p class="muted" style="font-size:0.76rem;margin-bottom:8px;">Edita, elimina o crea nuevas zonas. Los cambios se reflejan al instante en el carrito.</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+          <h4 style="color:var(--forest-900);margin:0;">Zonas y Tarifas de Delivery (GPS)</h4>
+          <button class="btn btn-outline btn-sm" type="button" id="dz-reset-official">Restaurar oficiales</button>
+        </div>
+        <p class="muted" style="font-size:0.76rem;margin-bottom:8px;">Edita, elimina o crea nuevas zonas. Fuera de cobertura el carrito redirige a PedidosYa.</p>
         ${deliveryRows}
         <form id="admin-add-dz-form" class="dz-admin-add-form">
           <input id="dz-new-label" class="input" type="text" placeholder="Ej. Zona 4 · San Isidro" required />
@@ -233,6 +237,18 @@ export function renderAdminPanel(container, { onMenuDataChanged }) {
       showToast('Zona de delivery eliminada');
       renderAdminPanel(container, { onMenuDataChanged });
     });
+  });
+
+  container.querySelector('#dz-reset-official')?.addEventListener('click', async () => {
+    const ok = await showConfirmModal({
+      title: 'Restaurar zonas oficiales',
+      message: 'Se volverán a cargar Zona 1 (S/ 4.00) y Zona 2 (S/ 6.00) con sus polígonos exactos.',
+      confirmText: 'Sí, restaurar'
+    });
+    if (!ok) return;
+    resetDeliveryZones();
+    showToast('Zonas oficiales restauradas', 'success');
+    renderAdminPanel(container, { onMenuDataChanged });
   });
 
   container.querySelector('#admin-add-dz-form')?.addEventListener('submit', (e) => {
