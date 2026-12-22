@@ -16,9 +16,33 @@ function parseHashView() {
   return 'menu';
 }
 
+const CART_STORAGE_KEY = 'ramos_coffee_cart_v1';
+
+function loadCart() {
+  try {
+    const raw = localStorage.getItem(CART_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (i) => i && i.productId && i.name && Number(i.unitPrice) > 0 && Number(i.qty) > 0
+    );
+  } catch {
+    return [];
+  }
+}
+
+function saveCart() {
+  try {
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
+  } catch {
+    // Fallback silencioso si almacenamiento está restringido
+  }
+}
+
 let currentView = parseHashView();
 let orderMode = 'recojo';
-let cartItems = [];
+let cartItems = loadCart();
 
 const viewMenu = document.getElementById('view-menu');
 const viewClub = document.getElementById('view-club');
@@ -91,6 +115,7 @@ function addToCart(entry) {
   const existing = cartItems.find((i) => i.key === key);
   if (existing) existing.qty += entry.qty;
   else cartItems.push({ ...entry, key });
+  saveCart();
   refreshCartBar();
 }
 
@@ -107,10 +132,12 @@ function refreshCartBar() {
           if (!item) return;
           item.qty += delta;
           if (item.qty <= 0) cartItems.splice(idx, 1);
+          saveCart();
           refreshCartBar();
         },
         onClearCart: () => {
           cartItems = [];
+          saveCart();
           refreshCartBar();
         }
       })
