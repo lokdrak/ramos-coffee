@@ -143,71 +143,6 @@ function bindHeaderToggleAndVisibility() {
   });
 }
 
-function buildMokaSvg() {
-  return `
-    <svg class="moka-svg" viewBox="0 0 120 144" aria-hidden="true">
-      <line class="coffee-stream" x1="97" y1="68" x2="97" y2="140" stroke="#6e3c20" stroke-width="5.2" stroke-linecap="round"/>
-      <line class="coffee-stream" x1="95.8" y1="70" x2="95.8" y2="138" stroke="#c48b47" stroke-width="1.4" stroke-linecap="round" opacity="0.72"/>
-      <g class="moka-pot-group">
-        <!-- Asa oscura -->
-        <path d="M31 40 C13 40, 11 72, 29 74 L33 68 C22 66, 22 48, 33 48 Z" fill="#102321" stroke="#081615" stroke-width="2" stroke-linejoin="round"/>
-        <!-- Cuerpo superior octogonal -->
-        <path d="M34 38 L74 38 L86 35 L78 49 L70 72 L38 72 Z" fill="#efe7d6" stroke="#102321" stroke-width="2.2" stroke-linejoin="round"/>
-        <!-- Brillo y facetado -->
-        <path d="M44 38 L46 72 L58 72 L60 38 Z" fill="#fbf8f2" opacity="0.72"/>
-        <path d="M60 38 L58 72 L70 72 L74 38 Z" fill="#d8ccb4" opacity="0.88"/>
-        <!-- Aro caramelo central -->
-        <rect x="37" y="70" width="34" height="6" rx="2.5" fill="#c48b47" stroke="#102321" stroke-width="2"/>
-        <!-- Base inferior -->
-        <path d="M38 76 L70 76 L75 106 L33 106 Z" fill="#e5dac2" stroke="#102321" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="M54 76 L70 76 L75 106 L54 106 Z" fill="#d0c2a7" opacity="0.86"/>
-        <!-- Válvula lateral -->
-        <circle cx="43" cy="90" r="2.6" fill="#c48b47" stroke="#102321" stroke-width="1.3"/>
-        <!-- Tapa y perilla -->
-        <path d="M32 38 L54 24 L76 38 Z" fill="#dfd3bc" stroke="#102321" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="M50 25 L50 18 C50 15.5, 58 15.5, 58 18 L58 25 Z" fill="#102321" stroke="#081615" stroke-width="1.6"/>
-      </g>
-    </svg>
-  `;
-}
-
-function createSplashMarkup() {
-  return `
-    <div class="splash-overlay" id="splash-overlay" role="dialog" aria-modal="true" aria-label="Cargando Ramos Coffee">
-      <div class="splash-brand">
-        <img src="./assets/icon-ramos.jpeg" alt="Ramos Coffee" class="splash-logo" />
-        <h1 class="splash-title">Ramos Coffee</h1>
-        <p class="splash-subtitle">Café de Especialidad · Bellavista</p>
-      </div>
-
-      <div class="splash-loader-stage">
-        <div class="moka-stage">
-          <div class="moka-mover">${buildMokaSvg()}</div>
-          <div class="coffee-bar-track" aria-hidden="true">
-            <div class="coffee-bar-fill"></div>
-          </div>
-        </div>
-
-        <div class="splash-meta-row">
-          <span class="splash-caption" id="splash-caption">CARGANDO MOTIVACIÓN...</span>
-          <span class="splash-percent" id="splash-percent">0%</span>
-        </div>
-      </div>
-
-      <div class="splash-actions">
-        <button class="splash-enter-btn" id="splash-enter-btn" type="button" disabled>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 18V5l12-2v13"/>
-            <circle cx="6" cy="18" r="3"/>
-            <circle cx="18" cy="16" r="3"/>
-          </svg>
-          <span>Ingresar</span>
-        </button>
-      </div>
-    </div>
-  `;
-}
-
 function trackRealAssets(onProgress) {
   const audio = getAudio();
   const tasks = [
@@ -256,6 +191,7 @@ function closeSplash(overlay, prevOverflow) {
   } catch {
     // Ignorar si sessionStorage no está disponible
   }
+  document.documentElement.classList.remove('has-splash');
   overlay.classList.add('is-leaving');
   document.body.style.overflow = prevOverflow;
   setTimeout(() => {
@@ -272,20 +208,24 @@ export function initSplashAndAudio() {
   } catch {
     seen = false;
   }
-  if (seen) return;
 
-  const root = document.getElementById('splash-root');
-  if (!root) return;
+  const overlay = document.getElementById('splash-overlay');
+  if (seen) {
+    document.documentElement.classList.remove('has-splash');
+    overlay?.remove();
+    return;
+  }
+
+  if (!overlay) return;
+  document.documentElement.classList.add('has-splash');
 
   const prevOverflow = document.body.style.overflow;
   document.body.style.overflow = 'hidden';
-  root.innerHTML = createSplashMarkup();
 
-  const overlay = root.querySelector('#splash-overlay');
-  const caption = root.querySelector('#splash-caption');
-  const percentEl = root.querySelector('#splash-percent');
-  const enterBtn = root.querySelector('#splash-enter-btn');
-  if (!overlay || !caption || !percentEl || !enterBtn) return;
+  const caption = overlay.querySelector('#splash-caption');
+  const percentEl = overlay.querySelector('#splash-percent');
+  const enterBtn = overlay.querySelector('#splash-enter-btn');
+  if (!caption || !percentEl || !enterBtn) return;
 
   let realProgress = 0;
   let displayed = 0;

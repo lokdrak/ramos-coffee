@@ -43,6 +43,7 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 6px;
+  animation: splashFadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .splash-logo {
@@ -81,6 +82,18 @@
   gap: 14px;
   width: 100%;
   max-width: 340px;
+  animation: splashFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+@keyframes splashFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .moka-stage {
@@ -294,6 +307,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .splash-brand,
+  .splash-loader-stage,
   .coffee-stream,
   .eq-bar {
     animation: none;
