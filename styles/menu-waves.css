@@ -1,0 +1,274 @@
+/* Rediseño Visual: Olas y Franjas Alternadas (Salvia + Crema · Tarjetas Crema Cálido) */
+:root {
+  --wave-back-dark: #4e7871;
+  --wave-mid-dark: #a6beb7;
+  --wave-back-light: #cfdcd8;
+  --wave-mid-light: #4e7871;
+}
+
+/* Barra sticky full-bleed sin huecos laterales */
+.menu-controls {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 10px 16px 12px;
+  background: var(--cream-50);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 6px 16px rgba(8, 47, 45, 0.08);
+}
+
+.menu-controls-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+.search-clear-btn[hidden] {
+  display: none !important;
+}
+
+#menu-results-root {
+  min-height: 52vh;
+}
+
+.menu-bands-flow {
+  margin-top: 4px;
+  animation: menuBandFade 160ms ease-out;
+}
+
+@keyframes menuBandFade {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Divisores de ola full-bleed */
+.wave-divider {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  line-height: 0;
+  margin-top: -1px;
+  margin-bottom: -1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wave-divider svg {
+  display: block;
+  width: 100%;
+  height: 52px;
+}
+
+.wave-divider.wave-to-forest {
+  background: var(--cream-50);
+}
+
+.wave-divider.wave-to-cream {
+  background: #082f2d;
+}
+
+/* Franjas alternadas full-bleed */
+.menu-band-wrap {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+.menu-band-forest {
+  background: linear-gradient(180deg, #082f2d 0%, #0d3e3b 50%, #082f2d 100%);
+  color: var(--cream-50);
+}
+
+.menu-band-cream {
+  background: linear-gradient(180deg, #fbf8f2 0%, #f5ebd6 52%, #fbf8f2 100%);
+  color: var(--ink);
+}
+
+.menu-band-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 26px 16px 32px;
+}
+
+.menu-band-inner .menu-section {
+  margin-bottom: 0;
+}
+
+/* Encabezado de sección por franja */
+.menu-band-forest .menu-section-head {
+  border-bottom-color: rgba(234, 217, 183, 0.28);
+}
+
+.menu-band-forest .menu-section-title {
+  color: var(--cream-50);
+}
+
+.menu-band-forest .menu-section-count {
+  color: var(--cream-200);
+}
+
+.menu-band-eyebrow {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.menu-band-forest .menu-band-eyebrow {
+  color: var(--caramel-500);
+}
+
+.menu-band-cream .menu-band-eyebrow {
+  color: var(--caramel-600);
+}
+
+/* Tarjetas Crema Cálido sobre franja Verde Bosque */
+.menu-band-forest .product-card {
+  background: #fdfbf7;
+  border-color: rgba(234, 217, 183, 0.55);
+  box-shadow: 0 8px 20px rgba(4, 22, 20, 0.28);
+}
+
+.menu-band-forest .product-card:hover:not(.is-soldout) {
+  border-color: var(--caramel-500);
+}
+
+.menu-band-forest .product-card.is-soldout {
+  background: #efeae0;
+  opacity: 0.72;
+}
+
+.menu-band-forest .product-name {
+  color: var(--forest-900);
+}
+
+.menu-band-forest .product-price {
+  color: var(--forest-900);
+}
+
+.menu-band-forest .add-btn {
+  background: var(--caramel-500);
+  color: #ffffff;
+}
+
+.menu-band-forest .add-btn:hover:not(:disabled) {
+  background: var(--caramel-600);
+}
+
+/* Indicador de precio dual (Hot / Ice) en Clásicos */
+.product-price-hint {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--cream-100);
+  color: var(--forest-900);
+  border: 1px solid var(--cream-200);
+}
+
+.menu-band-forest .product-price-hint {
+  background: var(--caramel-100);
+  color: #7c4f1a;
+  border-color: #ead4b2;
+}
+
+/* Botones de marca estilizados (IG, TikTok, Maps) y PedidosYa oficial */
+.social-brand-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 6px 13px 6px 7px;
+  border-radius: 999px;
+  background: #fdfbf7;
+  color: var(--forest-900);
+  border: 1.5px solid var(--cream-200);
+  font-weight: 800;
+  font-size: 0.82rem;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.social-brand-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--caramel-500);
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.social-brand-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--forest-900), var(--forest-700));
+  color: var(--cream-100);
+  border: 1px solid rgba(196, 139, 71, 0.45);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.social-brand-btn.is-maps .social-brand-icon {
+  background: linear-gradient(135deg, var(--caramel-600), var(--caramel-500));
+  color: #ffffff;
+  border-color: rgba(165, 110, 45, 0.35);
+}
+
+.btn-pedidosya {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 15px 6px 7px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FA0050 0%, #EA044E 55%, #D10343 100%);
+  color: #ffffff;
+  border: 1.5px solid #c90240;
+  font-weight: 800;
+  font-size: 0.84rem;
+  box-shadow: 0 6px 18px rgba(234, 4, 78, 0.28);
+  transition: transform 0.14s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.btn-pedidosya:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+  box-shadow: 0 10px 22px rgba(234, 4, 78, 0.36);
+}
+
+.pedidosya-logo-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #EA044E;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+.btn-pedidosya.btn-block {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+}
+
+.about-actions-grid .btn-pedidosya {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+  .wave-divider svg {
+    height: 74px;
+  }
+
+  .menu-band-inner {
+    padding: 32px 20px 38px;
+  }
+}

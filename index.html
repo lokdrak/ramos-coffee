@@ -15,11 +15,14 @@
   <link rel="stylesheet" href="./styles/tokens.css" />
   <link rel="stylesheet" href="./styles/layout.css" />
   <link rel="stylesheet" href="./styles/menu.css" />
+  <link rel="stylesheet" href="./styles/menu-waves.css" />
+  <link rel="stylesheet" href="./styles/splash-audio.css" />
   <link rel="stylesheet" href="./styles/club-and-admin.css" />
   <link rel="stylesheet" href="./styles/costing.css" />
   <link rel="stylesheet" href="./styles/modals.css" />
 </head>
 <body>
+  <div id="splash-root"></div>
   <div class="app-shell">
     <!-- Header fijo -->
     <header class="app-header">
@@ -39,6 +42,7 @@
         </nav>
 
         <div class="header-status-wrap">
+          <button class="audio-toggle-btn" id="audio-toggle-btn" type="button" aria-label="Activar o pausar música ambiental" aria-pressed="false" title="Música ambiental"></button>
           <span class="status-pill" id="live-status-pill" title="Horario de atención">
             <span class="status-dot"></span>
             <span id="live-status-text">8am – 10pm</span>

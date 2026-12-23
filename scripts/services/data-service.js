@@ -66,7 +66,7 @@ const DEFAULT_STATE = {
       lastPromoSent: ''
     }
   ],
-  soldOutIds: ['pos-tiramisu'],
+  soldOutIds: [],
   priceOverrides: {},
   activityLog: [
     { id: 'act-1', time: 'Hoy 10:15', text: 'Sello #8 sumado a Diego Mendoza (Premio listo)' }

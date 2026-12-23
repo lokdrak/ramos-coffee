@@ -1,4 +1,5 @@
 import { appConfig } from '../config/app-config.js';
+import { BRAND_ICONS } from '../data/category-icons.js';
 import { calcRoadKm, findZoneByCoords, getDeliveryZones } from '../services/delivery-service.js';
 import { buildOrderMessage, buildWhatsappUrl, formatMoney } from '../services/whatsapp-service.js';
 import { escapeHtml, showConfirmModal, showToast } from './ui-feedback.js';
@@ -58,7 +59,31 @@ export function openCartDrawer({
   const root = document.getElementById('drawer-root');
   if (!root) return;
 
+  const buildCurrentWhatsappUrl = () => {
+    const zones = getDeliveryZones();
+    const isDelivery = orderMode === 'delivery';
+    const selectedZone = checkoutMeta.deliveryZoneId
+      ? zones.find((z) => z.id === checkoutMeta.deliveryZoneId) || null
+      : null;
+    const hasDetectedZone = Boolean(isDelivery && selectedZone && checkoutMeta.deliveryKm !== null);
+    const deliveryFee = hasDetectedZone && !selectedZone.confirmOnWa ? Number(selectedZone.fee || 0) : 0;
+    const message = buildOrderMessage({
+      items,
+      mode: orderMode,
+      ...checkoutMeta,
+      deliveryZone: hasDetectedZone ? selectedZone : null,
+      deliveryFee
+    });
+    return buildWhatsappUrl(message);
+  };
+
+  const refreshWhatsappHref = () => {
+    const waLink = root.querySelector('#send-wa-btn');
+    if (waLink) waLink.setAttribute('href', buildCurrentWhatsappUrl());
+  };
+
   const renderDrawer = () => {
+    const prevScrollTop = root.querySelector('.sheet-body')?.scrollTop || 0;
     const zones = getDeliveryZones();
     const isDelivery = orderMode === 'delivery';
     const selectedZone = checkoutMeta.deliveryZoneId
@@ -68,15 +93,7 @@ export function openCartDrawer({
     const subtotal = items.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
     const deliveryFee = hasDetectedZone && !selectedZone.confirmOnWa ? Number(selectedZone.fee || 0) : 0;
     const grandTotal = subtotal + deliveryFee;
-
-    const message = buildOrderMessage({
-      items,
-      mode: orderMode,
-      ...checkoutMeta,
-      deliveryZone: hasDetectedZone ? selectedZone : null,
-      deliveryFee
-    });
-    const waUrl = buildWhatsappUrl(message);
+    const waUrl = buildCurrentWhatsappUrl();
 
     const deliveryZoneCards = `
       ${zones.map((z) => {
@@ -169,7 +186,10 @@ export function openCartDrawer({
                           ? `<div class="dz-out-of-range-card">
                                <strong>¡No te quedes sin tu café!</strong>
                                <p>Tu ubicación (~${checkoutMeta.deliveryKm.toFixed(1)} km) está fuera del alcance de nuestro motorizado propio. Pídelo al instante por <strong>PedidosYa</strong>.</p>
-                               <a class="btn btn-accent btn-sm btn-block" href="${escapeHtml(appConfig.pedidosYaUrl)}" target="_blank" rel="noopener">Ir a Ramos Coffee en PedidosYa</a>
+                               <a class="btn-pedidosya btn-block" href="${escapeHtml(appConfig.pedidosYaUrl)}" target="_blank" rel="noopener">
+                                 <span class="pedidosya-logo-badge">${BRAND_ICONS.pedidosya}</span>
+                                 <span>Ir a Ramos Coffee en PedidosYa</span>
+                               </a>
                              </div>`
                           : ''
                         }
@@ -220,8 +240,9 @@ export function openCartDrawer({
                    <span>${formatMoney(grandTotal)}${isDelivery && (!hasDetectedZone || checkoutMeta.outOfRange) ? ' + envío' : ''}</span>
                  </div>
                  ${isDelivery && checkoutMeta.outOfRange
-                   ? `<a class="btn btn-accent btn-block" href="${escapeHtml(appConfig.pedidosYaUrl)}" target="_blank" rel="noopener" id="go-pedidosya-btn">
-                        Pedir por PedidosYa
+                   ? `<a class="btn-pedidosya btn-block" href="${escapeHtml(appConfig.pedidosYaUrl)}" target="_blank" rel="noopener" id="go-pedidosya-btn">
+                        <span class="pedidosya-logo-badge">${BRAND_ICONS.pedidosya}</span>
+                        <span>Pedir por PedidosYa</span>
                       </a>`
                    : `<a class="btn btn-whatsapp btn-block" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener" id="send-wa-btn">
                         Enviar pedido por WhatsApp
@@ -249,7 +270,12 @@ export function openCartDrawer({
       const payBtn = e.target.closest('[data-pay-method]');
       if (payBtn) {
         checkoutMeta.paymentMethod = payBtn.dataset.payMethod;
-        renderDrawer();
+        root.querySelectorAll('[data-pay-method]').forEach((btn) => {
+          const selected = btn.dataset.payMethod === checkoutMeta.paymentMethod;
+          btn.classList.toggle('is-selected', selected);
+          btn.setAttribute('aria-checked', String(selected));
+        });
+        refreshWhatsappHref();
         return;
       }
       if (e.target.closest('#clear-cart-btn')) {
@@ -317,8 +343,19 @@ export function openCartDrawer({
       }
     });
 
-    root.querySelector('#co-name')?.addEventListener('input', (e) => { checkoutMeta.customerName = e.target.value; });
-    root.querySelector('#co-notes')?.addEventListener('input', (e) => { checkoutMeta.generalNotes = e.target.value; });
+    root.querySelector('#co-name')?.addEventListener('input', (e) => {
+      checkoutMeta.customerName = e.target.value;
+      refreshWhatsappHref();
+    });
+    root.querySelector('#co-notes')?.addEventListener('input', (e) => {
+      checkoutMeta.generalNotes = e.target.value;
+      refreshWhatsappHref();
+    });
+
+    const nextBody = root.querySelector('.sheet-body');
+    if (nextBody && prevScrollTop > 0) {
+      nextBody.scrollTop = prevScrollTop;
+    }
   };
 
   renderDrawer();

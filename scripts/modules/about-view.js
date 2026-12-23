@@ -1,5 +1,5 @@
 import { appConfig } from '../config/app-config.js';
-import { CATEGORY_ICONS } from '../data/category-icons.js';
+import { BRAND_ICONS, CATEGORY_ICONS } from '../data/category-icons.js';
 import { buildWhatsappUrl } from '../services/whatsapp-service.js';
 import { escapeHtml } from './ui-feedback.js';
 
@@ -34,18 +34,18 @@ export function renderAboutView(container, { onOpenClub, onOpenMenu }) {
 
       <div class="about-pillars">
         <div class="card about-pillar">
-          <span class="about-pillar-icon">${CATEGORY_ICONS.metodos}</span>
+          <span class="about-pillar-icon">${CATEGORY_ICONS.clasicos}</span>
           <div>
-            <h4 style="color:var(--forest-900);margin-bottom:3px;">5 Métodos de Especialidad</h4>
-            <p class="muted" style="font-size:0.82rem;">V60, Chemex, AeroPress, Prensa Francesa y Moka Italiana preparados al instante.</p>
+            <h4 style="color:var(--forest-900);margin-bottom:3px;">Clásicos Hot &amp; Ice</h4>
+            <p class="muted" style="font-size:0.82rem;">Americano, Cappuccino, Latte, Mochaccino y Chocolate preparados al instante.</p>
           </div>
         </div>
 
         <div class="card about-pillar">
-          <span class="about-pillar-icon">${CATEGORY_ICONS['cafe-250g']}</span>
+          <span class="about-pillar-icon">${CATEGORY_ICONS.especiales}</span>
           <div>
-            <h4 style="color:var(--forest-900);margin-bottom:3px;">Café 250g a tu Molienda</h4>
-            <p class="muted" style="font-size:0.82rem;">Lleva grano entero o molido según tu cafetera en casa (S/ 30).</p>
+            <h4 style="color:var(--forest-900);margin-bottom:3px;">Especiales de la Casa</h4>
+            <p class="muted" style="font-size:0.82rem;">The Coffee Ramos, Cold Brew Sunset y Affogato con Brownie.</p>
           </div>
         </div>
 
@@ -67,10 +67,23 @@ export function renderAboutView(container, { onOpenClub, onOpenMenu }) {
           </p>
         </div>
         <div class="about-actions-grid">
-          <a class="btn btn-primary btn-sm" href="${escapeHtml(appConfig.mapsUrl)}" target="_blank" rel="noopener">Abrir Google Maps</a>
-          <a class="btn btn-whatsapp btn-sm" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener">WhatsApp Directo</a>
-          <a class="btn btn-soft btn-sm" href="${escapeHtml(appConfig.instagramUrl)}" target="_blank" rel="noopener">Instagram @ramoscoffee.pe</a>
-          <a class="btn btn-outline btn-sm" href="${escapeHtml(appConfig.pedidosYaUrl)}" target="_blank" rel="noopener">PedidosYa</a>
+          <a class="social-brand-btn is-maps" href="${escapeHtml(appConfig.mapsUrl)}" target="_blank" rel="noopener">
+            <span class="social-brand-icon">${BRAND_ICONS.maps}</span>
+            <span>Google Maps</span>
+          </a>
+          <a class="btn btn-whatsapp btn-sm" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener" style="border-radius:999px;">WhatsApp Directo</a>
+          <a class="social-brand-btn" href="${escapeHtml(appConfig.instagramUrl)}" target="_blank" rel="noopener">
+            <span class="social-brand-icon">${BRAND_ICONS.instagram}</span>
+            <span>Instagram</span>
+          </a>
+          <a class="social-brand-btn" href="${escapeHtml(appConfig.tiktokUrl)}" target="_blank" rel="noopener">
+            <span class="social-brand-icon">${BRAND_ICONS.tiktok}</span>
+            <span>TikTok</span>
+          </a>
+          <a class="btn-pedidosya" href="${escapeHtml(appConfig.pedidosYaUrl)}" target="_blank" rel="noopener">
+            <span class="pedidosya-logo-badge">${BRAND_ICONS.pedidosya}</span>
+            <span>Pedir por PedidosYa</span>
+          </a>
         </div>
       </div>
     </div>

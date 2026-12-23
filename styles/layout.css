@@ -3,6 +3,7 @@
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
   padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 18px);
 }
 

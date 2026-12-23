@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ramos-coffee-v15';
+const CACHE_NAME = 'ramos-coffee-v21';
 const APP_SHELL = [
   './',
   './index.html',
@@ -10,6 +10,8 @@ const APP_SHELL = [
   './styles/tokens.css',
   './styles/layout.css',
   './styles/menu.css',
+  './styles/menu-waves.css',
+  './styles/splash-audio.css',
   './styles/club-and-admin.css',
   './styles/costing.css',
   './styles/modals.css',
@@ -25,6 +27,7 @@ const APP_SHELL = [
   './scripts/services/loyalty-crm-service.js',
   './scripts/modules/ui-feedback.js',
   './scripts/modules/menu-view.js',
+  './scripts/modules/splash-audio.js',
   './scripts/modules/cart-drawer.js',
   './scripts/modules/club-view.js',
   './scripts/modules/legal-modals.js',
@@ -71,7 +74,7 @@ self.addEventListener('fetch', (event) => {
       caches.match(event.request).then((cached) => {
         const networkFetch = fetch(event.request)
           .then((response) => {
-            if (response && response.ok) {
+            if (response && response.status === 200) {
               const clone = response.clone();
               caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
             }

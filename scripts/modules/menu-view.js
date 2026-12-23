@@ -162,6 +162,29 @@ function openProductModal(product, onAddToCart) {
   modalRoot.appendChild(overlay);
 }
 
+function renderWaveDivider(direction) {
+  if (direction === 'to-forest') {
+    return `
+      <div class="wave-divider wave-to-forest" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0,48 C220,108 420,4 690,52 C960,100 1190,18 1440,54 L1440,120 L0,120 Z" style="fill: var(--wave-back-dark);"/>
+          <path d="M0,68 C260,16 500,114 780,66 C1060,18 1260,96 1440,44 L1440,120 L0,120 Z" style="fill: var(--wave-mid-dark); opacity:0.65;"/>
+          <path d="M0,82 C290,116 560,26 850,74 C1120,118 1290,52 1440,70 L1440,120 L0,120 Z" fill="#082f2d"/>
+        </svg>
+      </div>
+    `;
+  }
+  return `
+    <div class="wave-divider wave-to-cream" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,44 C260,96 510,8 790,56 C1060,104 1270,22 1440,60 L1440,120 L0,120 Z" style="fill: var(--wave-back-light);"/>
+        <path d="M0,66 C230,12 490,106 760,64 C1030,22 1250,92 1440,48 L1440,120 L0,120 Z" style="fill: var(--wave-mid-light); opacity:0.42;"/>
+        <path d="M0,78 C310,36 580,116 880,68 C1150,24 1320,86 1440,72 L1440,120 L0,120 Z" fill="#fbf8f2"/>
+      </svg>
+    </div>
+  `;
+}
+
 function renderOffersSection() {
   const offerProducts = FEATURED_OFFER_IDS
     .map((id) => MENU_PRODUCTS.find((p) => p.id === id))
@@ -212,11 +235,110 @@ function renderOffersSection() {
   `;
 }
 
+function buildMenuResultsHtml() {
+  const filtered = getFilteredProducts();
+  const visibleSections = MENU_CATEGORIES.map((cat) => ({
+    cat,
+    items: filtered.filter((p) => p.category === cat.id)
+  })).filter((entry) => entry.items.length > 0);
+
+  if (!visibleSections.length) {
+    return `<div class="card empty-state"><strong>No encontramos productos para "${escapeHtml(searchTerm)}"</strong><p style="margin-top:4px;font-size:0.86rem;">Prueba buscando "americano", "cold brew", "frappe" o "croissant".</p></div>`;
+  }
+
+  const bands = visibleSections
+    .map(({ cat, items }, idx) => {
+      const isForest = idx % 2 === 0;
+      const bandClass = isForest ? 'menu-band-forest' : 'menu-band-cream';
+      const waveHtml = renderWaveDivider(isForest ? 'to-forest' : 'to-cream');
+
+      const cards = items
+        .map((item) => {
+          const soldOut = isProductSoldOut(item.id);
+          const price = getEffectivePrice(item);
+          const tags = (item.tags || []).map(renderBadge).join('');
+          const soldOutBadge = soldOut ? `<span class="badge badge-soldout">Agotado hoy</span>` : '';
+          const hasOptions = Boolean(item.optionGroups && item.optionGroups.length);
+          const hintHtml = item.priceHint ? `<span class="product-price-hint">${escapeHtml(item.priceHint)}</span>` : '';
+
+          return `
+            <article class="product-card ${soldOut ? 'is-soldout' : ''}">
+              <img class="product-thumb" src="${escapeHtml(getProductImage(item))}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_THUMB_SVG}';" />
+              <div class="product-info">
+                <div>
+                  ${(tags || soldOutBadge) ? `<div class="product-badges">${soldOutBadge}${tags}</div>` : ''}
+                  <h4 class="product-name">${escapeHtml(item.name)}</h4>
+                  <p class="product-desc">${escapeHtml(item.desc || '')}${hasOptions ? ' · <em>Personalizable</em>' : ''}</p>
+                  ${hintHtml}
+                </div>
+                <div class="product-bottom-row">
+                  <span class="product-price">${formatMoney(price)}</span>
+                  <button
+                    class="add-btn"
+                    type="button"
+                    data-add-id="${escapeHtml(item.id)}"
+                    ${soldOut ? 'disabled aria-label="Producto agotado"' : `aria-label="Agregar ${escapeHtml(item.name)}"`}
+                  >+</button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      return `
+        ${waveHtml}
+        <div class="menu-band-wrap ${bandClass}">
+          <div class="menu-band-inner">
+            <div class="menu-section">
+              <div class="menu-section-head">
+                <div>
+                  <span class="menu-band-eyebrow">${isForest ? 'Especialidad Ramos' : 'Carta Ramos Coffee'}</span>
+                  <h3 class="menu-section-title">${escapeHtml(cat.name)}</h3>
+                </div>
+                <span class="menu-section-count">${items.length} ${items.length === 1 ? 'opción' : 'opciones'}</span>
+              </div>
+              <div class="products-grid">${cards}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+
+  const lastIsForest = (visibleSections.length - 1) % 2 === 0;
+  const closingWave = lastIsForest ? renderWaveDivider('to-cream') : '';
+  return `<div class="menu-bands-flow">${bands}${closingWave}</div>`;
+}
+
+function updateMenuResults(container, { scrollToControls = false } = {}) {
+  const resultsRoot = container.querySelector('#menu-results-root');
+  if (resultsRoot) {
+    resultsRoot.innerHTML = buildMenuResultsHtml();
+  }
+
+  container.querySelectorAll('[data-cat]').forEach((chip) => {
+    chip.classList.toggle('is-active', chip.dataset.cat === activeCategory);
+  });
+
+  const clearBtn = container.querySelector('#menu-search-clear');
+  if (clearBtn) clearBtn.hidden = !searchTerm.trim();
+
+  if (scrollToControls && resultsRoot) {
+    const headerEl = document.querySelector('.app-header');
+    const controlsEl = container.querySelector('.menu-controls');
+    const headerH = headerEl ? headerEl.getBoundingClientRect().height : 64;
+    const controlsH = controlsEl ? controlsEl.getBoundingClientRect().height : 120;
+    const targetTop = resultsRoot.getBoundingClientRect().top + window.scrollY - headerH - controlsH + 6;
+    if (window.scrollY > targetTop + 8) {
+      window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+    }
+  }
+}
+
 export function renderMenuView(ctx) {
   const { container, orderMode, onOrderModeChange, onAddToCart, onOpenClub } = ctx;
   if (!container) return;
-
-  const filtered = getFilteredProducts();
 
   const buildTile = (id, label, count) => `
     <button class="cat-chip ${activeCategory === id ? 'is-active' : ''}" data-cat="${id}" type="button">
@@ -234,55 +356,6 @@ export function renderMenuView(ctx) {
       return buildTile(cat.id, cat.shortName || cat.name, count);
     })
   ].join('');
-
-  const sectionsHtml = MENU_CATEGORIES.map((cat) => {
-    const items = filtered.filter((p) => p.category === cat.id);
-    if (!items.length) return '';
-
-    const cards = items
-      .map((item) => {
-        const soldOut = isProductSoldOut(item.id);
-        const price = getEffectivePrice(item);
-        const tags = (item.tags || []).map(renderBadge).join('');
-        const soldOutBadge = soldOut ? `<span class="badge badge-soldout">Agotado hoy</span>` : '';
-        const hasOptions = Boolean(item.optionGroups && item.optionGroups.length);
-
-        return `
-          <article class="product-card ${soldOut ? 'is-soldout' : ''}">
-            <img class="product-thumb" src="${escapeHtml(getProductImage(item))}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_THUMB_SVG}';" />
-            <div class="product-info">
-              <div>
-                ${(tags || soldOutBadge) ? `<div class="product-badges">${soldOutBadge}${tags}</div>` : ''}
-                <h4 class="product-name">${escapeHtml(item.name)}</h4>
-                <p class="product-desc">${escapeHtml(item.desc || '')}${hasOptions ? ' · <em>Personalizable</em>' : ''}</p>
-              </div>
-              <div class="product-bottom-row">
-                <span class="product-price">${formatMoney(price)}</span>
-                <button
-                  class="add-btn"
-                  type="button"
-                  data-add-id="${escapeHtml(item.id)}"
-                  ${soldOut ? 'disabled aria-label="Producto agotado"' : `aria-label="Agregar ${escapeHtml(item.name)}"`}
-                >+</button>
-              </div>
-            </div>
-          </article>
-        `;
-      })
-      .join('');
-
-    return `
-      <div class="menu-section">
-        <div class="menu-section-head">
-          <h3 class="menu-section-title">${escapeHtml(cat.name)}</h3>
-          <span class="menu-section-count">${items.length} opciones</span>
-        </div>
-        <div class="products-grid">${cards}</div>
-      </div>
-    `;
-  }).join('');
-
-  const showOffers = !searchTerm.trim() && (activeCategory === 'all' || activeCategory === 'ofertas');
 
   container.innerHTML = `
     <div class="hero-banner">
@@ -311,20 +384,22 @@ export function renderMenuView(ctx) {
       }
     </div>
 
-    ${showOffers ? renderOffersSection() : ''}
+    ${renderOffersSection()}
 
     <div class="menu-controls">
-      <div class="search-wrap">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <input id="menu-search-input" class="input search-input" type="search" placeholder="Buscar café, V60, croissant, triple, combo..." value="${escapeHtml(searchTerm)}" />
-        ${searchTerm ? `<button class="search-clear-btn" type="button" id="menu-search-clear" aria-label="Limpiar búsqueda">&times;</button>` : ''}
+      <div class="menu-controls-inner">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="menu-search-input" class="input search-input" type="search" placeholder="Buscar americano, cold brew, frappe, croissant..." value="${escapeHtml(searchTerm)}" />
+          <button class="search-clear-btn" type="button" id="menu-search-clear" aria-label="Limpiar búsqueda" ${searchTerm.trim() ? '' : 'hidden'}>&times;</button>
+        </div>
+        <div class="category-rail">${categoryTiles}</div>
       </div>
-      <div class="category-rail">${categoryTiles}</div>
     </div>
 
     <p class="ref-photo-note">* Imágenes referenciales mientras renovamos nuestra sesión de fotos propias.</p>
 
-    ${sectionsHtml || `<div class="card empty-state"><strong>No encontramos productos para "${escapeHtml(searchTerm)}"</strong><p style="margin-top:4px;font-size:0.86rem;">Prueba buscando "latte", "v60", "combo" o "croissant".</p></div>`}
+    <div id="menu-results-root">${buildMenuResultsHtml()}</div>
   `;
 
   container.querySelectorAll('[data-go-club]').forEach((b) => b.addEventListener('click', onOpenClub));
@@ -333,43 +408,43 @@ export function renderMenuView(ctx) {
   });
   container.querySelectorAll('[data-cat]').forEach((chip) => {
     chip.addEventListener('click', () => {
+      if (activeCategory === chip.dataset.cat) return;
       activeCategory = chip.dataset.cat;
-      renderMenuView(ctx);
+      updateMenuResults(container, { scrollToControls: true });
     });
   });
 
   const searchInput = container.querySelector('#menu-search-input');
   searchInput?.addEventListener('input', (e) => {
     searchTerm = e.target.value;
-    renderMenuView(ctx);
-    const nextInput = container.querySelector('#menu-search-input');
-    if (nextInput) {
-      nextInput.focus();
-      nextInput.setSelectionRange(searchTerm.length, searchTerm.length);
-    }
+    updateMenuResults(container);
   });
   container.querySelector('#menu-search-clear')?.addEventListener('click', () => {
     searchTerm = '';
-    renderMenuView(ctx);
+    if (searchInput) {
+      searchInput.value = '';
+      searchInput.focus();
+    }
+    updateMenuResults(container);
   });
 
-  container.querySelectorAll('[data-add-id]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const product = MENU_PRODUCTS.find((p) => p.id === btn.dataset.addId);
-      if (!product || isProductSoldOut(product.id)) return;
-      if (product.optionGroups && product.optionGroups.length) {
-        openProductModal(product, onAddToCart);
-      } else {
-        onAddToCart({
-          productId: product.id,
-          name: product.name,
-          unitPrice: getEffectivePrice(product),
-          qty: 1,
-          selectedLabels: [],
-          note: ''
-        });
-        showToast(`${product.name} agregado al pedido`, 'success');
-      }
-    });
-  });
+  container.onclick = (e) => {
+    const btn = e.target.closest('[data-add-id]');
+    if (!btn || !container.contains(btn)) return;
+    const product = MENU_PRODUCTS.find((p) => p.id === btn.dataset.addId);
+    if (!product || isProductSoldOut(product.id)) return;
+    if (product.optionGroups && product.optionGroups.length) {
+      openProductModal(product, onAddToCart);
+    } else {
+      onAddToCart({
+        productId: product.id,
+        name: product.name,
+        unitPrice: getEffectivePrice(product),
+        qty: 1,
+        selectedLabels: [],
+        note: ''
+      });
+      showToast(`${product.name} agregado al pedido`, 'success');
+    }
+  };
 }

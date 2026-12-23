@@ -1,4 +1,5 @@
 import { appConfig } from './config/app-config.js';
+import { BRAND_ICONS } from './data/category-icons.js';
 import { getModeLabel, subscribe } from './services/data-service.js';
 import { renderAboutView } from './modules/about-view.js';
 import { renderAdminPanel } from './modules/admin-panel.js';
@@ -6,6 +7,7 @@ import { openCartDrawer, renderFloatingCart } from './modules/cart-drawer.js';
 import { renderClubView } from './modules/club-view.js';
 import { initCookieBanner, openClaimsBookModal, openLegalDocModal } from './modules/legal-modals.js';
 import { renderMenuView } from './modules/menu-view.js';
+import { initSplashAndAudio } from './modules/splash-audio.js';
 import { escapeHtml } from './modules/ui-feedback.js';
 
 function parseHashView() {
@@ -88,10 +90,23 @@ function renderFooterLinks() {
   if (!root) return;
 
   root.innerHTML = `
-    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;">
-      <a class="btn btn-soft btn-sm" href="${escapeHtml(appConfig.instagramUrl)}" target="_blank" rel="noopener">Instagram</a>
-      <a class="btn btn-soft btn-sm" href="${escapeHtml(appConfig.mapsUrl)}" target="_blank" rel="noopener">Google Maps</a>
-      <a class="btn btn-outline btn-sm" href="${escapeHtml(appConfig.pedidosYaUrl)}" target="_blank" rel="noopener">PedidosYa</a>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;width:100%;">
+      <a class="social-brand-btn" href="${escapeHtml(appConfig.instagramUrl)}" target="_blank" rel="noopener">
+        <span class="social-brand-icon">${BRAND_ICONS.instagram}</span>
+        <span>Instagram</span>
+      </a>
+      <a class="social-brand-btn" href="${escapeHtml(appConfig.tiktokUrl)}" target="_blank" rel="noopener">
+        <span class="social-brand-icon">${BRAND_ICONS.tiktok}</span>
+        <span>TikTok</span>
+      </a>
+      <a class="social-brand-btn is-maps" href="${escapeHtml(appConfig.mapsUrl)}" target="_blank" rel="noopener">
+        <span class="social-brand-icon">${BRAND_ICONS.maps}</span>
+        <span>Google Maps</span>
+      </a>
+      <a class="btn-pedidosya" href="${escapeHtml(appConfig.pedidosYaUrl)}" target="_blank" rel="noopener">
+        <span class="pedidosya-logo-badge">${BRAND_ICONS.pedidosya}</span>
+        <span>PedidosYa</span>
+      </a>
     </div>
     <div class="footer-legal-row">
       <button type="button" class="inline-legal-link" data-footer-legal="terms">Términos y Condiciones</button>
@@ -102,6 +117,7 @@ function renderFooterLinks() {
         Libro de Reclamaciones
       </button>
     </div>
+    <p class="footer-music-credit">♪ Música ambiental: "Matt's Blues" — Kevin MacLeod (incompetech.com · CC BY 4.0)</p>
   `;
 
   root.querySelectorAll('[data-footer-legal]').forEach((btn) => {
@@ -195,6 +211,7 @@ function init() {
   renderFooterLinks();
   switchView(currentView);
   initCookieBanner();
+  initSplashAndAudio();
 
   document.getElementById('brand-home-btn')?.addEventListener('click', () => switchView('menu'));
   document.getElementById('footer-admin-btn')?.addEventListener('click', () => switchView('admin'));

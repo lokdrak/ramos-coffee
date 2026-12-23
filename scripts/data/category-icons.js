@@ -1,5 +1,5 @@
 /**
- * Íconos SVG expresivos para filtros visuales de la carta (estilo intuitivo de 1 mirada).
+ * Íconos SVG expresivos para filtros visuales de la nueva carta de Ramos Coffee.
  * Todos usan `currentColor` para adaptarse automáticamente al estado activo/inactivo.
  */
 export const CATEGORY_ICONS = {
@@ -15,32 +15,37 @@ export const CATEGORY_ICONS = {
     <path d="M10.2 16.5a2 2 0 003.6 0"/>
   </svg>`,
 
-  combos: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M4 11h9v4a4.5 4.5 0 01-9 0v-4z"/>
-    <path d="M13 12h1.6a1.8 1.8 0 010 3.6H13"/>
-    <path d="M6.5 8.5c0-.9.7-1.4.7-2.2M9.8 8.5c0-.9.7-1.4.7-2.2"/>
-    <path d="M15.5 18.5c1.8-2.6 3.5-4.3 4.8-3.5 1.1.7.7 3.2-1.8 4.4"/>
-    <path d="M14.5 19.5h6"/>
-  </svg>`,
-
-  'espresso-bar': `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+  clasicos: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
     <path d="M4.5 9.5h11.5v4.8a5.2 5.2 0 01-10.4 0v-4.8z"/>
     <path d="M16 10.8h1.8a2.2 2.2 0 010 4.4H16"/>
     <path d="M3.5 19.5h14.5"/>
     <path d="M8 6.8c0-1 .8-1.5.8-2.5M12 6.8c0-1 .8-1.5.8-2.5"/>
   </svg>`,
 
-  metodos: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M5.5 6h13l-5 7v2.5h-3V13l-5-7z"/>
-    <path d="M8 15.5h8v2a3 3 0 01-3 3h-2a3 3 0 01-3-3v-2z"/>
-    <path d="M10.5 3.5h3"/>
+  'cold-brew': `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7.5 6.5h9l-1 12.2a1.8 1.8 0 01-1.8 1.6h-3.4a1.8 1.8 0 01-1.8-1.6l-1-12.2z"/>
+    <path d="M6.5 6.5h11"/>
+    <rect x="9.5" y="10" width="3" height="3" rx="0.6" transform="rotate(-12 11 11.5)"/>
+    <rect x="12" y="13.5" width="2.8" height="2.8" rx="0.6" transform="rotate(14 13.4 14.9)"/>
+    <path d="M14.5 6.5l2-3"/>
   </svg>`,
 
-  salados: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M5 12c1.2-3.5 4.2-5.5 7-5.5s5.8 2 7 5.5"/>
-    <path d="M4 12h16v2.2a2.8 2.8 0 01-2.8 2.8H6.8A2.8 2.8 0 014 14.2V12z"/>
-    <path d="M7 14.5h10"/>
-    <path d="M9 10l1 2M15 10l-1 2"/>
+  especiales: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.5l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.8 7.2 18.4l.9-5.4L4.2 9.2l5.4-.8L12 3.5z"/>
+  </svg>`,
+
+  frappes: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7.5 9.5h9l-1 9.5a1.8 1.8 0 01-1.8 1.6h-3.4A1.8 1.8 0 018.5 19l-1-9.5z"/>
+    <path d="M6.5 9.5h11"/>
+    <path d="M8.5 9.5a3.5 3.5 0 017 0"/>
+    <path d="M13.5 5l2-2.2"/>
+  </svg>`,
+
+  extras: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 7h8l-1 12.2a1.8 1.8 0 01-1.8 1.6h-2.4A1.8 1.8 0 019 19.2L8 7z"/>
+    <path d="M9.5 7l-1-3"/>
+    <circle cx="15" cy="6.5" r="2.5"/>
+    <path d="M8.5 12h7"/>
   </svg>`,
 
   postres: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -49,23 +54,37 @@ export const CATEGORY_ICONS = {
     <circle cx="12" cy="5" r="1.6"/>
   </svg>`,
 
-  adicionales: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M7.5 9.5h9l-1 9.5a1.8 1.8 0 01-1.8 1.6H10.3A1.8 1.8 0 018.5 19l-1-9.5z"/>
-    <path d="M6.5 9.5h11"/>
-    <path d="M8.5 9.5a3.5 3.5 0 017 0"/>
-    <path d="M13.5 5l2-2.2"/>
+  salados: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12c1.2-3.5 4.2-5.5 7-5.5s5.8 2 7 5.5"/>
+    <path d="M4 12h16v2.2a2.8 2.8 0 01-2.8 2.8H6.8A2.8 2.8 0 014 14.2V12z"/>
+    <path d="M7 14.5h10"/>
+    <path d="M9 10l1 2M15 10l-1 2"/>
+  </svg>`
+};
+
+export const BRAND_ICONS = {
+  instagram: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="3" y="3" width="18" height="18" rx="5"/>
+    <circle cx="12" cy="12" r="4"/>
+    <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/>
   </svg>`,
 
-  'cafe-250g': `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M6.5 7.5L8 4h8l1.5 3.5V19a1.5 1.5 0 01-1.5 1.5H8A1.5 1.5 0 016.5 19V7.5z"/>
-    <path d="M6.5 7.5h11"/>
-    <ellipse cx="12" cy="14" rx="2.6" ry="3.4" transform="rotate(-18 12 14)"/>
-    <path d="M11.2 11.1c.6 1.5.5 3.2 1.4 5.7"/>
+  tiktok: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+    <path d="M16.6 5.82A4.28 4.28 0 0115.54 3h-3.09v12.4a2.59 2.59 0 01-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 004.3 1.38V7.3s-1.88.09-3.24-1.48z"/>
+  </svg>`,
+
+  maps: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 21.5s-6.5-5.6-6.5-10.7a6.5 6.5 0 1113 0c0 5.1-6.5 10.7-6.5 10.7z"/>
+    <circle cx="12" cy="10.8" r="2.4" fill="currentColor" stroke="none"/>
+  </svg>`,
+
+  pedidosya: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+    <path d="M6.2 4h7.1c3.5 0 5.7 2.1 5.7 5.3 0 3.3-2.3 5.5-5.9 5.5H10l-.8 5.2H5.6L8.2 4H6.2zm4.3 7.6h2.2c1.6 0 2.7-.8 2.7-2.2 0-1.3-.9-2.1-2.4-2.1h-1.8l-.7 4.3z"/>
   </svg>`
 };
 
 /**
- * Respaldo visual instantáneo en formato Data URI si alguna foto referencial externa falla.
+ * Respaldo visual instantáneo en formato Data URI si alguna foto referencial falla.
  */
 export const FALLBACK_THUMB_SVG = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">

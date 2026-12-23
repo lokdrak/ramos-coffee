@@ -43,6 +43,7 @@ export const appConfig = {
     }
   ],
   instagramUrl: 'https://www.instagram.com/ramoscoffee.pe/',
+  tiktokUrl: 'https://www.tiktok.com/@ramoscoffee.pe?_r=1&_t=ZS-9CTUg3k3elU',
   pedidosYaUrl:
     'https://www.pedidosya.com.pe/restaurantes/lima/ramos-coffee-24a74556-a6cc-42ef-9841-14b9da35bab6-menu',
   mapsUrl:
