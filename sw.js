@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ramos-coffee-v25';
+const CACHE_NAME = 'ramos-coffee-v26';
 const APP_SHELL = [
   './',
   './index.html',
@@ -46,7 +46,13 @@ const APP_SHELL = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
+      .then((cache) =>
+        Promise.all(
+          APP_SHELL.map((url) =>
+            cache.add(new Request(url, { cache: 'reload' })).catch(() => null)
+          )
+        )
+      )
       .catch(() => null)
   );
   self.skipWaiting();
@@ -89,9 +95,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // HTML, JS, CSS y JSON: Network-First para ver siempre la última versión al recargar
+  // HTML, JS, CSS y JSON: Network-First revalidando contra servidor para ver siempre la última versión
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-cache' })
       .then((response) => {
         if (response && response.ok) {
           const clone = response.clone();
