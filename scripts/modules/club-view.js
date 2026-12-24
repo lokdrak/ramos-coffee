@@ -131,7 +131,7 @@ export function renderClubView(container) {
         </p>
       </div>
       ${notifStatus === 'granted'
-        ? `<button class="btn btn-soft btn-sm" type="button" id="club-test-notif-btn">Probar aviso</button>`
+        ? `<span class="badge badge-ok">✓ Activas</span>`
         : notifStatus === 'default'
           ? `<button class="btn btn-primary btn-sm" type="button" id="club-enable-notif-btn">Activar alertas</button>`
           : ''
@@ -195,17 +195,6 @@ export function renderClubView(container) {
       showToast(res.error || 'No se activaron las notificaciones', 'danger');
     }
     renderClubView(container);
-  });
-
-  container.querySelector('#club-test-notif-btn')?.addEventListener('click', async () => {
-    const promo = activePromos[0];
-    const sent = await sendPwaNotification({
-      title: promo ? `${promo.title} · Club Ramos` : 'Recordatorio Club Ramos',
-      body: promo ? promo.detail : `Tienes ${customer ? `${customer.stamps}/${target}` : 'tu tarjeta lista'} en Ramos Coffee.`,
-      tag: 'ramos-club-test'
-    });
-    if (sent.ok) showToast('Notificación PWA enviada a tu pantalla', 'success');
-    else showToast(sent.error || 'Activa permisos de notificación', 'danger');
   });
 
   container.querySelectorAll('[data-open-legal]').forEach((btn) => {

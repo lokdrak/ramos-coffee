@@ -95,6 +95,7 @@ let state = loadState();
 let cloudSyncStarted = false;
 let baristaCustomersUnsub = null;
 let baristaActivityUnsub = null;
+let activeCustomerUnsub = null;
 
 function clone(obj) {
   return JSON.parse(JSON.stringify(obj));
@@ -214,6 +215,63 @@ export async function fetchCustomerFromCloud(phone) {
   }
 }
 
+function watchActiveCustomer(phone) {
+  if (activeCustomerUnsub) {
+    activeCustomerUnsub();
+    activeCustomerUnsub = null;
+  }
+  const clean = normalizePhone(phone);
+  if (!isCloudEnabled() || clean.length !== 9) return;
+  const services = getFirebaseServices();
+  if (!services) return;
+
+  activeCustomerUnsub = onSnapshot(
+    doc(services.db, 'customers', clean),
+    (snap) => {
+      if (!snap.exists()) return;
+      const prevExisting = state.customers.find((c) => c.phone === clean);
+      const prev = prevExisting ? clone(prevExisting) : null;
+      const next = upsertLocalCustomer({ ...snap.data(), phone: clean });
+      notifyListeners();
+
+      if (prev && typeof window !== 'undefined') {
+        const stampsUp = Number(next.stamps || 0) > Number(prev.stamps || 0);
+        const rewardsUp = Number(next.rewardsRedeemed || 0) > Number(prev.rewardsRedeemed || 0);
+        if (stampsUp || rewardsUp) {
+          window.dispatchEvent(
+            new CustomEvent('ramos:stamp-updated', {
+              detail: {
+                customer: clone(next),
+                prevStamps: Number(prev.stamps || 0),
+                nextStamps: Number(next.stamps || 0),
+                prevRewards: Number(prev.rewardsRedeemed || 0),
+                nextRewards: Number(next.rewardsRedeemed || 0)
+              }
+            })
+          );
+        }
+
+        const nextPromo = Array.isArray(next.promoHistory) ? next.promoHistory[0] : null;
+        const prevPromo = Array.isArray(prev.promoHistory) ? prev.promoHistory[0] : null;
+        const promoChanged =
+          nextPromo &&
+          (!prevPromo ||
+            nextPromo.promoTitle !== prevPromo.promoTitle ||
+            nextPromo.date !== prevPromo.date ||
+            nextPromo.channel !== prevPromo.channel);
+        if (promoChanged) {
+          window.dispatchEvent(
+            new CustomEvent('ramos:promo-received', {
+              detail: { customer: clone(next), promo: clone(nextPromo) }
+            })
+          );
+        }
+      }
+    },
+    () => null
+  );
+}
+
 export function startCloudSync({ onStoreConfig, onBaristaAuth } = {}) {
   if (!isCloudEnabled() || cloudSyncStarted) return;
   const services = getFirebaseServices();
@@ -237,10 +295,10 @@ export function startCloudSync({ onStoreConfig, onBaristaAuth } = {}) {
     () => null
   );
 
-  // Hidratar tarjeta activa del cliente si ya estaba guardada en el navegador
+  // Escuchar en tiempo real la tarjeta activa del cliente si ya estaba guardada
   const activePhone = getActiveCustomerPhone();
   if (activePhone) {
-    fetchCustomerFromCloud(activePhone);
+    watchActiveCustomer(activePhone);
   }
 
   // Suscripción a sesión de barista (lista completa de clientes y actividad privada)
@@ -319,12 +377,14 @@ export function getActiveCustomerPhone() {
 }
 
 export function setActiveCustomerPhone(phone) {
+  const clean = phone ? normalizePhone(phone) : '';
   try {
-    if (phone) localStorage.setItem(ACTIVE_CUSTOMER_KEY, normalizePhone(phone));
+    if (clean) localStorage.setItem(ACTIVE_CUSTOMER_KEY, clean);
     else localStorage.removeItem(ACTIVE_CUSTOMER_KEY);
   } catch {
     // Sin acción
   }
+  watchActiveCustomer(clean);
 }
 
 export function findCustomerByPhone(phone) {

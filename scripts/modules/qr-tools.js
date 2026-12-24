@@ -110,13 +110,26 @@ export function openQrZoomModal(customer, stampsTarget = 8) {
     if (e.key === 'Escape') close();
   };
 
+  const onStampUpdated = (e) => {
+    if (e.detail?.customer?.phone === customer.phone) {
+      try {
+        navigator.vibrate?.([80, 40, 120]);
+      } catch {
+        // Ignorar si vibración no está disponible
+      }
+      close();
+    }
+  };
+
   const close = () => {
     document.removeEventListener('keydown', onKeyDown);
+    window.removeEventListener('ramos:stamp-updated', onStampUpdated);
     document.body.style.overflow = prevOverflow;
     backdrop.remove();
   };
 
   document.addEventListener('keydown', onKeyDown);
+  window.addEventListener('ramos:stamp-updated', onStampUpdated);
   backdrop.querySelector('#qr-zoom-close-btn')?.addEventListener('click', close);
   backdrop.addEventListener('click', (e) => {
     if (e.target === backdrop) close();

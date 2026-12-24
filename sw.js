@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ramos-coffee-v26';
+const CACHE_NAME = 'ramos-coffee-v27';
 const APP_SHELL = [
   './',
   './index.html',

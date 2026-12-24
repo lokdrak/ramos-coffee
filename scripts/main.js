@@ -2,7 +2,7 @@ import { appConfig } from './config/app-config.js';
 import { BRAND_ICONS } from './data/category-icons.js';
 import { getModeLabel, startCloudSync, subscribe } from './services/data-service.js';
 import { hydrateDeliveryZonesFromCloud } from './services/delivery-service.js';
-import { hydratePromosFromCloud } from './services/loyalty-crm-service.js';
+import { hydratePromosFromCloud, sendPwaNotification } from './services/loyalty-crm-service.js';
 import { clearLocalCostingMemory, loadCostingFromCloud } from './services/costing-service.js';
 import { renderAboutView } from './modules/about-view.js';
 import { renderAdminPanel } from './modules/admin-panel.js';
@@ -11,7 +11,7 @@ import { renderClubView } from './modules/club-view.js';
 import { initCookieBanner, openClaimsBookModal, openLegalDocModal } from './modules/legal-modals.js';
 import { renderMenuView } from './modules/menu-view.js';
 import { initSplashAndAudio } from './modules/splash-audio.js';
-import { escapeHtml } from './modules/ui-feedback.js';
+import { escapeHtml, showToast } from './modules/ui-feedback.js';
 
 function parseHashView() {
   const hash = window.location.hash.replace('#', '');
@@ -230,6 +230,32 @@ function init() {
         onMenuDataChanged: () => renderMenuView(buildMenuContext())
       });
     }
+  });
+
+  window.addEventListener('ramos:stamp-updated', (e) => {
+    if (currentView === 'admin') return;
+    const { customer, nextStamps, prevRewards, nextRewards } = e.detail || {};
+    if (!customer) return;
+    const target = appConfig.loyalty.stampsTarget;
+    if (nextRewards > prevRewards) {
+      showToast('🎁 ¡Premio canjeado! Disfruta tu café gratis.', 'success');
+    } else if (nextStamps >= target) {
+      showToast(`🎉 ¡Felicidades! Completaste ${nextStamps}/${target} sellos y ganaste tu café gratis.`, 'success');
+    } else {
+      showToast(`🎉 ¡Sumaste un nuevo sello! Ahora tienes ${nextStamps}/${target}.`, 'success');
+    }
+  });
+
+  window.addEventListener('ramos:promo-received', (e) => {
+    if (currentView === 'admin') return;
+    const promo = e.detail?.promo;
+    if (!promo) return;
+    showToast(`🔔 Club Ramos: ${promo.promoTitle}`, 'success');
+    sendPwaNotification({
+      title: `Club Ramos · ${promo.promoTitle}`,
+      body: 'Tienes un nuevo beneficio o recordatorio en tu tarjeta digital.',
+      tag: 'ramos-promo-live'
+    }).catch(() => null);
   });
 
   startCloudSync({
