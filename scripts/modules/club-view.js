@@ -15,26 +15,8 @@ import {
   sendPwaNotification
 } from '../services/loyalty-crm-service.js';
 import { openLegalDocModal } from './legal-modals.js';
+import { buildCustomerQrPayload, mountQrCode, openQrZoomModal } from './qr-tools.js';
 import { escapeHtml, showToast } from './ui-feedback.js';
-
-function buildMiniQrSvg(seedText) {
-  let hash = 0;
-  for (let i = 0; i < seedText.length; i++) {
-    hash = (hash * 31 + seedText.charCodeAt(i)) >>> 0;
-  }
-  const size = 7;
-  const cells = [];
-  for (let r = 0; r < size; r++) {
-    for (let c = 0; c < size; c++) {
-      const isCorner = (r < 2 && c < 2) || (r < 2 && c >= size - 2) || (r >= size - 2 && c < 2);
-      const bit = ((hash >> ((r * size + c) % 30)) & 1) === 1;
-      if (isCorner || bit) {
-        cells.push(`<rect x="${c * 10 + 4}" y="${r * 10 + 4}" width="8" height="8" rx="1.6" fill="#082f2d" />`);
-      }
-    }
-  }
-  return `<svg viewBox="0 0 78 78" aria-label="Código visual ${escapeHtml(seedText)}">${cells.join('')}</svg>`;
-}
 
 export function renderClubView(container) {
   if (!container) return;
@@ -89,9 +71,12 @@ export function renderClubView(container) {
             }
 
             <div class="loyalty-footer">
-              <div class="qr-badge-box">${buildMiniQrSvg(customer.code)}</div>
+              <button type="button" class="qr-badge-box qr-expand-trigger" id="club-qr-expand-btn" aria-label="Ampliar código QR">
+                <div class="qr-svg-host" id="club-qr-host"></div>
+                <span class="qr-tap-hint">Ampliar</span>
+              </button>
               <div style="flex:1;min-width:140px;">
-                <p style="font-size:0.78rem;color:var(--cream-200);margin-bottom:8px;">Muestra tu código <strong>${escapeHtml(customer.code)}</strong> al barista para sumar tu sello.</p>
+                <p style="font-size:0.78rem;color:var(--cream-200);margin-bottom:8px;">Toca tu QR para agrandarlo y muéstralo al barista (código <strong>${escapeHtml(customer.code)}</strong>).</p>
                 <button class="btn btn-soft btn-sm" type="button" id="club-logout-btn">Cambiar de cuenta</button>
               </div>
             </div>
@@ -189,6 +174,13 @@ export function renderClubView(container) {
       </div>
     </div>
   `;
+
+  if (customer) {
+    mountQrCode(container.querySelector('#club-qr-host'), buildCustomerQrPayload(customer.phone), 112);
+    container.querySelector('#club-qr-expand-btn')?.addEventListener('click', () => {
+      openQrZoomModal(customer, target);
+    });
+  }
 
   container.querySelector('#club-enable-notif-btn')?.addEventListener('click', async () => {
     const res = await requestPwaNotificationPermission();

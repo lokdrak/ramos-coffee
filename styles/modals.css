@@ -299,6 +299,188 @@
   to { opacity: 1; }
 }
 
+/* QR real ampliable + Escáner Barista */
+.qr-expand-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  border: 2px solid rgba(196, 139, 71, 0.25);
+  transition: transform 0.14s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.qr-expand-trigger:hover {
+  transform: scale(1.04);
+  border-color: var(--caramel-500);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.qr-expand-trigger:active {
+  transform: scale(0.96);
+}
+
+.qr-svg-host {
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-svg-host svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.qr-tap-hint {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--forest-800);
+  line-height: 1;
+}
+
+.qr-loading-label,
+.qr-fallback-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--forest-900);
+  word-break: break-all;
+  text-align: center;
+}
+
+.qr-zoom-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(5, 34, 32, 0.78);
+  backdrop-filter: blur(6px);
+  animation: fadeIn 0.2s ease both;
+}
+
+.qr-zoom-card,
+.qr-scan-card {
+  width: 100%;
+  max-width: 340px;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius-lg);
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  animation: qrCardPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes qrCardPop {
+  from { opacity: 0; transform: scale(0.92) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.qr-zoom-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.qr-zoom-header h3 {
+  font-family: var(--font-serif);
+  color: var(--forest-900);
+  font-size: 1.32rem;
+}
+
+.qr-zoom-box {
+  width: 232px;
+  height: 232px;
+  padding: 10px;
+  background: #ffffff;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-xs);
+}
+
+.qr-zoom-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.qr-zoom-code {
+  font-size: 1.38rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--forest-900);
+  background: var(--cream-100);
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+}
+
+.qr-zoom-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+.qr-scan-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #081615;
+}
+
+.qr-scan-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.qr-scan-guide {
+  position: absolute;
+  inset: 16%;
+  border: 3px solid var(--caramel-500);
+  border-radius: 14px;
+  box-shadow: 0 0 0 999px rgba(5, 34, 32, 0.36);
+  pointer-events: none;
+}
+
+.qr-scan-status {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.crm-scan-banner {
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border: 1.5px solid rgba(196, 139, 71, 0.38);
+  background: linear-gradient(135deg, #fbf8f2 0%, #f5ebd6 100%);
+}
+
 @keyframes slideUp {
   from { transform: translateY(24px); opacity: 0.6; }
   to { transform: translateY(0); opacity: 1; }

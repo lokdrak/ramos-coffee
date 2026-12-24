@@ -1,6 +1,7 @@
 import { appConfig } from '../config/app-config.js';
 import {
   addStamp,
+  fetchCustomerFromCloud,
   getState,
   redeemReward,
   registerOrLoginCustomer
@@ -17,6 +18,7 @@ import {
   toggleClubPromo
 } from '../services/loyalty-crm-service.js';
 import { openBroadcastPromoModal, openSingleCustomerPromoModal } from './promo-send-modal.js';
+import { openQrScannerModal, parseQrCustomerToken } from './qr-tools.js';
 import { escapeHtml, showConfirmModal, showToast } from './ui-feedback.js';
 
 let crmFilter = 'all';
@@ -136,6 +138,14 @@ export function renderLoyaltyCrmView(container, { onStateChanged } = {}) {
         <div class="card cost-kpi"><strong>${activePromos.length}</strong><span>Promos activas</span></div>
       </div>
 
+      <div class="card crm-scan-banner">
+        <div style="flex:1;min-width:160px;">
+          <strong style="font-size:0.88rem;color:var(--forest-900);">Escáner rápido en barra</strong>
+          <p class="muted" style="font-size:0.74rem;margin:2px 0 0;">Escanea el QR de Club Ramos del cliente para sumar +1 sello al instante en Firebase.</p>
+        </div>
+        <button class="btn btn-primary" type="button" id="crm-scan-qr-btn">📷 Escanear QR (+1 sello)</button>
+      </div>
+
       <div class="card crm-notif-bar">
         <div>
           <strong style="font-size:0.84rem;color:var(--forest-900);">Notificaciones PWA: ${notifStatus === 'granted' ? 'Activas' : notifStatus === 'denied' ? 'Bloqueadas' : notifStatus === 'unsupported' ? 'No soportado' : 'Pendiente permiso'}</strong>
@@ -193,6 +203,42 @@ export function renderLoyaltyCrmView(container, { onStateChanged } = {}) {
     renderLoyaltyCrmView(container, { onStateChanged });
     if (onStateChanged) onStateChanged();
   };
+
+  container.querySelector('#crm-scan-qr-btn')?.addEventListener('click', () => {
+    openQrScannerModal({
+      onScanned: async (raw) => {
+        const parsed = parseQrCustomerToken(raw);
+        if (!parsed) {
+          showToast('QR no reconocido para Club Ramos', 'danger');
+          return;
+        }
+        let targetPhone = parsed.phone || '';
+        if (!targetPhone && parsed.code) {
+          const hit = getState().customers.find((x) => x.code.toUpperCase() === parsed.code);
+          targetPhone = hit ? hit.phone : '';
+        }
+        if (!targetPhone) {
+          showToast(`Código ${parsed.code || ''} no encontrado`, 'danger');
+          return;
+        }
+        if (!getState().customers.some((x) => x.phone === targetPhone)) {
+          await fetchCustomerFromCloud(targetPhone);
+        }
+        const res = addStamp(targetPhone);
+        if (!res.ok) {
+          showToast('Cliente no registrado en Club Ramos', 'danger');
+          return;
+        }
+        showToast(
+          res.rewardReady
+            ? `🎉 ¡Premio listo para ${res.customer.name}! (${res.customer.stamps}/${target})`
+            : `+1 sello sumado a ${res.customer.name} (${res.customer.stamps}/${target})`,
+          'success'
+        );
+        rerender();
+      }
+    });
+  });
 
   container.querySelector('#crm-enable-notif')?.addEventListener('click', async () => {
     const res = await requestPwaNotificationPermission();
