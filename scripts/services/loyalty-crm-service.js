@@ -1,4 +1,11 @@
 import { appConfig } from '../config/app-config.js';
+import {
+  doc,
+  getCurrentBarista,
+  getFirebaseServices,
+  isFirebaseConfigured,
+  setDoc
+} from './firebase-client.js';
 
 const PROMOS_STORAGE_KEY = 'ramos_coffee_promos_v1';
 
@@ -41,12 +48,24 @@ function loadPromoState() {
 
 let promoState = loadPromoState();
 
-function persist() {
+function persist(syncCloud = true) {
   try {
     localStorage.setItem(PROMOS_STORAGE_KEY, JSON.stringify(promoState));
   } catch {
     // Fallback silencioso
   }
+  if (syncCloud && isFirebaseConfigured() && getCurrentBarista()) {
+    const services = getFirebaseServices();
+    if (services) {
+      setDoc(doc(services.db, 'store', 'config'), { promos: promoState.promos }, { merge: true }).catch(() => null);
+    }
+  }
+}
+
+export function hydratePromosFromCloud(promos) {
+  if (!Array.isArray(promos)) return;
+  promoState.promos = clone(promos);
+  persist(false);
 }
 
 export function getDaysSinceVisit(isoDate) {
@@ -241,7 +260,7 @@ export async function requestPwaNotificationPermission() {
   try {
     const permission = await Notification.requestPermission();
     promoState.notifOptIn = permission === 'granted';
-    persist();
+    persist(false);
     return { ok: permission === 'granted', status: permission };
   } catch {
     return { ok: false, status: Notification.permission, error: 'No se pudo solicitar permiso.' };

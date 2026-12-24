@@ -58,8 +58,16 @@ export const appConfig = {
     emailContacto: 'contacto@ramoscoffee.pe',
     direccionFiscal: 'Av. Óscar R. Benavides 3170, Bellavista, Callao, Perú'
   },
-  // PIN demo para probar el Panel Barista
-  adminPin: '2026',
-  // Cuando se complete con credenciales de Firebase, la app cambia de Modo Demo a Firestore
-  firebaseConfig: null
+  // Fallback solo si firebaseConfig es null
+  adminPin: null,
+  // Credenciales reales de Firebase (Firestore + Auth)
+  firebaseConfig: {
+    projectId: 'ramos-coffee-pe-2026',
+    appId: '1:513877019654:web:c7a3879e280e7982fb8787',
+    storageBucket: 'ramos-coffee-pe-2026.firebasestorage.app',
+    apiKey: 'AIzaSyC3IOF_TmFxmKeJ0r3q3IP0Oj8QUv99cII',
+    authDomain: 'ramos-coffee-pe-2026.firebaseapp.com',
+    messagingSenderId: '513877019654',
+    projectNumber: '513877019654'
+  }
 };

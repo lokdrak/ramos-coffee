@@ -1,0 +1,217 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — Ramos Coffee (ramos-coffee-pe-2026)
+// ===============================================================
+//
+// Collection: store
+// Document ID: config (singleton public catalog/configuration document)
+// Fields (all optional on write to support setDoc(..., { merge: true })):
+//   - soldOutIds: list (optional, max 200 items) - IDs of sold-out products
+//   - priceOverrides: map (optional, max 200 entries) - productId -> override price
+//   - deliveryZones: list (optional, max 30 items) - delivery zone configs
+//   - promos: list (optional, max 50 items) - Club Ramos active/archived promos
+//
+// Collection: customers
+// Document ID: {phone} (9-digit Peruvian mobile number matching ^[0-9]{9}$)
+// Fields:
+//   - phone: string (required, immutable, must equal document ID {phone})
+//   - name: string (required, 2..80 chars) - customer display name
+//   - code: string (optional, 1..20 chars) - loyalty card code (e.g. RC-4321)
+//   - stamps: int (required, unauth create == 1; auth 0..20) - current stamps
+//   - rewardsRedeemed: int (required, unauth create == 0; auth 0..1000)
+//   - totalVisits: int (required, unauth create == 1; auth 0..10000)
+//   - joinedAt: string (optional, <= 32 chars) - ISO date string
+//   - lastVisit: string (optional, <= 32 chars) - ISO date string
+//   - visitDates: list (optional, max 500 items) - history of visit date strings
+//   - lastPromoSent: string (optional, <= 32 chars) - ISO date string
+//   - promoHistory: list (optional, max 200 items) - promo send log entries
+//   - privacyAccepted: bool (optional) - privacy policy consent flag
+//   - marketingConsent: bool (optional) - promotional communications consent flag
+//   - consentAt: string (<= 40 chars) or timestamp (optional) - consent timestamp
+//
+// Collection: admin
+// Document ID: {docId} (e.g. costing, activity)
+// Access: private authenticated barista/admin only
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isValidPhone(phone) {
+      return phone is string && phone.matches('^[0-9]{9}$');
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function isValidList(val, maxSize) {
+      return val is list && val.size() <= maxSize;
+    }
+
+    function isValidMapSize(val, maxSize) {
+      return val is map && val.size() <= maxSize;
+    }
+
+    function isValidOptionalString(data, field, minLen, maxLen) {
+      return !(field in data) ||
+        (data[field] is string &&
+          data[field].size() >= minLen &&
+          data[field].size() <= maxLen);
+    }
+
+    function isValidOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    function isValidOptionalList(data, field, maxSize) {
+      return !(field in data) || isValidList(data[field], maxSize);
+    }
+
+    function isValidOptionalConsentAt(data) {
+      return !('consentAt' in data) ||
+        (data.consentAt is string && data.consentAt.size() <= 40) ||
+        data.consentAt is timestamp;
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidStoreConfig(data) {
+      return hasOnlyAllowedFields([
+          'soldOutIds',
+          'priceOverrides',
+          'deliveryZones',
+          'promos'
+        ]) &&
+        (!('soldOutIds' in data) || isValidList(data.soldOutIds, 200)) &&
+        (!('priceOverrides' in data) || isValidMapSize(data.priceOverrides, 200)) &&
+        (!('deliveryZones' in data) || isValidList(data.deliveryZones, 30)) &&
+        (!('promos' in data) || isValidList(data.promos, 50));
+    }
+
+    function isValidCustomerFields(phone, data) {
+      return hasOnlyAllowedFields([
+          'phone',
+          'name',
+          'code',
+          'stamps',
+          'rewardsRedeemed',
+          'totalVisits',
+          'joinedAt',
+          'lastVisit',
+          'visitDates',
+          'lastPromoSent',
+          'promoHistory',
+          'privacyAccepted',
+          'marketingConsent',
+          'consentAt'
+        ]) &&
+        hasRequiredFields([
+          'phone',
+          'name',
+          'stamps',
+          'rewardsRedeemed',
+          'totalVisits'
+        ]) &&
+        data.phone is string &&
+        data.phone == phone &&
+        data.name is string &&
+        data.name.size() >= 2 &&
+        data.name.size() <= 80 &&
+        data.stamps is int &&
+        data.rewardsRedeemed is int &&
+        data.totalVisits is int &&
+        isValidOptionalString(data, 'code', 1, 20) &&
+        isValidOptionalString(data, 'joinedAt', 0, 32) &&
+        isValidOptionalString(data, 'lastVisit', 0, 32) &&
+        isValidOptionalString(data, 'lastPromoSent', 0, 32) &&
+        isValidOptionalList(data, 'visitDates', 500) &&
+        isValidOptionalList(data, 'promoHistory', 200) &&
+        isValidOptionalBool(data, 'privacyAccepted') &&
+        isValidOptionalBool(data, 'marketingConsent') &&
+        isValidOptionalConsentAt(data);
+    }
+
+    function isValidCustomerCreate(phone, data) {
+      return isValidCustomerFields(phone, data) &&
+        (
+          (isAuthenticated() &&
+            data.stamps >= 0 && data.stamps <= 20 &&
+            data.rewardsRedeemed >= 0 && data.rewardsRedeemed <= 1000 &&
+            data.totalVisits >= 0 && data.totalVisits <= 10000) ||
+          (!isAuthenticated() &&
+            data.stamps == 1 &&
+            data.rewardsRedeemed == 0 &&
+            data.totalVisits == 1)
+        );
+    }
+
+    function isValidCustomerUpdate(phone, data) {
+      return isValidCustomerFields(phone, data) &&
+        areImmutableFieldsUnchanged(['phone']) &&
+        data.stamps >= 0 && data.stamps <= 20 &&
+        data.rewardsRedeemed >= 0 && data.rewardsRedeemed <= 1000 &&
+        data.totalVisits >= 0 && data.totalVisits <= 10000;
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    // Public catalog availability, price overrides, delivery zones, and club promos
+    match /store/config {
+      allow read: if true;
+      allow create, update: if isAuthenticated() && isValidStoreConfig(request.resource.data);
+      allow delete: if isAuthenticated();
+    }
+
+    // Club Ramos loyalty cards indexed by 9-digit Peruvian mobile number
+    match /customers/{phone} {
+      // A customer can fetch their own loyalty card by knowing their 9-digit phone
+      allow get: if isValidPhone(phone);
+
+      // Only authenticated baristas/admin can list all customers
+      allow list: if isAuthenticated();
+
+      // Self-registration starts strictly at 1 stamp, 0 redeemed, 1 visit
+      // Authenticated baristas may create records with valid ranges (0..20 stamps)
+      allow create: if isValidPhone(phone) && isValidCustomerCreate(phone, request.resource.data);
+
+      // Only authenticated baristas/admin can update stamps, redeem rewards, or log promos
+      allow update: if isAuthenticated() && isValidPhone(phone) && isValidCustomerUpdate(phone, request.resource.data);
+
+      // Only authenticated baristas/admin can delete customer records
+      allow delete: if isAuthenticated();
+    }
+
+    // Private business costing, ingredients, recipes, purchases, and barista activity log
+    match /admin/{docId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // Default deny-all for all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,6 +1,9 @@
 import { appConfig } from './config/app-config.js';
 import { BRAND_ICONS } from './data/category-icons.js';
-import { getModeLabel, subscribe } from './services/data-service.js';
+import { getModeLabel, startCloudSync, subscribe } from './services/data-service.js';
+import { hydrateDeliveryZonesFromCloud } from './services/delivery-service.js';
+import { hydratePromosFromCloud } from './services/loyalty-crm-service.js';
+import { clearLocalCostingMemory, loadCostingFromCloud } from './services/costing-service.js';
 import { renderAboutView } from './modules/about-view.js';
 import { renderAdminPanel } from './modules/admin-panel.js';
 import { openCartDrawer, renderFloatingCart } from './modules/cart-drawer.js';
@@ -220,7 +223,32 @@ function init() {
   });
 
   subscribe(() => {
+    if (currentView === 'menu') renderMenuView(buildMenuContext());
     if (currentView === 'club') renderClubView(viewClub);
+    if (currentView === 'admin') {
+      renderAdminPanel(viewAdmin, {
+        onMenuDataChanged: () => renderMenuView(buildMenuContext())
+      });
+    }
+  });
+
+  startCloudSync({
+    onStoreConfig: (cfg) => {
+      if (Array.isArray(cfg.promos)) hydratePromosFromCloud(cfg.promos);
+      if (Array.isArray(cfg.deliveryZones)) hydrateDeliveryZonesFromCloud(cfg.deliveryZones);
+    },
+    onBaristaAuth: async (user) => {
+      if (user) {
+        await loadCostingFromCloud();
+      } else {
+        clearLocalCostingMemory();
+      }
+      if (currentView === 'admin') {
+        renderAdminPanel(viewAdmin, {
+          onMenuDataChanged: () => renderMenuView(buildMenuContext())
+        });
+      }
+    }
   });
 
   if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {

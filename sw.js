@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ramos-coffee-v23';
+const CACHE_NAME = 'ramos-coffee-v24';
 const APP_SHELL = [
   './',
   './index.html',
@@ -21,6 +21,7 @@ const APP_SHELL = [
   './scripts/data/menu-catalog.js',
   './scripts/data/costing-defaults.js',
   './scripts/services/data-service.js',
+  './scripts/services/firebase-client.js',
   './scripts/services/whatsapp-service.js',
   './scripts/services/delivery-service.js',
   './scripts/services/costing-service.js',

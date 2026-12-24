@@ -5,6 +5,14 @@ import {
   INGREDIENT_CATEGORIES,
   PACK_UNIT_OPTIONS
 } from '../data/costing-defaults.js';
+import {
+  doc,
+  getCurrentBarista,
+  getDoc,
+  getFirebaseServices,
+  isFirebaseConfigured,
+  setDoc
+} from './firebase-client.js';
 
 const COSTING_STORAGE_KEY = 'ramos_coffee_costing_v1';
 const PEDIDOS_YA_COMMISSION = 0.28;
@@ -54,7 +62,18 @@ function defaultState() {
   };
 }
 
+function emptyState() {
+  return {
+    initialized: true,
+    ingredients: [],
+    recipes: {},
+    purchases: [],
+    targetMarginPct: 65
+  };
+}
+
 function loadState() {
+  if (isFirebaseConfigured()) return emptyState();
   try {
     const raw = localStorage.getItem(COSTING_STORAGE_KEY);
     if (!raw) return defaultState();
@@ -79,12 +98,49 @@ function loadState() {
 
 let state = loadState();
 
-function persist() {
-  try {
-    localStorage.setItem(COSTING_STORAGE_KEY, JSON.stringify(state));
-  } catch {
-    // Fallback silencioso si el almacenamiento está restringido
+function persist(syncCloud = true) {
+  if (!isFirebaseConfigured()) {
+    try {
+      localStorage.setItem(COSTING_STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // Fallback silencioso si el almacenamiento está restringido
+    }
+    return;
   }
+  if (syncCloud && getCurrentBarista()) {
+    const services = getFirebaseServices();
+    if (services) {
+      setDoc(doc(services.db, 'admin', 'costing'), state, { merge: true }).catch(() => null);
+    }
+  }
+}
+
+export async function loadCostingFromCloud() {
+  if (!isFirebaseConfigured() || !getCurrentBarista()) return getCostingState();
+  const services = getFirebaseServices();
+  if (!services) return getCostingState();
+  try {
+    const snap = await getDoc(doc(services.db, 'admin', 'costing'));
+    if (snap.exists()) {
+      const data = snap.data() || {};
+      state = {
+        initialized: true,
+        ingredients: Array.isArray(data.ingredients) ? data.ingredients.map(normalizeIngredient).filter(Boolean) : [],
+        recipes: data.recipes && typeof data.recipes === 'object' ? data.recipes : {},
+        purchases: Array.isArray(data.purchases) ? data.purchases : [],
+        targetMarginPct: Number.isFinite(Number(data.targetMarginPct)) ? Number(data.targetMarginPct) : 65
+      };
+    } else {
+      state = emptyState();
+    }
+  } catch {
+    state = emptyState();
+  }
+  return getCostingState();
+}
+
+export function clearLocalCostingMemory() {
+  if (isFirebaseConfigured()) state = emptyState();
 }
 
 export function getCostingState() {

@@ -1,7 +1,9 @@
 import { appConfig } from '../config/app-config.js';
 import {
+  fetchCustomerFromCloud,
   findCustomerByPhone,
   getActiveCustomerPhone,
+  isCloudEnabled,
   registerOrLoginCustomer,
   setActiveCustomerPhone
 } from '../services/data-service.js';
@@ -121,7 +123,7 @@ export function renderClubView(container) {
           </label>
           <button class="btn btn-primary btn-block" type="submit">Ver / Crear mi tarjeta digital</button>
         </form>
-        <p class="muted" style="font-size:0.74rem;">Demo rápido: prueba con <strong>987654321</strong> (Camila, 5 sellos) o <strong>955112233</strong> (Diego, premio listo).</p>
+        ${isCloudEnabled() ? '' : `<p class="muted" style="font-size:0.74rem;">Demo rápido: prueba con <strong>987654321</strong> (Camila, 5 sellos) o <strong>955112233</strong> (Diego, premio listo).</p>`}
       </div>
     `;
 
@@ -221,7 +223,7 @@ export function renderClubView(container) {
     });
   });
 
-  container.querySelector('#club-auth-form')?.addEventListener('submit', (e) => {
+  container.querySelector('#club-auth-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const acceptPrivacy = container.querySelector('#club-accept-privacy')?.checked;
     if (!acceptPrivacy) {
@@ -231,6 +233,12 @@ export function renderClubView(container) {
     const marketingConsent = Boolean(container.querySelector('#club-accept-marketing')?.checked);
     const name = container.querySelector('#club-name').value;
     const phone = container.querySelector('#club-phone').value;
+    const submitBtn = e.currentTarget.querySelector('button[type="submit"]');
+    if (isCloudEnabled() && !findCustomerByPhone(phone)) {
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Buscando tu tarjeta...'; }
+      await fetchCustomerFromCloud(phone);
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Ver / Crear mi tarjeta digital'; }
+    }
     const res = registerOrLoginCustomer({ name, phone, privacyAccepted: true, marketingConsent });
     if (!res.ok) {
       showToast(res.error, 'danger');

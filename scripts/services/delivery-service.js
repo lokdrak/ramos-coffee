@@ -1,4 +1,11 @@
 import { appConfig } from '../config/app-config.js';
+import {
+  doc,
+  getCurrentBarista,
+  getFirebaseServices,
+  isFirebaseConfigured,
+  setDoc
+} from './firebase-client.js';
 
 const DELIVERY_STORAGE_KEY = 'ramos_coffee_delivery_v2';
 
@@ -26,12 +33,24 @@ function loadZones() {
 
 let zones = loadZones();
 
-function saveZones() {
+function saveZones(syncCloud = true) {
   try {
     localStorage.setItem(DELIVERY_STORAGE_KEY, JSON.stringify(zones));
   } catch {
     // Fallback silencioso si el almacenamiento está restringido
   }
+  if (syncCloud && isFirebaseConfigured() && getCurrentBarista()) {
+    const services = getFirebaseServices();
+    if (services) {
+      setDoc(doc(services.db, 'store', 'config'), { deliveryZones: zones }, { merge: true }).catch(() => null);
+    }
+  }
+}
+
+export function hydrateDeliveryZonesFromCloud(list) {
+  if (!Array.isArray(list) || !list.length) return;
+  zones = sortZones(clone(list));
+  saveZones(false);
 }
 
 export function getDeliveryZones() {

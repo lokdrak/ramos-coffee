@@ -1,7 +1,24 @@
 import { appConfig } from '../config/app-config.js';
+import {
+  collection,
+  doc,
+  getCurrentBarista,
+  getDoc,
+  getFirebaseServices,
+  onBaristaAuthChange,
+  onSnapshot,
+  setDoc
+} from './firebase-client.js';
 
 const STORAGE_KEY = 'ramos_coffee_state_v1';
 const ACTIVE_CUSTOMER_KEY = 'ramos_coffee_active_phone_v1';
+
+const EMPTY_CLOUD_STATE = {
+  customers: [],
+  soldOutIds: [],
+  priceOverrides: {},
+  activityLog: []
+};
 
 const DEFAULT_STATE = {
   customers: [
@@ -75,6 +92,9 @@ const DEFAULT_STATE = {
 
 const listeners = new Set();
 let state = loadState();
+let cloudSyncStarted = false;
+let baristaCustomersUnsub = null;
+let baristaActivityUnsub = null;
 
 function clone(obj) {
   return JSON.parse(JSON.stringify(obj));
@@ -102,6 +122,9 @@ function normalizeCustomer(c) {
 }
 
 function loadState() {
+  if (isCloudEnabled()) {
+    return clone(EMPTY_CLOUD_STATE);
+  }
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return clone(DEFAULT_STATE);
@@ -128,14 +151,134 @@ function todayIso() {
   return new Date().toISOString().slice(0, 10);
 }
 
-function commit() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch {
-    // Fallback silencioso si el almacenamiento está restringido
-  }
+function notifyListeners() {
   const snapshot = getState();
   listeners.forEach((fn) => fn(snapshot));
+}
+
+function commit() {
+  if (!isCloudEnabled()) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // Fallback silencioso si el almacenamiento está restringido
+    }
+  }
+  notifyListeners();
+}
+
+function syncStoreConfigField(patch) {
+  if (!isCloudEnabled() || !getCurrentBarista()) return;
+  const services = getFirebaseServices();
+  if (!services) return;
+  setDoc(doc(services.db, 'store', 'config'), patch, { merge: true }).catch(() => null);
+}
+
+function syncActivityToCloud() {
+  if (!isCloudEnabled() || !getCurrentBarista()) return;
+  const services = getFirebaseServices();
+  if (!services) return;
+  setDoc(doc(services.db, 'admin', 'activity'), { activityLog: state.activityLog }, { merge: true }).catch(() => null);
+}
+
+function syncCustomerToCloud(customer) {
+  if (!isCloudEnabled() || !customer?.phone) return;
+  const services = getFirebaseServices();
+  if (!services) return;
+  const payload = { ...customer };
+  setDoc(doc(services.db, 'customers', customer.phone), payload, { merge: Boolean(getCurrentBarista()) }).catch(() => null);
+}
+
+function upsertLocalCustomer(rawCustomer) {
+  const normalized = normalizeCustomer(rawCustomer);
+  const idx = state.customers.findIndex((c) => c.phone === normalized.phone);
+  if (idx >= 0) state.customers[idx] = normalized;
+  else state.customers.unshift(normalized);
+  return normalized;
+}
+
+export async function fetchCustomerFromCloud(phone) {
+  const clean = normalizePhone(phone);
+  if (clean.length !== 9) return null;
+  if (!isCloudEnabled()) return findCustomerByPhone(clean);
+  const services = getFirebaseServices();
+  if (!services) return null;
+  try {
+    const snap = await getDoc(doc(services.db, 'customers', clean));
+    if (!snap.exists()) return null;
+    const customer = upsertLocalCustomer({ ...snap.data(), phone: clean });
+    notifyListeners();
+    return clone(customer);
+  } catch {
+    return null;
+  }
+}
+
+export function startCloudSync({ onStoreConfig, onBaristaAuth } = {}) {
+  if (!isCloudEnabled() || cloudSyncStarted) return;
+  const services = getFirebaseServices();
+  if (!services) return;
+  cloudSyncStarted = true;
+
+  // Config pública en tiempo real (agotados, precios, promos, delivery)
+  onSnapshot(
+    doc(services.db, 'store', 'config'),
+    (snap) => {
+      if (snap.exists()) {
+        const data = snap.data() || {};
+        if (Array.isArray(data.soldOutIds)) state.soldOutIds = data.soldOutIds;
+        if (data.priceOverrides && typeof data.priceOverrides === 'object') {
+          state.priceOverrides = data.priceOverrides;
+        }
+        if (typeof onStoreConfig === 'function') onStoreConfig(data);
+        notifyListeners();
+      }
+    },
+    () => null
+  );
+
+  // Hidratar tarjeta activa del cliente si ya estaba guardada en el navegador
+  const activePhone = getActiveCustomerPhone();
+  if (activePhone) {
+    fetchCustomerFromCloud(activePhone);
+  }
+
+  // Suscripción a sesión de barista (lista completa de clientes y actividad privada)
+  onBaristaAuthChange((user) => {
+    if (baristaCustomersUnsub) { baristaCustomersUnsub(); baristaCustomersUnsub = null; }
+    if (baristaActivityUnsub) { baristaActivityUnsub(); baristaActivityUnsub = null; }
+
+    if (user) {
+      baristaCustomersUnsub = onSnapshot(
+        collection(services.db, 'customers'),
+        (snap) => {
+          const list = [];
+          snap.forEach((d) => list.push(normalizeCustomer({ ...d.data(), phone: d.id })));
+          list.sort((a, b) => String(b.lastVisit || '').localeCompare(String(a.lastVisit || '')));
+          state.customers = list;
+          notifyListeners();
+        },
+        () => null
+      );
+      baristaActivityUnsub = onSnapshot(
+        doc(services.db, 'admin', 'activity'),
+        (snap) => {
+          if (snap.exists() && Array.isArray(snap.data()?.activityLog)) {
+            state.activityLog = snap.data().activityLog;
+            notifyListeners();
+          }
+        },
+        () => null
+      );
+    } else {
+      const keep = getActiveCustomerPhone();
+      state.customers = keep ? state.customers.filter((c) => c.phone === keep) : [];
+      state.activityLog = [];
+      notifyListeners();
+    }
+
+    if (typeof onBaristaAuth === 'function') onBaristaAuth(user);
+  });
 }
 
 function pushActivity(text) {
@@ -145,6 +288,7 @@ function pushActivity(text) {
     text
   });
   state.activityLog = state.activityLog.slice(0, 20);
+  syncActivityToCloud();
 }
 
 export function isCloudEnabled() {
@@ -222,6 +366,7 @@ export function registerOrLoginCustomer({ name, phone, privacyAccepted = false, 
     };
     state.customers.unshift(customer);
     pushActivity(`Nuevo socio en Club Ramos: ${customer.name} (+1 sello de bienvenida)`);
+    syncCustomerToCloud(customer);
     commit();
   } else {
     let changed = false;
@@ -235,7 +380,10 @@ export function registerOrLoginCustomer({ name, phone, privacyAccepted = false, 
       customer.consentAt = consentAt;
       changed = true;
     }
-    if (changed) commit();
+    if (changed) {
+      if (getCurrentBarista()) syncCustomerToCloud(customer);
+      commit();
+    }
   }
 
   setActiveCustomerPhone(cleanPhone);
@@ -262,6 +410,7 @@ export function addStamp(phone) {
       ? `Sello #${customer.stamps} sumado a ${customer.name} (Premio disponible)`
       : `Sello #${customer.stamps} sumado a ${customer.name}`
   );
+  syncCustomerToCloud(customer);
   commit();
   return { ok: true, customer: clone(customer), rewardReady: ready };
 }
@@ -278,6 +427,7 @@ export function redeemReward(phone) {
   customer.rewardsRedeemed += 1;
   customer.lastVisit = todayIso();
   pushActivity(`Premio canjeado por ${customer.name} (${appConfig.loyalty.rewardText})`);
+  syncCustomerToCloud(customer);
   commit();
   return { ok: true, customer: clone(customer) };
 }
@@ -286,6 +436,7 @@ export function toggleSoldOut(productId) {
   const idx = state.soldOutIds.indexOf(productId);
   if (idx >= 0) state.soldOutIds.splice(idx, 1);
   else state.soldOutIds.push(productId);
+  syncStoreConfigField({ soldOutIds: [...state.soldOutIds] });
   commit();
   return idx < 0;
 }
@@ -294,6 +445,7 @@ export function updateProductPrice(productId, newPrice) {
   const value = Number(newPrice);
   if (!Number.isFinite(value) || value <= 0) return { ok: false };
   state.priceOverrides[productId] = Number(value.toFixed(2));
+  syncStoreConfigField({ priceOverrides: { ...state.priceOverrides } });
   commit();
   return { ok: true };
 }
@@ -322,6 +474,7 @@ export function markPromoSent(phone, payload = 'Promo') {
   if (customer.promoHistory.length > 10) customer.promoHistory = customer.promoHistory.slice(0, 10);
 
   pushActivity(`${promoTitle} (${channel}) enviada a ${customer.name}`);
+  syncCustomerToCloud(customer);
   commit();
   return { ok: true, customer: clone(customer) };
 }

@@ -2,10 +2,17 @@ import { appConfig } from '../config/app-config.js';
 import { MENU_PRODUCTS } from '../data/menu-catalog.js';
 import {
   getEffectivePrice,
+  isCloudEnabled,
   isProductSoldOut,
   toggleSoldOut,
   updateProductPrice
 } from '../services/data-service.js';
+import {
+  getCurrentBarista,
+  sendBaristaPasswordReset,
+  signInBarista,
+  signOutBarista
+} from '../services/firebase-client.js';
 import {
   addDeliveryZone,
   deleteDeliveryZone,
@@ -25,7 +32,49 @@ let menuSearch = '';
 export function renderAdminPanel(container, { onMenuDataChanged }) {
   if (!container) return;
 
-  if (!isUnlocked) {
+  const cloudMode = isCloudEnabled();
+  const baristaUser = cloudMode ? getCurrentBarista() : null;
+  const canAccess = cloudMode ? Boolean(baristaUser) : isUnlocked;
+
+  if (!canAccess) {
+    if (cloudMode) {
+      container.innerHTML = `
+        <div class="card pin-gate-card">
+          <div style="font-size:2rem;">🔐</div>
+          <h2 style="font-family:var(--font-serif);color:var(--forest-900);">Panel Barista / Dueño</h2>
+          <p class="muted" style="font-size:0.86rem;">Inicia sesión con tu cuenta de administrador para gestionar sellos, promociones, agotados, zonas de delivery y costos.</p>
+          <form id="admin-auth-form" style="display:flex;flex-direction:column;gap:10px;margin-top:6px;">
+            <input id="admin-email-input" class="input" type="email" autocomplete="email" placeholder="alexistemoche0202@gmail.com" required />
+            <input id="admin-pass-input" class="input" type="password" autocomplete="current-password" placeholder="Contraseña" required />
+            <button class="btn btn-primary btn-block" id="admin-login-btn" type="submit">Ingresar al panel</button>
+          </form>
+          <button class="inline-legal-link" id="admin-forgot-btn" type="button" style="font-size:0.78rem;margin-top:4px;">¿Olvidaste tu contraseña?</button>
+        </div>
+      `;
+      container.querySelector('#admin-auth-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = container.querySelector('#admin-login-btn');
+        const email = container.querySelector('#admin-email-input').value;
+        const pass = container.querySelector('#admin-pass-input').value;
+        if (btn) { btn.disabled = true; btn.textContent = 'Ingresando...'; }
+        const res = await signInBarista(email, pass);
+        if (btn) { btn.disabled = false; btn.textContent = 'Ingresar al panel'; }
+        if (!res.ok) {
+          showToast(res.error, 'danger');
+          return;
+        }
+        showToast('Sesión de Barista iniciada', 'success');
+        renderAdminPanel(container, { onMenuDataChanged });
+      });
+      container.querySelector('#admin-forgot-btn')?.addEventListener('click', async () => {
+        const email = container.querySelector('#admin-email-input')?.value || '';
+        const res = await sendBaristaPasswordReset(email);
+        if (!res.ok) return showToast(res.error, 'danger');
+        showToast('Te enviamos un enlace a tu correo para restablecer la contraseña.', 'success');
+      });
+      return;
+    }
+
     container.innerHTML = `
       <div class="card pin-gate-card">
         <div style="font-size:2rem;">🔐</div>
@@ -35,7 +84,7 @@ export function renderAdminPanel(container, { onMenuDataChanged }) {
           <input id="admin-pin-input" class="input" type="password" inputmode="numeric" maxlength="6" placeholder="Ingresa el PIN" style="text-align:center;font-size:1.15rem;letter-spacing:0.25em;font-weight:800;" required />
           <button class="btn btn-primary btn-block" type="submit">Ingresar al panel</button>
         </form>
-        <p class="muted" style="font-size:0.76rem;">PIN demo para pruebas: <strong>${escapeHtml(appConfig.adminPin)}</strong></p>
+        <p class="muted" style="font-size:0.76rem;">PIN demo para pruebas: <strong>${escapeHtml(appConfig.adminPin || '')}</strong></p>
       </div>
     `;
     container.querySelector('#admin-pin-form')?.addEventListener('submit', (e) => {
@@ -142,9 +191,9 @@ export function renderAdminPanel(container, { onMenuDataChanged }) {
       <div class="module-header-card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
         <div>
           <h2>Panel Barista</h2>
-          <p>Control en vivo de sellos, promociones, carta, delivery y costeos.</p>
+          <p>${cloudMode && baristaUser ? `Conectado como ${escapeHtml(baristaUser.email || '')}` : 'Control en vivo de sellos, promociones, carta, delivery y costeos.'}</p>
         </div>
-        <button class="btn btn-soft btn-sm" type="button" id="admin-lock-btn">Bloquear</button>
+        <button class="btn btn-soft btn-sm" type="button" id="admin-lock-btn">${cloudMode ? 'Cerrar sesión' : 'Bloquear'}</button>
       </div>
 
       <div class="admin-subtabs" role="tablist">
@@ -165,8 +214,13 @@ export function renderAdminPanel(container, { onMenuDataChanged }) {
     renderCostingView(container.querySelector('#costing-view-mount'), { onMenuDataChanged });
   }
 
-  container.querySelector('#admin-lock-btn')?.addEventListener('click', () => {
-    isUnlocked = false;
+  container.querySelector('#admin-lock-btn')?.addEventListener('click', async () => {
+    if (cloudMode) {
+      await signOutBarista();
+      showToast('Sesión cerrada');
+    } else {
+      isUnlocked = false;
+    }
     renderAdminPanel(container, { onMenuDataChanged });
   });
 
