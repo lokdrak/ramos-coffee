@@ -141,7 +141,7 @@ export function renderLoyaltyCrmView(container, { onStateChanged } = {}) {
       <div class="card crm-scan-banner">
         <div style="flex:1;min-width:160px;">
           <strong style="font-size:0.88rem;color:var(--forest-900);">Escáner rápido en barra</strong>
-          <p class="muted" style="font-size:0.74rem;margin:2px 0 0;">Escanea el QR de Club Ramos del cliente para sumar +1 sello al instante en Firebase.</p>
+          <p class="muted" style="font-size:0.74rem;margin:2px 0 0;">Escanea el QR de Club Ramo's del cliente para sumar +1 sello al instante en Firebase.</p>
         </div>
         <button class="btn btn-primary" type="button" id="crm-scan-qr-btn">📷 Escanear QR (+1 sello)</button>
       </div>
@@ -209,7 +209,7 @@ export function renderLoyaltyCrmView(container, { onStateChanged } = {}) {
       onScanned: async (raw) => {
         const parsed = parseQrCustomerToken(raw);
         if (!parsed) {
-          showToast('QR no reconocido para Club Ramos', 'danger');
+          showToast("QR no reconocido para Club Ramo's", 'danger');
           return;
         }
         let targetPhone = parsed.phone || '';
@@ -226,7 +226,7 @@ export function renderLoyaltyCrmView(container, { onStateChanged } = {}) {
         }
         const res = addStamp(targetPhone);
         if (!res.ok) {
-          showToast('Cliente no registrado en Club Ramos', 'danger');
+          showToast("Cliente no registrado en Club Ramo's", 'danger');
           return;
         }
         showToast(
@@ -245,7 +245,7 @@ export function renderLoyaltyCrmView(container, { onStateChanged } = {}) {
     if (res.ok) {
       showToast('Notificaciones PWA activadas', 'success');
       await sendPwaNotification({
-        title: 'Club Ramos · Notificaciones activas',
+        title: "Club Ramo's · Notificaciones activas",
         body: 'Ya puedes enviar y probar recordatorios y promos en esta PWA.',
         tag: 'ramos-welcome'
       });
@@ -332,7 +332,7 @@ export function renderLoyaltyCrmView(container, { onStateChanged } = {}) {
       badge: container.querySelector('#np-badge').value
     });
     if (!res.ok) return showToast(res.error, 'danger');
-    showToast('Promoción publicada en Club Ramos', 'success');
+    showToast("Promoción publicada en Club Ramo's", 'success');
     rerender();
   });
 

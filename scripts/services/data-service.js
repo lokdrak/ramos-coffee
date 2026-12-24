@@ -425,7 +425,7 @@ export function registerOrLoginCustomer({ name, phone, privacyAccepted = false, 
       consentAt
     };
     state.customers.unshift(customer);
-    pushActivity(`Nuevo socio en Club Ramos: ${customer.name} (+1 sello de bienvenida)`);
+    pushActivity(`Nuevo socio en Club Ramo's: ${customer.name} (+1 sello de bienvenida)`);
     syncCustomerToCloud(customer);
     commit();
   } else {

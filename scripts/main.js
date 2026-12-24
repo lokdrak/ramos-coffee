@@ -250,9 +250,9 @@ function init() {
     if (currentView === 'admin') return;
     const promo = e.detail?.promo;
     if (!promo) return;
-    showToast(`🔔 Club Ramos: ${promo.promoTitle}`, 'success');
+    showToast(`🔔 Club Ramo's: ${promo.promoTitle}`, 'success');
     sendPwaNotification({
-      title: `Club Ramos · ${promo.promoTitle}`,
+      title: `Club Ramo's · ${promo.promoTitle}`,
       body: 'Tienes un nuevo beneficio o recordatorio en tu tarjeta digital.',
       tag: 'ramos-promo-live'
     }).catch(() => null);

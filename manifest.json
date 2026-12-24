@@ -1,7 +1,7 @@
 {
-  "name": "Ramos Coffee | Carta Digital & Club Ramos",
-  "short_name": "Ramos Coffee",
-  "description": "Carta digital de especialidad, pedidos directos por WhatsApp, tarjeta de 8 sellos y Club de Lectura de Ramos Coffee en Bellavista, Callao.",
+  "name": "Ramo's Coffee | Carta Digital & Club Ramo's",
+  "short_name": "Ramo's Coffee",
+  "description": "Carta digital de especialidad, pedidos directos por WhatsApp, tarjeta de 8 sellos y Club de Lectura de Ramo's Coffee en Bellavista, Callao.",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
@@ -30,8 +30,8 @@
       "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "Club Ramos",
-      "short_name": "Club Ramos",
+      "name": "Club Ramo's",
+      "short_name": "Club Ramo's",
       "url": "./index.html#club",
       "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }

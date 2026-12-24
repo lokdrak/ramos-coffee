@@ -131,7 +131,7 @@ export const MENU_PRODUCTS = [
   {
     id: 'esp-coffee-ramos',
     category: 'especiales',
-    name: 'The Coffee Ramos',
+    name: "The Coffee Ramo's",
     price: 16,
     desc: 'Bebida insignia de la casa.',
     tags: ['Especialidad'],

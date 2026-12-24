@@ -13,7 +13,7 @@ const DEFAULT_PROMOS = [
   {
     id: 'promo-1',
     title: '2x1 en Americano',
-    detail: 'Martes y Jueves de 3:00 p.m. a 6:00 p.m. mostrando tu tarjeta Club Ramos.',
+    detail: "Martes y Jueves de 3:00 p.m. a 6:00 p.m. mostrando tu tarjeta Club Ramo's.",
     badge: 'Socios',
     active: true,
     createdAt: '2026-12-18'
@@ -171,31 +171,31 @@ export function buildPromoMessage(templateKey, customer, activePromo = null, sta
   if (key === 'reward_ready') {
     return {
       title: `¡${firstName}, tu café gratis te espera!`,
-      body: `Ya completaste ${customer.stamps}/${stampsTarget} sellos en Ramos Coffee. Muestra tu código ${customer.code} en barra para canjear ${appConfig.loyalty.rewardText}.`
+      body: `Ya completaste ${customer.stamps}/${stampsTarget} sellos en Ramo's Coffee. Muestra tu código ${customer.code} en barra para canjear ${appConfig.loyalty.rewardText}.`
     };
   }
   if (key === 'miss_you') {
     const promoExtra = activePromo ? ` Además hoy tienes: *${activePromo.title}*.` : '';
     return {
-      title: `¡Te extrañamos en Ramos Coffee, ${firstName}!`,
+      title: `¡Te extrañamos en Ramo's Coffee, ${firstName}!`,
       body: `Ya pasaron ${info.daysAgo} días desde tu última visita. Tienes ${customer.stamps}/${stampsTarget} sellos acumulados.${promoExtra} ¡Pásate por un café de especialidad!`
     };
   }
   if (key === 'near_reward') {
     return {
       title: `¡Casi llegas a tu café gratis, ${firstName}!`,
-      body: `Solo te falta${remaining === 1 ? '' : 'n'} ${remaining} sello${remaining === 1 ? '' : 's'} (${customer.stamps}/${stampsTarget}) en Club Ramos. ¡Ven hoy y suma tu próximo sello!`
+      body: `Solo te falta${remaining === 1 ? '' : 'n'} ${remaining} sello${remaining === 1 ? '' : 's'} (${customer.stamps}/${stampsTarget}) en Club Ramo's. ¡Ven hoy y suma tu próximo sello!`
     };
   }
   if (activePromo) {
     return {
-      title: `${activePromo.title} · Club Ramos`,
+      title: `${activePromo.title} · Club Ramo's`,
       body: `Hola ${firstName}, promo exclusiva para socios: ${activePromo.title}. ${activePromo.detail} Muestra tu código ${customer.code}.`
     };
   }
   return {
-    title: 'Beneficio Club Ramos',
-    body: `Hola ${firstName}, tienes ${customer.stamps}/${stampsTarget} sellos en Club Ramos. ¡Te esperamos en Bellavista!`
+    title: "Beneficio Club Ramo's",
+    body: `Hola ${firstName}, tienes ${customer.stamps}/${stampsTarget} sellos en Club Ramo's. ¡Te esperamos en Bellavista!`
   };
 }
 
@@ -221,7 +221,7 @@ export function addClubPromo({ title, detail, badge }) {
   const promo = {
     id: `promo-${Date.now()}`,
     title: cleanTitle,
-    detail: cleanDetail || 'Muestra tu tarjeta Club Ramos en barra.',
+    detail: cleanDetail || "Muestra tu tarjeta Club Ramo's en barra.",
     badge: String(badge || 'Socios').trim() || 'Socios',
     active: true,
     createdAt: new Date().toISOString().slice(0, 10)
@@ -272,7 +272,7 @@ export async function sendPwaNotification({ title, body, tag = 'ramos-promo' }) 
     return { ok: false, channel: 'inapp', error: 'Notificaciones no disponibles en este navegador.' };
   }
   if (Notification.permission !== 'granted') {
-    return { ok: false, channel: 'inapp', error: 'Activa primero las notificaciones en Club Ramos.' };
+    return { ok: false, channel: 'inapp', error: "Activa primero las notificaciones en Club Ramo's." };
   }
 
   const options = {

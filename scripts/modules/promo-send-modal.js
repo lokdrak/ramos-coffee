@@ -34,7 +34,7 @@ export function openSingleCustomerPromoModal({ customer, onSent }) {
         const firstName = String(customer.name || 'amigo').trim().split(' ')[0];
         return {
           label: promo.title,
-          title: `${promo.title} · Club Ramos`,
+          title: `${promo.title} · Club Ramo's`,
           body: `Hola ${firstName}, promo exclusiva para socios: ${promo.title}. ${promo.detail} Muestra tu código ${customer.code}.`
         };
       }
@@ -121,7 +121,7 @@ export function openSingleCustomerPromoModal({ customer, onSent }) {
       }
 
       if (e.target.closest('#psm-send-pwa')) {
-        const finalTitle = (draft.title || '').trim() || 'Club Ramos';
+        const finalTitle = (draft.title || '').trim() || "Club Ramo's";
         const finalBody = (draft.body || '').trim();
         const sent = await sendPwaNotification({
           title: finalTitle,
@@ -141,7 +141,7 @@ export function openSingleCustomerPromoModal({ customer, onSent }) {
       }
 
       if (e.target.closest('#psm-send-wsp')) {
-        const finalTitle = (draft.title || '').trim() || 'Club Ramos';
+        const finalTitle = (draft.title || '').trim() || "Club Ramo's";
         const finalBody = (draft.body || '').trim();
         const waUrl = buildCustomerWhatsappUrl(customer.phone, `${finalTitle}\n${finalBody}`);
         markPromoSent(customer.phone, { promoTitle: draft.label || finalTitle, channel: 'WSP' });
@@ -170,8 +170,8 @@ export function openBroadcastPromoModal({ promo, customers, onSent }) {
   const defaultSelected = enriched.filter((x) => !x.alreadySent).map((x) => x.customer.phone);
   const selectedPhones = new Set(defaultSelected.length ? defaultSelected : enriched.map((x) => x.customer.phone));
 
-  let title = `${promo.title} · Club Ramos`;
-  let body = `${promo.detail} Muestra tu tarjeta digital Club Ramos en barra.`;
+  let title = `${promo.title} · Club Ramo's`;
+  let body = `${promo.detail} Muestra tu tarjeta digital Club Ramo's en barra.`;
 
   const render = () => {
     const selectedList = enriched.filter((x) => selectedPhones.has(x.customer.phone));

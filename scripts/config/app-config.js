@@ -6,14 +6,14 @@
  * 3) (Opcional) Pegar `firebaseConfig` para activar sincronización en la nube (Firestore).
  */
 export const appConfig = {
-  businessName: 'Ramos Coffee',
+  businessName: "Ramo's Coffee",
   tagline: 'El 1° café de especialidad de Bellavista',
   address: 'Av. Óscar R. Benavides 3170, Bellavista, Callao',
   hoursLabel: 'Lun a Dom · 8:00 a.m. – 10:00 p.m.',
   openHour: 8,
   closeHour: 22,
-  // Número oficial de WhatsApp (pruebas en vivo antes de entrega)
-  whatsappPhone: '51918760291',
+  // Número oficial de WhatsApp de pedidos (+51 947 706 993)
+  whatsappPhone: '51947706993',
   isWhatsappPlaceholder: false,
   storeCoords: { lat: -12.0568, lng: -77.1072 },
   deliveryZones: [
@@ -53,7 +53,7 @@ export const appConfig = {
     rewardText: '1 café de especialidad gratis'
   },
   legal: {
-    razonSocial: 'Ramos Coffee (Razón Social por confirmar)',
+    razonSocial: "Ramo's Coffee (Razón Social por confirmar)",
     ruc: 'Por confirmar (RUC)',
     emailContacto: 'contacto@ramoscoffee.pe',
     direccionFiscal: 'Av. Óscar R. Benavides 3170, Bellavista, Callao, Perú'

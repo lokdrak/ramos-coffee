@@ -135,7 +135,7 @@ export function renderAdminPanel(container, { onMenuDataChanged }) {
       .join('');
 
     const qrLinks = `
-      <button class="btn btn-primary btn-sm" type="button" data-copy-qr="club">QR Club Ramos (8 sellos)</button>
+      <button class="btn btn-primary btn-sm" type="button" data-copy-qr="club">QR Club Ramo's (8 sellos)</button>
       <button class="btn btn-outline btn-sm" type="button" data-copy-qr="menu">QR Carta Digital</button>
     `;
 
@@ -323,7 +323,7 @@ export function renderAdminPanel(container, { onMenuDataChanged }) {
       const target = btn.dataset.copyQr;
       const base = `${window.location.origin}${window.location.pathname}`;
       const url = target === 'club' ? `${base}#club` : base;
-      const label = target === 'club' ? 'QR Club Ramos' : 'QR Carta Digital';
+      const label = target === 'club' ? "QR Club Ramo's" : 'QR Carta Digital';
       try {
         await navigator.clipboard.writeText(url);
         showToast(`Enlace copiado: ${label}`, 'success');

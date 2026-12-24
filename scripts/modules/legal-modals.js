@@ -57,14 +57,14 @@ function buildDocContent(docType) {
         <p>En <strong>${escapeHtml(legal.razonSocial)}</strong> (RUC: ${escapeHtml(legal.ruc)}), con domicilio en ${escapeHtml(legal.direccionFiscal)}, protegemos tus datos personales conforme a la legislación peruana vigente.</p>
         <h4>1. Datos que recopilamos</h4>
         <ul>
-          <li><strong>Club Ramos:</strong> nombre y número de celular para gestionar tu tarjeta digital de sellos y premios.</li>
-          <li><strong>Pedidos por WhatsApp:</strong> nombre, productos seleccionados y ubicación GPS aproximada (solo si decides compartirla para calcular el delivery).</li>
+          <li><strong>Club Ramo's:</strong> nombre y número de celular para gestionar tu tarjeta digital de sellos y premios.</li>
+          <li><strong>Pedidos por WhatsApp:</strong> nombre, número de celular para el motorizado, productos seleccionados y ubicación GPS aproximada (solo si decides compartirla para calcular el delivery).</li>
           <li><strong>Libro de Reclamaciones:</strong> datos exigidos por INDECOPI para atender tu reclamo o queja.</li>
         </ul>
         <h4>2. Finalidad y consentimiento</h4>
         <p>Usamos tus datos únicamente para gestionar tus pedidos, acumular tus sellos y atender consultas. El envío de promociones o recordatorios (WhatsApp o notificaciones PWA) requiere tu <strong>autorización expresa y separada</strong>, la cual puedes revocar en cualquier momento.</p>
         <h4>3. Plazo de conservación</h4>
-        <p>Conservamos tus datos mientras mantengas activa tu cuenta de Club Ramos o durante el tiempo exigido por normas tributarias y de protección al consumidor.</p>
+        <p>Conservamos tus datos mientras mantengas activa tu cuenta de Club Ramo's o durante el tiempo exigido por normas tributarias y de protección al consumidor.</p>
         <h4>4. Tus Derechos ARCO</h4>
         <p>Puedes ejercer tus derechos de <strong>Acceso, Rectificación, Cancelación y Oposición</strong> escribiendo a <strong>${escapeHtml(legal.emailContacto)}</strong> o mediante nuestro WhatsApp oficial de atención.</p>
       `
@@ -101,7 +101,7 @@ function buildDocContent(docType) {
 
   return {
     title: 'Términos y Condiciones',
-    subtitle: 'Normas de uso de la carta digital y Club Ramos',
+    subtitle: "Normas de uso de la carta digital y Club Ramo's",
     html: `
       <p>Bienvenido a la carta digital de <strong>${escapeHtml(legal.razonSocial)}</strong> (RUC: ${escapeHtml(legal.ruc)}). Al usar esta web aceptas las siguientes condiciones:</p>
       <h4>1. Pedidos y precios</h4>
@@ -111,7 +111,7 @@ function buildDocContent(docType) {
       </ul>
       <h4>2. Delivery y cálculo por GPS</h4>
       <p>La tarifa de envío se calcula de forma referencial según la distancia detectada por tu GPS desde ${escapeHtml(legal.direccionFiscal)}. Si no activas el GPS, el costo se confirma por WhatsApp al recibir tu ubicación actual. Sujeto a cobertura de reparto.</p>
-      <h4>3. Programa Club Ramos (8 sellos)</h4>
+      <h4>3. Programa Club Ramo's (8 sellos)</h4>
       <p>Por cada café elegible registrado en caja sumas 1 sello digital. Al llegar a 8 sellos obtienes <strong>${escapeHtml(appConfig.loyalty.rewardText)}</strong>. Los sellos son personales, no transferibles ni canjeables por dinero.</p>
       <h4>4. Cambios, cancelaciones y atención</h4>
       <p>Puedes solicitar cambios o cancelaciones antes de que tu pedido entre en preparación escribiendo a nuestro WhatsApp. Para reclamos o quejas dispones de nuestro <strong>Libro de Reclamaciones Virtual</strong>.</p>

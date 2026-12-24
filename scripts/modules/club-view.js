@@ -104,7 +104,7 @@ export function renderClubView(container) {
           </label>
           <label class="legal-check-row">
             <input type="checkbox" id="club-accept-marketing" />
-            <span>Autorizo recibir promociones y recordatorios de Club Ramos por WhatsApp y notificaciones PWA (opcional).</span>
+            <span>Autorizo recibir promociones y recordatorios de Club Ramo's por WhatsApp y notificaciones PWA (opcional).</span>
           </label>
           <button class="btn btn-primary btn-block" type="submit">Ver / Crear mi tarjeta digital</button>
         </form>
@@ -164,7 +164,7 @@ export function renderClubView(container) {
   container.innerHTML = `
     <div class="module-stack">
       <div class="module-header-card">
-        <h2>Club Ramos</h2>
+        <h2>Club Ramo's</h2>
         <p>Tu tarjeta digital de sellos (<strong>8 cafés = 1 gratis</strong>) y promociones exclusivas directo en tu celular.</p>
       </div>
       ${notifOptInHtml}
@@ -187,7 +187,7 @@ export function renderClubView(container) {
     if (res.ok) {
       showToast('¡Alertas activadas en tu celular!', 'success');
       await sendPwaNotification({
-        title: '¡Bienvenido a las alertas de Club Ramos!',
+        title: "¡Bienvenido a las alertas de Club Ramo's!",
         body: 'Te avisaremos de promos 2x1 y cuando estés cerca de tu café gratis.',
         tag: 'ramos-club-welcome'
       });

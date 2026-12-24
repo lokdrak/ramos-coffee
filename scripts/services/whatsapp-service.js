@@ -8,6 +8,7 @@ export function buildOrderMessage({
   items,
   mode,
   customerName,
+  customerPhone = '',
   paymentMethod,
   generalNotes,
   deliveryZone,
@@ -30,6 +31,9 @@ export function buildOrderMessage({
   ];
 
   if (customerName) lines.push(`Cliente: ${customerName.trim()}`);
+  if (isDelivery && customerPhone && customerPhone.trim()) {
+    lines.push(`Celular (motorizado): ${customerPhone.trim()}`);
+  }
   if (isDelivery) {
     if (hasDetectedZone && deliveryZone) {
       lines.push(`Zona de envío: ${deliveryZone.label}`);

@@ -88,7 +88,7 @@ export function openQrZoomModal(customer, stampsTarget = 8) {
   backdrop.innerHTML = `
     <div class="qr-zoom-card" role="dialog" aria-modal="true" aria-label="Código QR de ${escapeHtml(customer.name)}">
       <div class="qr-zoom-header">
-        <span class="badge badge-pop">Club Ramos</span>
+        <span class="badge badge-pop">Club Ramo's</span>
         <h3>${escapeHtml(customer.name)}</h3>
         <p class="muted" style="font-size:0.82rem;">Muestra este QR en barra para sumar tu sello</p>
       </div>
@@ -146,10 +146,10 @@ export function openQrScannerModal({ onScanned }) {
   const backdrop = document.createElement('div');
   backdrop.className = 'qr-zoom-backdrop';
   backdrop.innerHTML = `
-    <div class="qr-scan-card" role="dialog" aria-modal="true" aria-label="Escanear QR de Club Ramos">
+    <div class="qr-scan-card" role="dialog" aria-modal="true" aria-label="Escanear QR de Club Ramo's">
       <div class="qr-zoom-header">
         <span class="badge badge-ok">Cámara activa</span>
-        <h3>Escanear QR Club Ramos</h3>
+        <h3>Escanear QR Club Ramo's</h3>
         <p class="muted" style="font-size:0.8rem;">Apunta al código QR del cliente para sumar <strong>+1 sello</strong> automáticamente.</p>
       </div>
       <div class="qr-scan-viewport">

@@ -404,7 +404,7 @@ export function renderInventoryView(container, { onChanged }) {
   container.querySelector('#inv-clear-all')?.addEventListener('click', async () => {
     const ok = await showConfirmModal({
       title: 'Empezar inventario en blanco',
-      message: 'Se borrarán los insumos, recetas y compras demo para cargar solo los datos reales de Ramos Coffee. Tip: exporta un respaldo .json antes si tienes dudas.',
+      message: "Se borrarán los insumos, recetas y compras demo para cargar solo los datos reales de Ramo's Coffee. Tip: exporta un respaldo .json antes si tienes dudas.",
       confirmText: 'Sí, dejar en blanco',
       danger: true
     });

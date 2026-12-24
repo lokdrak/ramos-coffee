@@ -17,18 +17,18 @@ export function renderAboutView(container, { onOpenClub, onOpenMenu }) {
 
       <div class="card about-story-card">
         <div class="about-logo-row">
-          <img src="./assets/logo-ramos.jpeg" alt="Logo Ramos Coffee" />
+          <img src="./assets/logo-ramos.jpeg" alt="Logo Ramo's Coffee" />
           <div>
             <h3 style="font-family:var(--font-serif);font-size:1.3rem;color:var(--forest-900);">Tu rincón cafetero</h3>
             <p class="muted" style="font-size:0.84rem;">${escapeHtml(appConfig.address)}</p>
           </div>
         </div>
         <p style="font-size:0.9rem;color:var(--ink-soft);">
-          En <strong>Ramos Coffee</strong> creemos que un buen café transforma la rutina. Por eso preparamos cada taza con granos de especialidad, métodos filtrados al momento y una carta pensada tanto para trabajar tranquilo como para compartir en buena compañía.
+          En <strong>Ramo's Coffee</strong> creemos que un buen café transforma la rutina. Por eso preparamos cada taza con granos de especialidad, métodos filtrados al momento y una carta pensada tanto para trabajar tranquilo como para compartir en buena compañía.
         </p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn btn-primary btn-sm" type="button" data-about-menu>Ver la carta</button>
-          <button class="btn btn-accent btn-sm" type="button" data-about-club>★ Ir al Club Ramos</button>
+          <button class="btn btn-accent btn-sm" type="button" data-about-club>★ Ir al Club Ramo's</button>
         </div>
       </div>
 
@@ -45,14 +45,14 @@ export function renderAboutView(container, { onOpenClub, onOpenMenu }) {
           <span class="about-pillar-icon">${CATEGORY_ICONS.especiales}</span>
           <div>
             <h4 style="color:var(--forest-900);margin-bottom:3px;">Especiales de la Casa</h4>
-            <p class="muted" style="font-size:0.82rem;">The Coffee Ramos, Cold Brew Sunset y Affogato con Brownie.</p>
+            <p class="muted" style="font-size:0.82rem;">The Coffee Ramo's, Cold Brew Sunset y Affogato con Brownie.</p>
           </div>
         </div>
 
         <div class="card about-pillar">
           <span class="about-pillar-icon">${CATEGORY_ICONS.ofertas}</span>
           <div>
-            <h4 style="color:var(--forest-900);margin-bottom:3px;">Club Ramos · 8 Sellos</h4>
+            <h4 style="color:var(--forest-900);margin-bottom:3px;">Club Ramo's · 8 Sellos</h4>
             <p class="muted" style="font-size:0.82rem;">Acumula sellos digitales con tu celular y llévate <strong>1 café de especialidad gratis</strong>.</p>
           </div>
         </div>

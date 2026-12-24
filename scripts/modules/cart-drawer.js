@@ -6,6 +6,7 @@ import { escapeHtml, showConfirmModal, showToast } from './ui-feedback.js';
 
 let checkoutMeta = {
   customerName: '',
+  customerPhone: '',
   paymentMethod: 'Yape / Plin',
   generalNotes: '',
   deliveryZoneId: '',
@@ -158,6 +159,13 @@ export function openCartDrawer({
                    <input id="co-name" class="input" type="text" placeholder="Ej. Camila" value="${escapeHtml(checkoutMeta.customerName)}" />
                  </div>
                  ${isDelivery
+                   ? `<div class="field">
+                        <label for="co-phone">Tu celular (para que el motorizado te llame al llegar)</label>
+                        <input id="co-phone" class="input" type="tel" inputmode="numeric" maxlength="11" placeholder="Ej. 987654321" value="${escapeHtml(checkoutMeta.customerPhone)}" required />
+                      </div>`
+                   : ''
+                 }
+                 ${isDelivery
                    ? `<div class="delivery-zone-box">
                         <div class="dz-header">
                           <span class="dz-icon-badge">${ICON_PIN}</span>
@@ -188,7 +196,7 @@ export function openCartDrawer({
                                <p>Tu ubicación (~${checkoutMeta.deliveryKm.toFixed(1)} km) está fuera del alcance de nuestro motorizado propio. Pídelo al instante por <strong>PedidosYa</strong>.</p>
                                <a class="btn-pedidosya btn-block" href="${escapeHtml(appConfig.pedidosYaUrl)}" target="_blank" rel="noopener">
                                  <span class="pedidosya-logo-badge">${BRAND_ICONS.pedidosya}</span>
-                                 <span>Ir a Ramos Coffee en PedidosYa</span>
+                                 <span>Ir a Ramo's Coffee en PedidosYa</span>
                                </a>
                              </div>`
                           : ''
@@ -339,12 +347,25 @@ export function openCartDrawer({
         return;
       }
       if (e.target.closest('#send-wa-btn')) {
+        if (isDelivery) {
+          const cleanPhone = String(checkoutMeta.customerPhone || '').replace(/\D/g, '');
+          if (cleanPhone.length < 9) {
+            e.preventDefault();
+            root.querySelector('#co-phone')?.focus();
+            showToast('Ingresa tu celular (9 dígitos) para que el motorizado pueda llamarte al llegar', 'danger');
+            return;
+          }
+        }
         showToast('Abriendo WhatsApp con tu pedido listo', 'success');
       }
     });
 
     root.querySelector('#co-name')?.addEventListener('input', (e) => {
       checkoutMeta.customerName = e.target.value;
+      refreshWhatsappHref();
+    });
+    root.querySelector('#co-phone')?.addEventListener('input', (e) => {
+      checkoutMeta.customerPhone = e.target.value;
       refreshWhatsappHref();
     });
     root.querySelector('#co-notes')?.addEventListener('input', (e) => {
