@@ -286,3 +286,73 @@
     justify-content: space-between;
   }
 }
+
+/* Club Ramo's — Tarjeta de premios por categoría */
+.club-rewards-card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.club-rewards-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.club-rewards-head h3 {
+  font-family: var(--font-serif);
+  color: var(--forest-900);
+  font-size: 1.15rem;
+}
+
+.club-rewards-sub {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+.reward-groups-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reward-group {
+  background: var(--cream-50);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.reward-group-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--forest-900);
+  margin-bottom: 6px;
+}
+
+.reward-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.reward-chip {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--cream-200);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+}
+
+.reward-footnote {
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+  font-style: italic;
+}

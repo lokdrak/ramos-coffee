@@ -170,7 +170,7 @@ export function buildPromoMessage(templateKey, customer, activePromo = null, sta
 
   if (key === 'reward_ready') {
     return {
-      title: `¡${firstName}, tu café gratis te espera!`,
+      title: `¡${firstName}, tu premio gratis te espera!`,
       body: `Ya completaste ${customer.stamps}/${stampsTarget} sellos en Ramo's Coffee. Muestra tu código ${customer.code} en barra para canjear ${appConfig.loyalty.rewardText}.`
     };
   }
@@ -183,7 +183,7 @@ export function buildPromoMessage(templateKey, customer, activePromo = null, sta
   }
   if (key === 'near_reward') {
     return {
-      title: `¡Casi llegas a tu café gratis, ${firstName}!`,
+      title: `¡Casi llegas a tu premio gratis, ${firstName}!`,
       body: `Solo te falta${remaining === 1 ? '' : 'n'} ${remaining} sello${remaining === 1 ? '' : 's'} (${customer.stamps}/${stampsTarget}) en Club Ramo's. ¡Ven hoy y suma tu próximo sello!`
     };
   }

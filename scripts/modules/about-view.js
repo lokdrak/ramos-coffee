@@ -53,7 +53,7 @@ export function renderAboutView(container, { onOpenClub, onOpenMenu }) {
           <span class="about-pillar-icon">${CATEGORY_ICONS.ofertas}</span>
           <div>
             <h4 style="color:var(--forest-900);margin-bottom:3px;">Club Ramo's · 8 Sellos</h4>
-            <p class="muted" style="font-size:0.82rem;">Acumula sellos digitales con tu celular y llévate <strong>1 café de especialidad gratis</strong>.</p>
+            <p class="muted" style="font-size:0.82rem;">Acumula 8 sellos digitales y elige <strong>1 café, 1 postre de la lista o S/ 8.00 de descuento</strong>.</p>
           </div>
         </div>
       </div>

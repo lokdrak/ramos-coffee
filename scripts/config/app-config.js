@@ -50,7 +50,21 @@ export const appConfig = {
     'https://www.google.com/maps/search/?api=1&query=Av.+Oscar+R.+Benavides+3170,+Bellavista,+Callao,+Peru',
   loyalty: {
     stampsTarget: 8,
-    rewardText: '1 café de especialidad gratis'
+    rewardText: '1 premio a elegir (1 café, 1 postre de la lista o S/ 8.00 de descuento)',
+    rewardOptions: [
+      {
+        category: '☕ 1 Café a elegir',
+        items: ['Americano o Ice Americano', 'Cappuccino o Ice Cappuccino']
+      },
+      {
+        category: '🍰 1 Postre u horneado a elegir',
+        items: ['Queques', 'Pie de manzana', 'Pie de limón', 'Tartaleta', 'Roll de canela', 'Hojaldrado']
+      },
+      {
+        category: '🏷️ O elige el descuento',
+        items: ['Descuento de S/ 8.00 en tu consumo']
+      }
+    ]
   },
   legal: {
     razonSocial: "Ramo's Coffee (Razón Social por confirmar)",

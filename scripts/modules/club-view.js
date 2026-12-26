@@ -67,7 +67,7 @@ export function renderClubView(container) {
 
             ${rewardReady
               ? `<div class="reward-banner">🎉 ¡Felicidades! Ya tienes <strong>${escapeHtml(appConfig.loyalty.rewardText)}</strong>. Muestra este código en barra.</div>`
-              : `<p style="font-size:0.8rem;color:var(--cream-200);margin-top:8px;">Te faltan <strong>${target - customer.stamps}</strong> cafés para tu premio gratis.</p>`
+              : `<p style="font-size:0.8rem;color:var(--cream-200);margin-top:8px;">Te faltan <strong>${target - customer.stamps}</strong> sellos para elegir tu premio gratis.</p>`
             }
 
             <div class="loyalty-footer">
@@ -121,7 +121,7 @@ export function renderClubView(container) {
         <strong style="color:var(--forest-900);font-size:0.9rem;">🔔 Recordatorios y promos en tu celular</strong>
         <p class="muted" style="font-size:0.78rem;margin-top:2px;">
           ${notifStatus === 'granted'
-            ? 'Notificaciones activas. Te avisaremos de promos 2x1 y cuando falte poco para tu café gratis.'
+            ? 'Notificaciones activas. Te avisaremos de promos 2x1 y cuando falte poco para tu premio gratis.'
             : notifStatus === 'denied'
               ? 'Están bloqueadas en tu navegador. Actívalas desde la configuración del sitio si deseas recibir avisos.'
               : notifStatus === 'unsupported'
@@ -161,15 +161,40 @@ export function renderClubView(container) {
     `
     : '';
 
+  const rewardOptions = Array.isArray(appConfig.loyalty.rewardOptions) ? appConfig.loyalty.rewardOptions : [];
+  const rewardsHtml = rewardOptions.length
+    ? `
+      <div class="card club-rewards-card">
+        <div class="club-rewards-head">
+          <h3>🎁 Premios al completar ${target} sellos</h3>
+          <span class="badge badge-new">1 opción a elegir</span>
+        </div>
+        <p class="club-rewards-sub">Escoge <strong>1 sola opción</strong> entre 1 café de la lista, 1 postre u horneado de la lista o el descuento:</p>
+        <div class="reward-groups-list">
+          ${rewardOptions.map((group) => `
+            <div class="reward-group">
+              <div class="reward-group-title">${escapeHtml(group.category)}</div>
+              <div class="reward-chips">
+                ${group.items.map((item) => `<span class="reward-chip">${escapeHtml(item)}</span>`).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <p class="reward-footnote">* Válido por 1 sola opción a elegir al completar tus ${target} sellos.</p>
+      </div>
+    `
+    : '';
+
   container.innerHTML = `
     <div class="module-stack">
       <div class="module-header-card">
         <h2>Club Ramo's</h2>
-        <p>Tu tarjeta digital de sellos (<strong>8 cafés = 1 gratis</strong>) y promociones exclusivas directo en tu celular.</p>
+        <p>Tu tarjeta digital de sellos (<strong>8 sellos = 1 premio a elegir</strong>) y promociones exclusivas directo en tu celular.</p>
       </div>
       ${notifOptInHtml}
       <div class="club-grid">
         ${loyaltyHtml}
+        ${rewardsHtml}
         ${promosHtml}
       </div>
     </div>
@@ -188,7 +213,7 @@ export function renderClubView(container) {
       showToast('¡Alertas activadas en tu celular!', 'success');
       await sendPwaNotification({
         title: "¡Bienvenido a las alertas de Club Ramo's!",
-        body: 'Te avisaremos de promos 2x1 y cuando estés cerca de tu café gratis.',
+        body: 'Te avisaremos de promos 2x1 y cuando estés cerca de tu premio gratis.',
         tag: 'ramos-club-welcome'
       });
     } else {

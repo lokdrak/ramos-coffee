@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartel QR de Mostrador — Ramo's Coffee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@0,700;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/qr-mostrador.css">
+</head>
+<body>
+
+  <header class="print-toolbar">
+    <div class="toolbar-info">
+      <strong>Cartel QR Mostrador · Ramo's Coffee</strong> — Incluye <strong>1 cartel A4</strong> (pág. 1) + <strong>2 carteles A5 recortables</strong> (pág. 2) · Márgenes: <strong>Ninguno</strong> · Activar <strong>Gráficos de fondo</strong>
+    </div>
+    <button type="button" class="btn-print" onclick="window.print()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Imprimir / Guardar PDF
+    </button>
+  </header>
+
+  <main class="pages-wrap">
+
+    <!-- ================= PÁGINA 1: CARTEL A4 VERTICAL ================= -->
+    <section class="sheet sheet-a4" aria-label="Cartel QR A4 para mostrador">
+      <article class="poster">
+        <div class="poster-frame" aria-hidden="true"></div>
+        <svg class="poster-doodles" viewBox="0 0 794 1123" fill="none" stroke="#fbf8f2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M62 110c22-30 60-22 64 12-4 32-38 42-58 18-10-12-12-22-6-30z"/><path d="M68 112c22 4 32 16 44 36"/>
+          <rect x="650" y="96" width="76" height="58" rx="8"/><path d="M726 108h16c12 0 12 28 0 28h-16"/><path d="M668 80c0-10 8-14 8-22M692 80c0-10 8-14 8-22M714 80c0-10 8-14 8-22"/>
+          <path d="M84 520l34 62 34-62z"/><path d="M76 520h84"/><ellipse cx="118" cy="605" rx="34" ry="8"/>
+          <path d="M664 490c26 0 46 22 46 52H618c0-30 20-52 46-52z"/><path d="M644 502l-6 40M684 502l6 40"/>
+          <path d="M78 880h58l-8 84H86z"/><path d="M88 880l10-32h18l10 32"/>
+          <path d="M642 890c18-24 52-18 56 12-4 28-34 36-50 14z"/><path d="M648 892c16 4 26 14 36 30"/>
+        </svg>
+
+        <div class="poster-inner">
+          <div class="eyebrow">Bellavista · Callao · Café de Especialidad</div>
+
+          <div class="brand-lockup">
+            <div class="logo-ring">
+              <img src="./assets/logo-ramos.jpeg" alt="Logo Ramo's Coffee">
+            </div>
+            <div class="brand-ribbon">Ramo's Coffee</div>
+            <p class="brand-tagline">El 1° café de especialidad de Bellavista</p>
+          </div>
+
+          <div class="headline-wrap">
+            <h1 class="main-title">Escanea nuestra<br><span>Carta Digital</span></h1>
+            <div class="club-pill"><span class="star">★</span> Club Ramo's · 8 sellos = 1 premio a elegir</div>
+          </div>
+
+          <div class="qr-card">
+            <div class="qr-frame">
+              <img src="./assets/qr-carta-digital.svg" alt="Código QR Carta Digital Ramo's Coffee">
+              <div class="qr-center-badge">
+                <img src="./assets/icon-ramos.jpeg" alt="Ícono Ramo's Coffee">
+              </div>
+            </div>
+            <div class="qr-caption">
+              lokdrak.github.io/ramos-coffee
+              <span>Apunta la cámara de tu celular aquí</span>
+            </div>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-icon-wrap">
+                <span class="step-num">1</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </div>
+              <div class="step-title">Abre tu cámara</div>
+              <div class="step-desc">Apunta al código QR y toca el enlace que aparece.</div>
+            </div>
+            <div class="step-card">
+              <div class="step-icon-wrap">
+                <span class="step-num">2</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+              </div>
+              <div class="step-title">Explora y pide</div>
+              <div class="step-desc">Mira la carta o pide por WhatsApp sin comisiones.</div>
+            </div>
+            <div class="step-card">
+              <div class="step-icon-wrap">
+                <span class="step-num">3</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <div class="step-title">Suma sellos</div>
+              <div class="step-desc">8 sellos = elige 1 café, 1 postre de la lista o S/ 8 de descuento.</div>
+            </div>
+          </div>
+
+          <footer class="poster-footer">
+            <span>@ramoscoffee.pe</span>
+            <span class="footer-dot">•</span>
+            <span>WhatsApp: +51 947 706 993</span>
+            <span class="footer-dot">•</span>
+            <span>Av. Óscar R. Benavides 3170, Bellavista</span>
+          </footer>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= PÁGINA 2: DOBLE CARTEL A5 RECORTABLE ================= -->
+    <section class="sheet sheet-a5-pair" aria-label="Dos carteles QR A5 recortables">
+      <div class="cut-guide" aria-hidden="true"></div>
+      <div class="cut-scissors top" aria-hidden="true">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+      </div>
+      <div class="cut-scissors bottom" aria-hidden="true">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+      </div>
+
+      <!-- Copia A5 izquierda -->
+      <article class="poster poster--a5">
+        <div class="poster-frame" aria-hidden="true"></div>
+        <div class="poster-inner">
+          <div class="eyebrow">Bellavista · Callao · Especialidad</div>
+          <div class="brand-lockup">
+            <div class="logo-ring"><img src="./assets/logo-ramos.jpeg" alt="Logo Ramo's Coffee"></div>
+            <div class="brand-ribbon">Ramo's Coffee</div>
+            <p class="brand-tagline">El 1° café de especialidad de Bellavista</p>
+          </div>
+          <div class="headline-wrap">
+            <h2 class="main-title">Escanea nuestra<br><span>Carta Digital</span></h2>
+            <div class="club-pill"><span class="star">★</span> Club Ramo's · 8 sellos = 1 premio a elegir</div>
+          </div>
+          <div class="qr-card">
+            <div class="qr-frame">
+              <img src="./assets/qr-carta-digital.svg" alt="Código QR Carta Digital Ramo's Coffee">
+              <div class="qr-center-badge"><img src="./assets/icon-ramos.jpeg" alt="Ícono Ramo's Coffee"></div>
+            </div>
+            <div class="qr-caption">lokdrak.github.io/ramos-coffee<span>Apunta la cámara de tu celular aquí</span></div>
+          </div>
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-icon-wrap"><span class="step-num">1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+              <div class="step-title">Abre cámara</div>
+              <div class="step-desc">Apunta al QR y toca el enlace.</div>
+            </div>
+            <div class="step-card">
+              <div class="step-icon-wrap"><span class="step-num">2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/></svg></div>
+              <div class="step-title">Explora y pide</div>
+              <div class="step-desc">Carta y WhatsApp sin comisiones.</div>
+            </div>
+            <div class="step-card">
+              <div class="step-icon-wrap"><span class="step-num">3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+              <div class="step-title">Suma sellos</div>
+              <div class="step-desc">8 sellos = 1 café, 1 postre o S/ 8 dscto. a elegir.</div>
+            </div>
+          </div>
+          <footer class="poster-footer">
+            <span>@ramoscoffee.pe</span><span class="footer-dot">•</span><span>+51 947 706 993</span><span class="footer-dot">•</span><span>Av. Óscar R. Benavides 3170</span>
+          </footer>
+        </div>
+      </article>
+
+      <!-- Copia A5 derecha -->
+      <article class="poster poster--a5">
+        <div class="poster-frame" aria-hidden="true"></div>
+        <div class="poster-inner">
+          <div class="eyebrow">Bellavista · Callao · Especialidad</div>
+          <div class="brand-lockup">
+            <div class="logo-ring"><img src="./assets/logo-ramos.jpeg" alt="Logo Ramo's Coffee"></div>
+            <div class="brand-ribbon">Ramo's Coffee</div>
+            <p class="brand-tagline">El 1° café de especialidad de Bellavista</p>
+          </div>
+          <div class="headline-wrap">
+            <h2 class="main-title">Escanea nuestra<br><span>Carta Digital</span></h2>
+            <div class="club-pill"><span class="star">★</span> Club Ramo's · 8 sellos = 1 premio a elegir</div>
+          </div>
+          <div class="qr-card">
+            <div class="qr-frame">
+              <img src="./assets/qr-carta-digital.svg" alt="Código QR Carta Digital Ramo's Coffee">
+              <div class="qr-center-badge"><img src="./assets/icon-ramos.jpeg" alt="Ícono Ramo's Coffee"></div>
+            </div>
+            <div class="qr-caption">lokdrak.github.io/ramos-coffee<span>Apunta la cámara de tu celular aquí</span></div>
+          </div>
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-icon-wrap"><span class="step-num">1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+              <div class="step-title">Abre cámara</div>
+              <div class="step-desc">Apunta al QR y toca el enlace.</div>
+            </div>
+            <div class="step-card">
+              <div class="step-icon-wrap"><span class="step-num">2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/></svg></div>
+              <div class="step-title">Explora y pide</div>
+              <div class="step-desc">Carta y WhatsApp sin comisiones.</div>
+            </div>
+            <div class="step-card">
+              <div class="step-icon-wrap"><span class="step-num">3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+              <div class="step-title">Suma sellos</div>
+              <div class="step-desc">8 sellos = 1 café, 1 postre o S/ 8 dscto. a elegir.</div>
+            </div>
+          </div>
+          <footer class="poster-footer">
+            <span>@ramoscoffee.pe</span><span class="footer-dot">•</span><span>+51 947 706 993</span><span class="footer-dot">•</span><span>Av. Óscar R. Benavides 3170</span>
+          </footer>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+</body>
+</html>

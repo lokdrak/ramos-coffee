@@ -238,9 +238,9 @@ function init() {
     if (!customer) return;
     const target = appConfig.loyalty.stampsTarget;
     if (nextRewards > prevRewards) {
-      showToast('🎁 ¡Premio canjeado! Disfruta tu café gratis.', 'success');
+      showToast("🎁 ¡Premio canjeado! Disfruta tu premio de Club Ramo's.", 'success');
     } else if (nextStamps >= target) {
-      showToast(`🎉 ¡Felicidades! Completaste ${nextStamps}/${target} sellos y ganaste tu café gratis.`, 'success');
+      showToast(`🎉 ¡Felicidades! Completaste ${nextStamps}/${target} sellos. Ya puedes elegir tu premio gratis.`, 'success');
     } else {
       showToast(`🎉 ¡Sumaste un nuevo sello! Ahora tienes ${nextStamps}/${target}.`, 'success');
     }

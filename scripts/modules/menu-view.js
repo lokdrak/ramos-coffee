@@ -226,7 +226,7 @@ function renderOffersSection() {
           <div>
             <span class="badge badge-new" style="margin-bottom:8px;">Club Ramo's</span>
             <div class="offer-club-big">8 SELLOS</div>
-            <p style="font-size:0.8rem;color:rgba(251,248,242,0.88);margin-top:6px;">Acumula 8 sellos digitales con tu celular y llévate 1 café de especialidad gratis.</p>
+            <p style="font-size:0.8rem;color:rgba(251,248,242,0.88);margin-top:6px;">Acumula 8 sellos y elige 1 premio: 1 café de la lista, 1 postre o S/ 8.00 de descuento.</p>
           </div>
           <button class="btn btn-accent btn-sm btn-block" type="button" data-go-club>Activar mi tarjeta</button>
         </article>
@@ -362,7 +362,7 @@ export function renderMenuView(ctx) {
       <div class="hero-copy">
         <span class="hero-eyebrow">☕ ${escapeHtml(appConfig.tagline)}</span>
         <h1 class="hero-title">Tu rincón cafetero, para llevar o por delivery directo</h1>
-        <p class="hero-sub">Sin comisiones ni esperas. Elige tu café de especialidad, arma tu combo y junta sellos en Club Ramo's (8 cafés = 1 gratis).</p>
+        <p class="hero-sub">Sin comisiones ni esperas. Elige tu café de especialidad, arma tu combo y junta sellos en Club Ramo's (8 sellos = 1 café, 1 postre o S/ 8 dscto. a elegir).</p>
         <div class="hero-actions">
           <button class="btn btn-accent btn-sm" type="button" data-go-club>★ Ver mis sellos · Club Ramo's</button>
           <a class="btn btn-soft btn-sm" href="${escapeHtml(appConfig.mapsUrl)}" target="_blank" rel="noopener">Cómo llegar</a>
